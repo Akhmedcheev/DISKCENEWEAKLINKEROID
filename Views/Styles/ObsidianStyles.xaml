@@ -1,0 +1,361 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="SectionTitleTextStyle"
+           TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="23" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="SidebarSectionTitleTextStyle"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource SectionTitleTextStyle}">
+        <Setter Property="FontSize" Value="18" />
+    </Style>
+
+    <Style x:Key="LabelTextStyle"
+           TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="MetricLabelTextStyle"
+           TargetType="TextBlock"
+           BasedOn="{StaticResource LabelTextStyle}">
+        <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+    </Style>
+
+    <Style x:Key="MetricValueTextStyle"
+           TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <Style x:Key="ObsidianTextBoxStyle"
+           TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource CardBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="ObsidianComboBoxStyle"
+           TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource PanelRaisedBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style x:Key="DarkComboBoxItemStyle"
+           TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="12,9" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#263048" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#35538A" />
+                            <Setter Property="Foreground" Value="White" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.42" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DarkComboBoxStyle"
+           TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="#171D29" />
+        <Setter Property="BorderBrush" Value="#34405A" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="12,9,38,9" />
+        <Setter Property="MaxDropDownHeight" Value="320" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboBoxItemStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14" />
+                        <ContentPresenter Margin="14,0,42,0"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          IsHitTestVisible="False" />
+                        <Border Width="34"
+                                HorizontalAlignment="Right"
+                                Background="#202838"
+                                BorderBrush="#34405A"
+                                BorderThickness="1,0,0,0"
+                                CornerRadius="0,14,14,0"
+                                IsHitTestVisible="False">
+                            <Path Width="10"
+                                  Height="6"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Fill="#D3DCF2"
+                                  Data="M 0 0 L 5 5 L 10 0 Z" />
+                        </Border>
+                        <ToggleButton Background="Transparent"
+                                      BorderThickness="0"
+                                      Focusable="False"
+                                      ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <Popup x:Name="Popup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                               PopupAnimation="Fade">
+                            <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Margin="0,8,0,0"
+                                    Background="#151B26"
+                                    BorderBrush="#34405A"
+                                    BorderThickness="1"
+                                    CornerRadius="14">
+                                <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <StackPanel IsItemsHost="True"
+                                                KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource AccentBlueBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="#4A5F89" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Chrome" Property="Opacity" Value="0.42" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BaseButtonStyle"
+           TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="{StaticResource PanelRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="18,11" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource ButtonCornerRadius}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.96" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.985" ScaleY="0.985" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.42" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GhostButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#222631" />
+        <Setter Property="BorderBrush" Value="#313746" />
+    </Style>
+
+    <Style x:Key="AccentButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource BluePillBrush}" />
+        <Setter Property="BorderBrush" Value="#6F8CFF" />
+    </Style>
+
+    <Style x:Key="WarningButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource AccentOrangeBrush}" />
+        <Setter Property="BorderBrush" Value="#F0A24D" />
+    </Style>
+
+    <Style x:Key="SetupConfirmButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#1B2434" />
+        <Setter Property="BorderBrush" Value="#2F446C" />
+        <Setter Property="Foreground" Value="#D7E4FA" />
+    </Style>
+
+    <Style x:Key="SetupConfirmedButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#17202E" />
+        <Setter Property="BorderBrush" Value="#2B3E63" />
+        <Setter Property="Foreground" Value="#8FA1C3" />
+    </Style>
+
+    <Style x:Key="SetupStartedButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#C98719" />
+        <Setter Property="BorderBrush" Value="#E2A648" />
+        <Setter Property="Foreground" Value="#FFF3DB" />
+    </Style>
+
+    <Style x:Key="SuccessButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource GreenPillBrush}" />
+        <Setter Property="BorderBrush" Value="#72D6B3" />
+    </Style>
+
+    <Style x:Key="RedButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#B62E35" />
+        <Setter Property="BorderBrush" Value="#EF5E67" />
+    </Style>
+
+    <Style x:Key="GoldButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource GoldPillBrush}" />
+        <Setter Property="BorderBrush" Value="#E0BF58" />
+        <Setter Property="Foreground" Value="#12120B" />
+    </Style>
+
+    <Style x:Key="SmallPillButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Background" Value="#242833" />
+        <Setter Property="BorderBrush" Value="#303544" />
+    </Style>
+
+    <Style x:Key="SmallPillButtonActive"
+           TargetType="Button"
+           BasedOn="{StaticResource SmallPillButton}">
+        <Setter Property="Background" Value="{StaticResource BluePillBrush}" />
+        <Setter Property="BorderBrush" Value="#8CB4FF" />
+    </Style>
+
+    <Style x:Key="NavButtonStyle"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="#0F141E" />
+        <Setter Property="BorderBrush" Value="#1B2230" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Foreground" Value="#6F7A90" />
+    </Style>
+
+    <Style x:Key="NavButtonStyleActive"
+           TargetType="Button"
+           BasedOn="{StaticResource NavButtonStyle}">
+        <Setter Property="Background" Value="#123438" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentTealBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    </Style>
+
+    <Style x:Key="RoundChipButtonStyle"
+           TargetType="Button"
+           BasedOn="{StaticResource SmallPillButton}">
+        <Setter Property="MinWidth" Value="44" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style x:Key="RoundChipButtonStyleActive"
+           TargetType="Button"
+           BasedOn="{StaticResource RoundChipButtonStyle}">
+        <Setter Property="Background" Value="#293755" />
+        <Setter Property="BorderBrush" Value="#5A78C1" />
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    </Style>
+
+    <Style x:Key="PlayActionWrongButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#C92424" />
+        <Setter Property="BorderBrush" Value="#F35D5D" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="24,28" />
+    </Style>
+
+    <Style x:Key="PlayActionBankButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#2C57C2" />
+        <Setter Property="BorderBrush" Value="#6F8CFF" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="24,28" />
+    </Style>
+
+    <Style x:Key="PlayActionCorrectButton"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="#23934A" />
+        <Setter Property="BorderBrush" Value="#59CF8B" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="24,28" />
+    </Style>
+</ResourceDictionary>

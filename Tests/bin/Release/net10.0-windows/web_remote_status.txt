@@ -1,0 +1,9 @@
+[23:15:36] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:15:36] Web Remote запущен: http://localhost:10029/ (только localhost)
+[23:15:36] Web Remote остановлен.
+[23:29:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:29:16] Web Remote запущен: http://localhost:9000/ (только localhost)
+[23:29:41] Web Remote остановлен.
+[00:15:30] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[00:15:30] Web Remote запущен: http://localhost:20694/ (только localhost)
+[00:15:30] Web Remote остановлен.

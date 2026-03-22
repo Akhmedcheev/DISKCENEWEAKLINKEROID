@@ -1,0 +1,239 @@
+file,line,type,x:Name,Style,Click,proposed_tier
+files/MainWindow.xaml,26,Button,PrevLevelBtn,(не указан — implicit/default),PrevLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,30,Button,NextLevelBtn,(не указан — implicit/default),NextLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,39,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,41,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,43,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,45,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,47,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+files/MainWindow.xaml,56,Button,,(не указан — implicit/default),ResetTimer_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,27,Button,PrevLevelBtn,(не указан — implicit/default),PrevLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,31,Button,NextLevelBtn,(не указан — implicit/default),NextLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,40,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,42,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,44,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,46,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,48,Button,,(не указан — implicit/default),JumpToLevel_Click,Tier2–3 (implicit — задать явный стиль)
+MainWindow.xaml,57,Button,,(не указан — implicit/default),ResetTimer_Click,Tier2–3 (implicit — задать явный стиль)
+Views/AdvancedSettingsView.xaml,21,Button,BtnChromaGreen,ChromaColorButtonStyle,,Tier2–3 (спец. контрол)
+Views/AdvancedSettingsView.xaml,22,Button,BtnChromaBlue,ChromaColorButtonStyle,,Tier2–3 (спец. контрол)
+Views/AdvancedSettingsView.xaml,23,Button,BtnChromaMagenta,ChromaColorButtonStyle,,Tier2–3 (спец. контрол)
+Views/AdvancedSettingsView.xaml,24,Button,BtnChromaBlack,ChromaColorButtonStyle,,Tier2–3 (спец. контрол)
+Views/AdvancedSettingsView.xaml,27,Button,BtnSelfTest,ToolsPanelSelfTestButton,,Tier2 (настройки / диагностика)
+Views/AdvancedSettingsView.xaml,40,ToggleButton,HeaderBtn,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/AdvancedSettingsView.xaml,42,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/AdvancedSettingsView.xaml,84,Button,BtnQuickStart,FlatButton,,— уточнить по экрану
+Views/AdvancedSettingsView.xaml,87,Button,BtnFillRandom,FlatButton,,— уточнить по экрану
+Views/AdvancedSettingsView.xaml,90,Button,BtnDebugTestFinal,FlatButton,,— уточнить по экрану
+Views/AdvancedSettingsView.xaml,93,Button,BtnDebugTestRound7,FlatButton,,— уточнить по экрану
+Views/AdvancedSettingsView.xaml,99,Button,BtnTestTeam1,FlatButton,,— уточнить по экрану
+Views/AudienceScreen.xaml,212,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/AudienceScreen.xaml,214,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/AudienceScreen.xaml,215,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/AudienceScreen.xaml,216,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/BroadcastWindow.xaml,329,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/BroadcastWindow.xaml,331,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/BroadcastWindow.xaml,332,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/BroadcastWindow.xaml,333,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/DarkMessageBox.xaml,22,Button,,(не указан — implicit/default),BtnClose_Click,Tier2–3 (implicit — задать явный стиль)
+Views/DarkMessageBox.xaml,26,Button,,(не указан — implicit/default),,Tier2–3 (implicit — задать явный стиль)
+Views/DarkMessageBox.xaml,60,Button,BtnCancel,(не указан — implicit/default),BtnCancel_Click,Tier2–3 (implicit — задать явный стиль)
+Views/DarkMessageBox.xaml,65,Button,,(не указан — implicit/default),,Tier2–3 (implicit — задать явный стиль)
+Views/DarkMessageBox.xaml,88,Button,BtnOk,(не указан — implicit/default),BtnOk_Click,Tier2–3 (implicit — задать явный стиль)
+Views/DarkMessageBox.xaml,93,Button,,(не указан — implicit/default),,Tier2–3 (implicit — задать явный стиль)
+Views/HostScreen.xaml,264,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/HostScreen.xaml,266,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/HostScreen.xaml,267,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/HostScreen.xaml,268,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/HostScreenModern.xaml,238,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/HostScreenModern.xaml,240,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/HostScreenModern.xaml,241,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/HostScreenModern.xaml,242,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/HostScreenModernPremium.xaml,300,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/HostScreenModernPremium.xaml,302,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/HostScreenModernPremium.xaml,303,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/HostScreenModernPremium.xaml,304,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/HostScreenPremium.xaml,372,Button,,TitleBarBtn,BtnMoveMonitor_Click,— уточнить по экрану
+Views/HostScreenPremium.xaml,374,Button,,TitleBarBtn,BtnTitleMinimize_Click,— уточнить по экрану
+Views/HostScreenPremium.xaml,375,Button,,TitleBarBtn,BtnTitleMaxRestore_Click,— уточнить по экрану
+Views/HostScreenPremium.xaml,376,Button,,TitleBarCloseBtn,BtnTitleClose_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,109,ToggleButton,ToggleButton,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,112,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,129,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,132,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,135,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,272,Button,btnServiceMenu,FlatButton,BtnServiceMenu_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,279,Button,BtnTitleQR,FlatButton,,— уточнить по экрану
+Views/OperatorPanel.xaml,283,Button,BtnTakeSelfie,FlatButton,BtnTakeSelfie_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,288,Button,BtnTitleSettings,FlatButton,BtnTitleSettings_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,293,ToggleButton,TglExtendedMode,FlatToggleStyle,TglExtendedMode_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,299,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,365,Button,BtnStopAudio,EmergencyMenuRowStyle,BtnStopAudio_Click,Tier2 (меню / сервис)
+Views/OperatorPanel.xaml,368,Button,BtnRestartRound,EmergencyMenuRowStyle,BtnRestartRound_Click,Tier2 (меню / сервис)
+Views/OperatorPanel.xaml,370,Button,BtnFilmResetVoting,EmergencyMenuRowStyle,BtnFilmResetVoting_Click,Tier2 (меню / сервис)
+Views/OperatorPanel.xaml,380,Button,BtnCloseSession,EmergencyMenuRowStyle,BtnCloseSession_Click,Tier2 (меню / сервис)
+Views/OperatorPanel.xaml,384,Button,BtnCloseSessionSplit,EmergencyMenuChevronStyle,BtnCloseSessionSplit_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,388,Button,,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,430,Button,BtnPanic,RedButton,BtnPanic_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,441,Button,BtnTitleMinimize,WindowControlButton,BtnTitleMinimize_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,447,Button,BtnTitleMaximize,WindowControlButton,BtnTitleMaximize_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,453,Button,BtnTitleClose,WindowCloseButton,BtnTitleClose_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,476,Button,BtnLangRU,(не указан — implicit/default),BtnLangRU_Click,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,477,Button,BtnLangEN,(не указан — implicit/default),BtnLangEN_Click,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,492,Button,NavBtnProfile,NavButtonStyle,BtnShowParticipants_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,494,Button,NavBtnSettings,NavButtonStyle,BtnTitleSettings_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,500,Button,NavBtnSetup,NavButtonStyleActive,NavBtn_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,502,Button,NavBtnPlay,NavButtonStyle,NavBtn_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,504,Button,NavBtnStats,NavButtonStyle,NavBtn_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,507,Button,NavBtnEditor,NavButtonStyle,NavBtn_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,591,Button,BtnShowQr,PillButtonCompact,BtnShowQr_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1194,Button,BtnRosterConfirm,ObsidianCoreSecondaryButton,BtnRosterDone_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1205,Button,BtnStartSession,WarningButton,BtnStartSession_Click,Tier1 (главный CTA сессии/шоу)
+Views/OperatorPanel.xaml,1532,Button,BtnGamePlayPlay,GameCompactStartClockStyle,BtnPlay_Click,Tier0 (gameplay)
+Views/OperatorPanel.xaml,1547,Button,BtnWrong,GameplayChromeKeyButton,BtnWrong_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1559,Button,BtnBank,GameplayChromeKeyButton,BtnBank_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1570,Button,BtnCorrect,GameplayChromeKeyButton,BtnCorrect_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1631,Button,BtnApplyDuel,SuccessButton,BtnApplyDuel_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1634,Button,BtnStartDuel,SuccessButton,BtnStartDuel_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1644,Button,BtnDuelCorrect,SuccessButton,BtnDuelCorrect_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1645,Button,BtnDuelWrong,RedButton,BtnDuelWrong_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1666,Button,BtnEndShow,AccentButton,BtnEndShow_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1708,Button,BtnCloseVotePopup,FlatButton,BtnCloseVotePopup_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1753,Button,BtnAcceptVotes,PillButton,BtnAcceptVotes_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,1794,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1795,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1796,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1797,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1798,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1799,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1800,ToggleButton,,SegmentedToggleStyle,BtnRoundFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,1843,Button,BtnExportCSV2,SidebarExportButtonStyle,BtnExportCSV_Click,Tier2–3 (спец. контрол)
+Views/OperatorPanel.xaml,1850,Button,BtnExportHTML2,SidebarExportButtonStyle,BtnExportHTML_Click,Tier2–3 (спец. контрол)
+Views/OperatorPanel.xaml,2020,Button,BtnFilmSting,FilmStepperStepStyle,BtnFilmSting_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2022,Button,BtnFilmMotor,FilmStepperStepStyle,BtnFilmMotor_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2024,Button,BtnFilmReveal,FilmStepperStepStyle,BtnFilmReveal_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2026,Button,BtnFilmDiscussion,FilmStepperStepStyle,BtnFilmDiscussion_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2121,Button,BtnFilmEliminate,RedButton,BtnFilmEliminate_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2173,Button,BtnStartVoting,GhostButton,BtnStartVoting_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2176,Button,BtnEndVoting,GhostButton,BtnEndVoting_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2179,Button,BtnReveal,GhostButton,BtnReveal_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2182,Button,BtnHotDiscussion,GhostButton,BtnHotDiscussion_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2199,Button,BtnConfirmVotes,AccentButton,BtnConfirmVotes_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2268,Button,BtnEliminate,DangerGhostButton,BtnEliminate_Click,Tier2 (опасное вторичное)
+Views/OperatorPanel.xaml,2289,Button,BtnMusicReveal,FlatButton,BtnMusicReveal_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2293,Button,BtnMusicVerdict,FlatButton,BtnMusicVerdict_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2297,Button,BtnMusicGeneralBed,FlatButton,BtnGeneralBed_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2301,Button,BtnMusicAfterShame,FlatButton,BtnAfterInterviewBed_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2305,Button,BtnMusicStop,FlatButton,BtnStopAudio_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2317,Button,BtnToFinal,SuccessButton,BtnToFinal_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2320,Button,BtnCloseRoundFromAnalytics,FlatButton,BtnNextRound_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2355,Button,BtnEditorNew,SuccessButton,BtnEditorNew_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2357,Button,BtnEditorDelete,RedButton,BtnEditorDelete_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2359,Button,BtnEditorLoad,GhostButton,BtnEditorLoad_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2361,Button,BtnValidateJson,GhostButton,BtnValidateJson_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2391,Button,BtnEditorSearchClear,GhostButton,BtnEditorSearchClear_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2406,ToggleButton,BtnEditorFilterAll,EditorFilterTabToggleStyle,BtnEditorFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2408,ToggleButton,BtnEditorFilterMain,EditorFilterTabToggleStyle,BtnEditorFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2410,ToggleButton,BtnEditorFilterFinal,EditorFilterTabToggleStyle,BtnEditorFilter_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2575,Button,BtnEditorApply,SuccessButton,BtnEditorApply_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2609,Button,BtnSettingsLangRU,SuccessButton,BtnLangRU_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2611,Button,BtnSettingsLangEN,GhostButton,BtnLangEN_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2642,Button,BtnVoteModeExpress,AccentButton,BtnVoteModeExpress_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2645,Button,BtnVoteModeFull,GhostButton,BtnVoteModeFull_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2743,ToggleButton,TglHostScreenVersionClassic,SegmentedToggleStyle,TglHostScreenVersionClassic_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2745,ToggleButton,TglHostScreenVersionPremium,SegmentedToggleStyle,TglHostScreenVersionPremium_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2763,Button,BtnResetSettings,GhostButton,BtnResetSettings_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2797,Button,BtnStartRound,GhostButtonBroadcastReady,BtnReady_Click,Tier1 (пульт Ready)
+Views/OperatorPanel.xaml,2802,Button,BtnPlay,AccentButton,BtnPlay_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2814,Button,BtnNextRound,GhostButton,BtnNextRound_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2817,Button,BtnDebugEndRoundTimer,PurpleButton,BtnDebugEndRoundTimer_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2831,Button,BtnScreenBroadcast,GhostButton,BtnOpenBroadcast_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2845,Button,BtnScreenAudience,GhostButton,BtnOpenAudience_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2859,Button,BtnScreenHost,GhostButton,,— уточнить по экрану
+Views/OperatorPanel.xaml,2875,Button,BtnAddSidePanel,GhostButton,BtnAddSidePanel_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2892,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2897,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2902,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2907,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2912,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2917,Button,,MenuItemStyle,BtnAddSidePanelTab_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2952,Button,BtnLogo,GhostButton,BtnLogo_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2962,ToggleButton,BtnStyleClassic,GhostToggleStyle,BtnBcStyleClassic_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2963,ToggleButton,BtnStyleNew,GhostToggleStyle,BtnBcStyleNew_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2968,ToggleButton,TglBcTimer,GhostToggleStyle,TglBcTimer_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2969,ToggleButton,TglBcChain,GhostToggleStyle,TglBcChain_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2970,ToggleButton,TglBcChainTimer,GhostToggleStyle,TglBcChainTimer_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2975,ToggleButton,TglBcBank,GhostToggleStyle,TglBcBank_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2976,ToggleButton,TglBcDuel,GhostToggleStyle,TglBcDuel_Click,Tier2 (toggle/segmented)
+Views/OperatorPanel.xaml,2992,Button,BtnOpeningUI,AccentButton,BtnOpening_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2995,Button,BtnIntro1UI,GhostButton,BtnIntro1_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2996,Button,BtnIntro2UI,GhostButton,BtnIntro2_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,2997,Button,BtnRulesUI,GhostButton,BtnRulesIntro_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,3022,Button,,FlatButton,BtnCloseParticipants_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,3086,Button,BtnIntro1,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3086,Button,BtnIntro2,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3086,Button,BtnNextQuestion,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3087,Button,BtnOpening,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3087,Button,BtnIncorrect,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3087,Button,BtnRulesIntro,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3096,Button,BtnBotTurn,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3096,ToggleButton,TglAutoBot,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/OperatorPanel.xaml,3097,Button,BtnBotGameSemiAuto,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3097,Button,BtnBotGameAuto,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3216,Button,,FlatButton,BtnCloseDossier_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,3304,Button,,FlatButton,BtnCloseDossier_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,3308,Button,,FlatButton,BtnSaveDossier_Click,— уточнить по экрану
+Views/OperatorPanel.xaml,3328,Button,BtnToggleLogs,(не указан — implicit/default),BtnToggleLogs_Click,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/OperatorPanel.xaml,3332,Button,,(не указан — implicit/default),,Tier2–3 (implicit OperatorPanel — задать явный стиль)
+Views/QuestionEditorWindow.xaml,38,Button,,WindowControlButton,BtnMinimize_Click,— уточнить по экрану
+Views/QuestionEditorWindow.xaml,39,Button,,WindowCloseButton,BtnClose_Click,— уточнить по экрану
+Views/QuestionEditorWindow.xaml,55,Button,BtnLoad,GhostButton,BtnLoad_Click,— уточнить по экрану
+Views/QuestionEditorWindow.xaml,56,Button,BtnSave,GhostButton,BtnSave_Click,— уточнить по экрану
+Views/QuestionEditorWindow.xaml,61,Button,BtnAdd,GhostButton,BtnAdd_Click,— уточнить по экрану
+Views/QuestionEditorWindow.xaml,62,Button,BtnDelete,DangerGhostButton,BtnDelete_Click,Tier2 (опасное вторичное)
+Views/QuestionEditorWindow.xaml,63,Button,BtnClear,DangerGhostButton,BtnClear_Click,Tier2 (опасное вторичное)
+Views/QuestionEditorWindow.xaml,181,Button,BtnApplyEdit,AccentButton,BtnApplyEdit_Click,— уточнить по экрану
+Views/RoundStatsWindow.xaml,36,Button,,WindowControlButton,BtnMinimize_Click,— уточнить по экрану
+Views/RoundStatsWindow.xaml,37,Button,,WindowCloseButton,BtnClose_Click,— уточнить по экрану
+Views/RoundStatsWindow.xaml,221,Button,,FlatButton,BtnExportCsv_Click,— уточнить по экрану
+Views/RoundStatsWindow.xaml,222,Button,,RedButton,BtnClose_Click,— уточнить по экрану
+Views/ServiceScreen.xaml,49,Button,BtnProgramPad,AccentButton,BtnProgramPad_Click,— уточнить по экрану
+Views/ServiceScreen.xaml,57,Button,,RedButton,BtnClose_Click,— уточнить по экрану
+Views/SidePanel.xaml,53,Button,BtnSideScreenshot,FlatButton,BtnSideScreenshot_Click,— уточнить по экрану
+Views/SidePanel.xaml,57,Button,BtnMoveMonitor,FlatButton,BtnMoveMonitor_Click,— уточнить по экрану
+Views/SidePanel.xaml,61,Button,BtnMinimize,FlatButton,BtnMinimize_Click,— уточнить по экрану
+Views/SidePanel.xaml,65,Button,BtnClose,FlatButton,BtnClose_Click,— уточнить по экрану
+Views/SidePanel.xaml,171,Button,BtnNavDashboard,FlatButton,BtnNavDashboard_Click,— уточнить по экрану
+Views/SidePanel.xaml,180,Button,BtnNavLive,FlatButton,BtnNavLive_Click,— уточнить по экрану
+Views/SidePanel.xaml,189,Button,BtnNavAnalytics,FlatButton,BtnNavAnalytics_Click,— уточнить по экрану
+Views/SidePanel.xaml,198,Button,BtnNavPlayers,FlatButton,BtnNavPlayers_Click,— уточнить по экрану
+Views/SidePanel.xaml,207,Button,BtnNavPreGame,FlatButton,BtnNavPreGame_Click,— уточнить по экрану
+Views/SidePanel.xaml,216,Button,BtnNavSettings,FlatButton,BtnNavSettings_Click,— уточнить по экрану
+Views/SidePanel.xaml,1199,Button,BtnSidePanelPrompterToggle,FlatButton,BtnSidePanelPrompterToggle_Click,— уточнить по экрану
+Views/SidePanel.xaml,1226,Button,BtnSendPrompter,FlatButton,BtnSendPrompter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1232,Button,BtnClearPrompter,FlatButton,BtnClearPrompter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1244,Button,,FlatButton,BtnPrompterHistoryItem_Click,— уточнить по экрану
+Views/SidePanel.xaml,1322,Button,BtnAnalyticsRAll,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1327,Button,BtnAnalyticsR1,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1331,Button,BtnAnalyticsR2,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1335,Button,BtnAnalyticsR3,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1339,Button,BtnAnalyticsR4,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1343,Button,BtnAnalyticsR5,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1347,Button,BtnAnalyticsR6,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1351,Button,BtnAnalyticsR7,FlatButton,BtnAnalyticsRoundFilter_Click,— уточнить по экрану
+Views/SidePanel.xaml,1885,Button,BtnApplyPreset,FlatButton,BtnApplyPreset_Click,— уточнить по экрану
+Views/SidePanel.xaml,1943,Button,BtnSettingsLangRU,FlatButton,BtnSettingsLangRU_Click,— уточнить по экрану
+Views/SidePanel.xaml,1946,Button,BtnSettingsLangEN,FlatButton,BtnSettingsLangEN_Click,— уточнить по экрану
+Views/SidePanel.xaml,1955,Button,BtnSettingsVoteExpress,FlatButton,BtnSettingsVoteExpress_Click,— уточнить по экрану
+Views/SidePanel.xaml,1958,Button,BtnSettingsVoteFull,FlatButton,BtnSettingsVoteFull_Click,— уточнить по экрану
+Views/SidePanel.xaml,1994,Button,,FlatButton,BtnApplyPin_Click,— уточнить по экрану
+Views/SidePanel.xaml,2002,Button,BtnNetworkAccess,FlatButton,BtnNetworkAccess_Click,— уточнить по экрану
+Views/StatsScreen.xaml,40,Button,,(не указан — implicit/default),BtnMinimize_Click,Tier2–3 (implicit — задать явный стиль)
+Views/StatsScreen.xaml,42,Button,,(не указан — implicit/default),BtnClose_Click,Tier2–3 (implicit — задать явный стиль)
+Views/Styles/ObsidianStyles.xaml,981,ToggleButton,ToggleButton,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/Styles/ObsidianStyles.xaml,984,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/Styles/ObsidianStyles.xaml,1000,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/Styles/ObsidianStyles.xaml,1003,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/Styles/ObsidianStyles.xaml,1006,ToggleButton,,(не указан — implicit/default),,Tier2 (toggle) — уточнить
+Views/WinWinner.xaml,121,Button,BtnClose,(не указан — implicit/default),BtnClose_Click,Tier2–3 (implicit — задать явный стиль)
+Views/WinWinner.xaml,132,Button,,(не указан — implicit/default),,Tier2–3 (implicit — задать явный стиль)

@@ -1,0 +1,213 @@
+<Window x:Class="WeakestLink.Views.AudienceScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Слабое звено — Зрители"
+        Width="1600"
+        Height="900"
+        MinWidth="960"
+        MinHeight="540"
+        Background="Black"
+        Foreground="White"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#A0A0A0" />
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="Black">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="1920" Height="1080" Background="Black">
+                <Grid x:Name="MainLayout" Margin="88,64,88,64">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="760" />
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="944" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="Black"
+                            BorderBrush="#121212"
+                            BorderThickness="1"
+                            CornerRadius="24"
+                            Padding="52,48,52,48">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="ЦЕПОЧКА"
+                                       Style="{StaticResource SectionLabelStyle}"
+                                       FontFamily="Arial Black" />
+
+                            <StackPanel x:Name="ChainPanel"
+                                        Grid.Row="1"
+                                        Margin="0,40,0,0"
+                                        VerticalAlignment="Bottom" />
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="48" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Background="Black"
+                                BorderBrush="#121212"
+                                BorderThickness="1"
+                                CornerRadius="24"
+                                Padding="40">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="ВРЕМЯ"
+                                               Style="{StaticResource SectionLabelStyle}"
+                                               FontFamily="Arial Black" />
+                                    <TextBlock x:Name="TxtTimer"
+                                               Margin="0,24,0,0"
+                                               FontFamily="Arial Black"
+                                               FontSize="218"
+                                               FontWeight="Black"
+                                               TextAlignment="Center"
+                                               Text="0:00">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect BlurRadius="20"
+                                                              Color="#22000000"
+                                                              ShadowDepth="0" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1">
+                                    <TextBlock Text="БАНК РАУНДА"
+                                               Style="{StaticResource SectionLabelStyle}"
+                                               FontFamily="Arial Black" />
+                                    <TextBlock x:Name="TxtBank"
+                                               Margin="0,20,0,0"
+                                               Foreground="#00FF66"
+                                               FontFamily="Arial Black"
+                                               FontSize="138"
+                                               FontWeight="Black"
+                                               TextAlignment="Center"
+                                               Text="0">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect BlurRadius="26"
+                                                              Color="#00FF66"
+                                                              Opacity="0.38"
+                                                              ShadowDepth="0" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="FinalDuelOverlay"
+                      Visibility="Collapsed"
+                      Background="Black"
+                      Margin="80,70,80,70">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="ФИНАЛЬНАЯ ДУЭЛЬ"
+                               HorizontalAlignment="Center"
+                               FontFamily="Arial Black"
+                               FontSize="72"
+                               FontWeight="Black"
+                               Foreground="White" />
+
+                    <Grid Grid.Row="1"
+                          Margin="0,84,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="64" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <Grid Width="748" Height="160" HorizontalAlignment="Center">
+                                <Border x:Name="FinalistOneNameplateFallback"
+                                        Background="#6A6D73"
+                                        CornerRadius="30"
+                                        Opacity="0.92" />
+                                <Image x:Name="FinalistOneNameplateImage"
+                                       Visibility="Collapsed"
+                                       Stretch="Fill" />
+                                <TextBlock x:Name="TxtFinalistOneName"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Arial Black"
+                                           FontSize="56"
+                                           FontWeight="Black"
+                                           Foreground="White"
+                                           Text="ФИНАЛИСТ 1" />
+                            </Grid>
+
+                            <StackPanel x:Name="FinalistOneBadgePanel"
+                                        Margin="0,72,0,0"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <Grid Width="748" Height="160" HorizontalAlignment="Center">
+                                <Border x:Name="FinalistTwoNameplateFallback"
+                                        Background="#6A6D73"
+                                        CornerRadius="30"
+                                        Opacity="0.92" />
+                                <Image x:Name="FinalistTwoNameplateImage"
+                                       Visibility="Collapsed"
+                                       Stretch="Fill" />
+                                <TextBlock x:Name="TxtFinalistTwoName"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Arial Black"
+                                           FontSize="56"
+                                           FontWeight="Black"
+                                           Foreground="White"
+                                           Text="ФИНАЛИСТ 2" />
+                            </Grid>
+
+                            <StackPanel x:Name="FinalistTwoBadgePanel"
+                                        Margin="0,72,0,0"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="LogoOverlay"
+                      Visibility="Collapsed"
+                      Background="Black">
+                    <Image x:Name="LogoImage"
+                           Stretch="Uniform"
+                           Margin="120" />
+                </Grid>
+
+                <StackPanel Visibility="Collapsed">
+                    <TextBlock x:Name="TxtRound" />
+                    <TextBlock x:Name="TxtPlayerName" />
+                    <TextBlock x:Name="TxtPhase" />
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>

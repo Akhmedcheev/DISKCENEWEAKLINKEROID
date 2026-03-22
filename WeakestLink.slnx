@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/WeakestLink.Tests.csproj" />
+  </Folder>
+  <Project Path="WeakestLink.csproj" />
+</Solution>

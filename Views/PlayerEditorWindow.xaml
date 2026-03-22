@@ -1,0 +1,86 @@
+<Window x:Class="WeakestLink.Views.PlayerEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка игрока"
+        Width="420"
+        Height="320"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource StudioBgBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}">
+    <Border Margin="16"
+            Padding="20"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="18">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Профиль игрока"
+                       FontSize="26"
+                       FontWeight="Bold" />
+
+            <StackPanel Grid.Row="1"
+                        Margin="0,18,0,0">
+                <TextBlock Text="Имя"
+                           Style="{StaticResource LabelTextStyle}" />
+                <TextBox x:Name="TxtName"
+                         Margin="0,6,0,0"
+                         Style="{StaticResource ObsidianTextBoxStyle}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2"
+                        Margin="0,14,0,0">
+                <TextBlock Text="Город"
+                           Style="{StaticResource LabelTextStyle}" />
+                <TextBox x:Name="TxtCity"
+                         Margin="0,6,0,0"
+                         Style="{StaticResource ObsidianTextBoxStyle}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="3"
+                        Margin="0,14,0,0">
+                <TextBlock Text="Профессия / описание"
+                           Style="{StaticResource LabelTextStyle}" />
+                <TextBox x:Name="TxtOccupation"
+                         Margin="0,6,0,0"
+                         Style="{StaticResource ObsidianTextBoxStyle}" />
+            </StackPanel>
+
+            <Grid Grid.Row="4"
+                  Margin="0,22,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BtnDelete"
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource RedButton}"
+                        Content="Удалить"
+                        Click="BtnDelete_Click" />
+
+                <Button Grid.Column="1"
+                        Margin="12,0,0,0"
+                        Style="{StaticResource GhostButton}"
+                        Content="Отмена"
+                        Click="BtnCancel_Click" />
+
+                <Button Grid.Column="2"
+                        Margin="12,0,0,0"
+                        Style="{StaticResource AccentButton}"
+                        Content="Сохранить"
+                        Click="BtnSave_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

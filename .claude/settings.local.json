@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /i/NEWEAKLINKEROID -name \"*.cs\" -type f ! -path \"*/obj/*\" ! -path \"*/bin/*\" -exec wc -l {} +)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(find I:NEWEAKLINKEROIDViews -name OperatorPanel* -type f)",
+      "Bash(grep -E '\\\\.\\(json|xaml|csproj\\)$')",
+      "Bash(wc -l \"I:/NEWEAKLINKEROID/Views/OperatorPanel\"*.cs)"
+    ]
+  }
+}
