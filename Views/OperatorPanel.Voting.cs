@@ -57,6 +57,7 @@ public partial class OperatorPanel
         _voteSecondsRemaining = 45;
         _votingTimer.Start();
         TxtVotingTimer.Text = "Таймер голосования: 0:45";
+        _audioManager.Play("Assets/Audio/voting_start.mp3", false, _musicVolume);
         Broadcast($"{GameCommands.VotingTimer}|45");
         AppendLog("Голосование запущено.");
     }
@@ -143,6 +144,7 @@ public partial class OperatorPanel
             _engine.TransitionTo(GameState.Reveal);
         }
 
+        _audioManager.Play("Assets/Audio/voting_reveal.mp3", false, _musicVolume);
         Broadcast($"{GameCommands.State}|{_engine.CurrentState}");
         AppendLog("Режим REVEAL.");
     }

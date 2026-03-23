@@ -195,6 +195,7 @@ public partial class OperatorPanel
     {
         _engine.StartFinalDuel();
         _questionProvider.ResetSession();
+        _audioManager.Play("Assets/Audio/final_duel_start.mp3", false, _musicVolume);
         LoadNextQuestion(true);
         RefreshPlayState();
         RefreshChrome();
@@ -202,6 +203,7 @@ public partial class OperatorPanel
         Broadcast($"{GameCommands.State}|{_engine.CurrentState}");
         Broadcast($"{GameCommands.CurrentPlayer}|{_engine.FinalDuelCurrentPlayer}");
         BroadcastDuelUpdate();
+        AppendLog($"Финальная дуэль: {_engine.Finalists[0]} vs {_engine.Finalists[1]}");
     }
 
     private void HandleFinalDuelAnswer(bool isCorrect)

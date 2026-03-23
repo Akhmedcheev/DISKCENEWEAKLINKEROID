@@ -81,9 +81,12 @@ public partial class OperatorPanel
     private void OnFinalDuelEnded(object? sender, FinalDuelEndedEventArgs e)
     {
         Broadcast($"{GameCommands.Winner}|{e.WinnerName}|{e.Winnings}");
+        _audioManager.Play("Assets/Audio/victory.mp3", false, _musicVolume);
+        AppendLog($"ПОБЕДИТЕЛЬ: {e.WinnerName} — {e.Winnings:N0} ₽".Replace(",", " "));
+
         MessageBox.Show(
             this,
-            $"{e.WinnerName} побеждает и забирает {e.Winnings:N0} ₽.".Replace(",", " "),
+            $"{e.WinnerName} побеждает и забирает {e.Winnings:N0} ₽!".Replace(",", " "),
             "Финальная дуэль",
             MessageBoxButton.OK,
             MessageBoxImage.Information);
@@ -91,7 +94,6 @@ public partial class OperatorPanel
         _sessionStarted = false;
         _roundTimer.Stop();
         _votingTimer.Stop();
-        _audioManager.StopAll();
         RefreshChrome();
         RefreshSetupState();
         RefreshPlayState();
@@ -100,7 +102,8 @@ public partial class OperatorPanel
 
     private void OnMaxBankReached(object? sender, EventArgs e)
     {
-        AppendLog("Достигнут полный банк раунда.");
+        _audioManager.PlaySfx("Assets/Audio/full_bank.mp3", _sfxVolume);
+        AppendLog("Достигнут полный банк раунда (50 000 ₽).");
         if (_engine.CurrentState == GameState.Playing)
         {
             CompleteRoundAndOpenAnalytics();
