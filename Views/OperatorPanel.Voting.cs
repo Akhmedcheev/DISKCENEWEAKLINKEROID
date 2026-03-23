@@ -167,6 +167,7 @@ public partial class OperatorPanel
         _engine.EliminatePlayer(playerName);
         Broadcast($"{GameCommands.State}|{_engine.CurrentState}");
         Broadcast($"{GameCommands.Eliminate}|{playerName}");
+        _audioManager.Play("Assets/Audio/walk_of_shame.mp3", false, _musicVolume);
         AppendLog($"Выбывает игрок {playerName}.");
 
         if (_engine.ActivePlayers.Count == 2)
@@ -177,6 +178,19 @@ public partial class OperatorPanel
 
         RefreshSetupState();
         RefreshPlayState();
+        RefreshAnalyticsState();
+    }
+
+    private void BtnNextRoundFromAnalytics_Click(object sender, RoutedEventArgs e)
+    {
+        if (!EnsureSessionStarted())
+        {
+            return;
+        }
+
+        Broadcast($"{GameCommands.ClearElimination}");
+        PrepareRound();
+        AppendLog("Переход к следующему раунду.");
     }
 
     private void BtnRoundChip_Click(object sender, RoutedEventArgs e)

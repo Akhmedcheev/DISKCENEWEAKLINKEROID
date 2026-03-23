@@ -113,6 +113,37 @@ public partial class HostScreenPremium : Window
                 TxtHostMessage.Text = string.Join(" ", parts.Skip(1));
                 HostMessageOverlay.Visibility = Visibility.Visible;
                 break;
+
+            case GameCommands.Chromakey:
+                if (parts.Length > 1)
+                {
+                    try
+                    {
+                        var color = (Color)ColorConverter.ConvertFromString(parts[1]);
+                        Background = new SolidColorBrush(color);
+                    }
+                    catch { }
+                }
+                break;
+
+            case GameCommands.Panic:
+                TxtHostMessage.Text = "АВАРИЙНАЯ ОСТАНОВКА";
+                HostMessageOverlay.Visibility = Visibility.Visible;
+                FinalDuelPanel.Visibility = Visibility.Collapsed;
+                EliminationOverlay.Visibility = Visibility.Collapsed;
+                break;
+
+            case GameCommands.ResetGame:
+                TxtQuestion.Text = "Вопрос появится здесь";
+                TxtAnswer.Text = "—";
+                TxtCurrentPlayer.Text = "—";
+                TxtBank.Text = "Банк: 0 ₽";
+                TxtTimer.Text = "0:00";
+                TxtState.Text = "Ожидание";
+                HostMessageOverlay.Visibility = Visibility.Collapsed;
+                EliminationOverlay.Visibility = Visibility.Collapsed;
+                FinalDuelPanel.Visibility = Visibility.Collapsed;
+                break;
         }
     }
 

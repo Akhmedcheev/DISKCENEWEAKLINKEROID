@@ -60,7 +60,7 @@ public partial class OperatorPanel
 
         _engine.TransitionTo(GameState.Playing);
         _roundTimer.Start();
-        _audioManager.Play("Assets/Audio/playgame_with_general_bed.mp3", true);
+        _audioManager.Play("Assets/Audio/playgame_with_general_bed.mp3", true, _musicVolume);
         Broadcast($"{GameCommands.State}|{_engine.CurrentState}");
         Broadcast($"{GameCommands.HostMessage}|CLEAR");
         RefreshChrome();
@@ -82,7 +82,7 @@ public partial class OperatorPanel
         }
 
         _engine.CorrectAnswer();
-        _audioManager.PlaySfx("Assets/Audio/correct.mp3");
+        if (_soundEvents) _audioManager.PlaySfx("Assets/Audio/correct.mp3", _sfxVolume);
         Broadcast($"{GameCommands.AnswerResult}|CORRECT");
         AfterRegularTurn();
     }
@@ -101,7 +101,7 @@ public partial class OperatorPanel
         }
 
         _engine.WrongAnswer();
-        _audioManager.PlaySfx("Assets/Audio/wrong.mp3");
+        if (_soundEvents) _audioManager.PlaySfx("Assets/Audio/wrong.mp3", _sfxVolume);
         Broadcast($"{GameCommands.AnswerResult}|WRONG");
         AfterRegularTurn();
     }
@@ -119,7 +119,7 @@ public partial class OperatorPanel
         }
 
         _engine.Bank();
-        _audioManager.PlaySfx("Assets/Audio/bank.mp3");
+        if (_soundEvents) _audioManager.PlaySfx("Assets/Audio/bank.mp3", _sfxVolume);
         Broadcast($"{GameCommands.UpdateBank}|{_engine.CurrentChainIndex}|{_engine.RoundBank}");
         RefreshPlayState();
         RefreshChrome();

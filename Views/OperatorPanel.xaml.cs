@@ -188,8 +188,6 @@ public partial class OperatorPanel : Window
                 BtnCorrect_Click(this, new RoutedEventArgs());
                 break;
             case "wrong":
-                BtnWrong_Click(this, new RoutedEventArgs());
-                break;
             case "pass":
                 BtnWrong_Click(this, new RoutedEventArgs());
                 break;
@@ -204,6 +202,27 @@ public partial class OperatorPanel : Window
                 break;
             case "endround":
                 BtnEndRound_Click(this, new RoutedEventArgs());
+                break;
+            case "votestart":
+                BtnStartVote_Click(this, new RoutedEventArgs());
+                break;
+            case "reveal":
+                BtnRevealVotes_Click(this, new RoutedEventArgs());
+                break;
+            case "verdict":
+                BtnVerdict_Click(this, new RoutedEventArgs());
+                break;
+            case "eliminate":
+                BtnEliminate_Click(this, new RoutedEventArgs());
+                break;
+            case "nextround":
+                BtnReadyRound_Click(this, new RoutedEventArgs());
+                break;
+            case "panic":
+                BtnPanic_Click(this, new RoutedEventArgs());
+                break;
+            case "stopaudio":
+                BtnStopAudio_Click(this, new RoutedEventArgs());
                 break;
             default:
                 AppendLog($"Web Remote: неизвестная команда '{command}'");

@@ -105,7 +105,7 @@ public partial class OperatorPanel
 
         _engine.TransitionTo(GameState.IntroOpening);
         Broadcast($"{GameCommands.HostMessage}|[ЛОГОТИП ИГРЫ]");
-        _audioManager.Play("Assets/Audio/main_theme_full.mp3");
+        _audioManager.Play("Assets/Audio/main_theme_full.mp3", false, _musicVolume);
         AppendLog("Стартует opening.");
     }
 
@@ -118,7 +118,7 @@ public partial class OperatorPanel
 
         _engine.TransitionTo(GameState.IntroNarrative);
         Broadcast($"{GameCommands.HostMessage}|Добро пожаловать в игру!");
-        _audioManager.Play("Assets/Audio/intro_track_1st.mp3");
+        _audioManager.Play("Assets/Audio/intro_track_1st.mp3", false, _musicVolume);
         AppendLog("Стартует intro 1.");
     }
 
@@ -131,7 +131,7 @@ public partial class OperatorPanel
 
         _engine.TransitionTo(GameState.PlayerIntro);
         Broadcast($"{GameCommands.HostMessage}|Представление участников");
-        _audioManager.Play("Assets/Audio/intro_track_2nd.mp3");
+        _audioManager.Play("Assets/Audio/intro_track_2nd.mp3", false, _musicVolume);
         AppendLog("Стартует intro 2.");
     }
 
@@ -144,7 +144,7 @@ public partial class OperatorPanel
 
         _engine.TransitionTo(GameState.RulesExplanation);
         Broadcast($"{GameCommands.HostMessage}|Правила: стройте цепочку и говорите БАНК.");
-        _audioManager.Play("Assets/Audio/intro_track_3rd.mp3");
+        _audioManager.Play("Assets/Audio/intro_track_3rd.mp3", false, _musicVolume);
         if (_engine.CurrentRound == 0)
         {
             PrepareRound();
