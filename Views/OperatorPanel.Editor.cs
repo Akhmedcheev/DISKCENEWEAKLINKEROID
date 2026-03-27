@@ -151,7 +151,7 @@ public partial class OperatorPanel
 
     private void UpdateQuestionFilterButtons()
     {
-        var activeStyle = (Style)FindResource("SmallPillButtonActive");
+        var activeStyle = (Style)FindResource("QuestionEditorFilterPillActive");
         var inactiveStyle = (Style)FindResource("SmallPillButton");
 
         BtnFilterAllQuestions.Style = _editorFilter == "All" ? activeStyle : inactiveStyle;

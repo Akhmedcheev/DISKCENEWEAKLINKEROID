@@ -12,7 +12,7 @@ public partial class RegionCaptureOverlayWindow : Window
 {
     private const double MinimumSelectionSize = 10;
 
-    private readonly Window _ownerWindow;
+    private readonly Rect _overlayBoundsDip;
     private readonly BitmapSource _screenshot;
     private readonly RectangleGeometry _selectionClip = new();
 
@@ -20,15 +20,16 @@ public partial class RegionCaptureOverlayWindow : Window
     private Rect _selectionRect;
 
     public BitmapSource? SelectedBitmap { get; private set; }
+    public Rect SelectedBoundsDip { get; private set; }
 
-    public RegionCaptureOverlayWindow(Window ownerWindow, BitmapSource screenshot)
+    public RegionCaptureOverlayWindow(Window ownerWindow, Rect overlayBoundsDip, BitmapSource screenshot)
     {
         ArgumentNullException.ThrowIfNull(ownerWindow);
         ArgumentNullException.ThrowIfNull(screenshot);
 
         InitializeComponent();
 
-        _ownerWindow = ownerWindow;
+        _overlayBoundsDip = overlayBoundsDip;
         _screenshot = screenshot.IsFrozen
             ? screenshot
             : screenshot.CloneCurrentValue();
@@ -44,21 +45,23 @@ public partial class RegionCaptureOverlayWindow : Window
         SelectionImage.Clip = _selectionClip;
     }
 
-    public static BitmapSource? SelectArea(Window ownerWindow, BitmapSource screenshot)
+    public static RegionCaptureResult? SelectArea(Window ownerWindow, Rect overlayBoundsDip, BitmapSource screenshot)
     {
-        var overlay = new RegionCaptureOverlayWindow(ownerWindow, screenshot);
-        return overlay.ShowDialog() == true
-            ? overlay.SelectedBitmap
-            : null;
+        var overlay = new RegionCaptureOverlayWindow(ownerWindow, overlayBoundsDip, screenshot);
+        if (overlay.ShowDialog() == true && overlay.SelectedBitmap is not null)
+        {
+            return new RegionCaptureResult(overlay.SelectedBitmap, overlay.SelectedBoundsDip);
+        }
+
+        return null;
     }
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        var bounds = WindowScreenshotHelper.GetCaptureBoundsDip(_ownerWindow);
-        Left = bounds.Left;
-        Top = bounds.Top;
-        Width = bounds.Width;
-        Height = bounds.Height;
+        Left = _overlayBoundsDip.Left;
+        Top = _overlayBoundsDip.Top;
+        Width = _overlayBoundsDip.Width;
+        Height = _overlayBoundsDip.Height;
         Focus();
     }
 
@@ -73,6 +76,7 @@ public partial class RegionCaptureOverlayWindow : Window
                 break;
             case Key.Enter:
                 SelectedBitmap = CloneBitmap(_screenshot);
+                SelectedBoundsDip = new Rect(0, 0, Width, Height);
                 DialogResult = true;
                 Close();
                 e.Handled = true;
@@ -118,6 +122,7 @@ public partial class RegionCaptureOverlayWindow : Window
         }
 
         SelectedBitmap = CropSelection(_selectionRect);
+        SelectedBoundsDip = _selectionRect;
         DialogResult = true;
         Close();
     }
@@ -211,3 +216,5 @@ public partial class RegionCaptureOverlayWindow : Window
         return clone;
     }
 }
+
+public sealed record RegionCaptureResult(BitmapSource Bitmap, Rect SelectionBoundsDip);

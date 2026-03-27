@@ -799,9 +799,10 @@ public partial class OperatorPanel : Window
                 ? "Подготовка к финалу"
                 : _engine.StatusDescription;
         TxtSessionIndicator.Text = _sessionStarted ? "Сессия активна" : "Сессия неактивна";
-        TxtSessionIndicator.Foreground = _sessionStarted
-            ? (Brush)FindResource("AccentTealBrush")
-            : (Brush)FindResource("SecondaryTextBrush");
+        TxtSessionIndicator.Foreground = (Brush)FindResource("SecondaryTextBrush");
+        SessionLedDot.Foreground = _sessionStarted
+            ? new SolidColorBrush(Color.FromRgb(0x00, 0xCC, 0x66))
+            : new SolidColorBrush(Color.FromRgb(0x99, 0x33, 0x33));
         TxtModeIndicator.Text = "Репетиция";
         ModeIndicatorBadge.Visibility = _sessionStarted ? Visibility.Collapsed : Visibility.Visible;
         BroadcastIndicatorBadge.Visibility = _sessionStarted ? Visibility.Visible : Visibility.Collapsed;
@@ -1010,24 +1011,24 @@ public partial class OperatorPanel : Window
         BtnFillDemoRoster.Content = hasCompletedWinner ? "Создать демо-команду" : "Демо-состав";
         BtnConfirmRoster.Content = _rosterConfirmed
             ? hasCompletedWinner
-                ? "Новая команда утверждена"
-                : "Список утверждён"
+                ? "Команда утверждена"
+                : "Утверждено"
             : hasCompletedWinner
-                ? "✓ Утвердить новую команду"
-                : "✓ Утвердить состав";
+                ? "Утвердить новую команду"
+                : "Утвердить состав";
         BtnStartSession.Content = _sessionStarted
-            ? "▶ Сессия запущена"
+            ? "Сессия запущена"
             : isReadyForNextSession
-                ? "▶ Начать новую сессию"
+                ? "Начать новую сессию"
                 : isFreshNextSessionSetup
-                    ? "▶ Сначала соберите новую команду"
+                    ? "Сначала соберите новую команду"
                     : isDraftingNextSessionRoster && hasFullRoster
-                        ? "▶ Сначала утвердите новую команду"
+                        ? "Сначала утвердите новую команду"
                         : isDraftingNextSessionRoster
-                            ? "▶ Дособерите новую команду"
-                : "▶ Начать сессию";
-        BtnConfirmRoster.Style = (Style)FindResource(_rosterConfirmed ? "SetupConfirmedButton" : "SetupConfirmButton");
-        BtnStartSession.Style = (Style)FindResource(_sessionStarted || isNewTeamStartBlocked ? "SetupStartedButton" : "SetupStartButton");
+                            ? "Дособерите новую команду"
+                : "Начать сессию";
+        BtnConfirmRoster.Style = (Style)FindResource("GhostButton");
+        BtnStartSession.Style = (Style)FindResource("GhostButton");
         BtnConfirmRoster.IsEnabled = true;
         BtnConfirmRoster.IsHitTestVisible = !_sessionStarted && !_rosterConfirmed && hasFullRoster;
         BtnConfirmRoster.Opacity = _rosterConfirmed ? 0.96 : hasFullRoster ? 1 : 0.9;
@@ -1132,10 +1133,10 @@ public partial class OperatorPanel : Window
         BtnStartClockMain.IsHitTestVisible = isReady;
         BtnStartClockMain.Style = (Style)FindResource(
             isFinalDuel ? "PlayScenarioDuelButton"
-            : isPlaying ? "PlayScenarioLiveButton"
-            : isReady ? "PlayScenarioReadyButton"
+            : isPlaying ? "PlayStartClockActiveButton"
+            : isReady ? "PlayStartClockButton"
             : "PlayScenarioIdleButton");
-        BtnStartClockMain.Opacity = isReady ? 1 : isPlaying ? 0.98 : (_sessionStarted ? 0.9 : 0.86);
+        BtnStartClockMain.Opacity = isReady || isPlaying ? 1 : (_sessionStarted ? 0.9 : 0.86);
         var canPrepareRound = CanPrepareRoundNow();
         var canCloseRoundBlock = _sessionStarted && OperatorRoundFlowRules.CanCloseRoundBlock(state);
 
@@ -1544,6 +1545,7 @@ public partial class OperatorPanel : Window
         RefreshSetupChecklistStep(
             SetupChecklistStep1Border,
             TxtSetupChecklistStep1,
+            TxtSetupChecklistBadge1, "1",
             hasFullRoster,
             isFreshNextSessionSetup
                 ? "Прошлый состав закрыт. Добавьте первого игрока в новую команду."
@@ -1557,6 +1559,7 @@ public partial class OperatorPanel : Window
         RefreshSetupChecklistStep(
             SetupChecklistStep2Border,
             TxtSetupChecklistStep2,
+            TxtSetupChecklistBadge2, "2",
             _rosterConfirmed && hasFullRoster,
             isFreshNextSessionSetup
                 ? "После нового набора подтвердите новую команду."
@@ -1571,6 +1574,7 @@ public partial class OperatorPanel : Window
         RefreshSetupChecklistStep(
             SetupChecklistStep3Border,
             TxtSetupChecklistStep3,
+            TxtSetupChecklistBadge3, "3",
             _sessionStarted,
             isFreshNextSessionSetup
                 ? $"Новая сессия откроется после набора {totalSlots} игроков и утверждения состава."
@@ -1587,13 +1591,14 @@ public partial class OperatorPanel : Window
         RefreshSetupChecklistStep(
             SetupChecklistStep4Border,
             TxtSetupChecklistStep4,
+            TxtSetupChecklistBadge4, "4",
             launchedScreens > 0,
             launchedScreens > 0
                 ? BuildStudioScreensSummary()
                 : "Опционально: откройте нужные студийные экраны заранее.");
     }
 
-    private void RefreshSetupChecklistStep(Border border, TextBlock statusBlock, bool isComplete, string statusText)
+    private void RefreshSetupChecklistStep(Border border, TextBlock statusBlock, TextBlock badgeBlock, string stepNumber, bool isComplete, string statusText)
     {
         statusBlock.Text = statusText;
         var inactiveTextBrush = (Brush)FindResource("SetupChecklistCaptionBrush");
@@ -1612,6 +1617,21 @@ public partial class OperatorPanel : Window
         border.Background = isComplete
             ? completeBackgroundBrush
             : inactiveBackgroundBrush;
+
+        if (isComplete)
+        {
+            badgeBlock.Text = "\uE73E"; // checkmark
+            badgeBlock.FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets");
+            badgeBlock.FontSize = 13;
+            badgeBlock.Foreground = completeTextBrush;
+        }
+        else
+        {
+            badgeBlock.Text = stepNumber;
+            badgeBlock.FontFamily = new System.Windows.Media.FontFamily("Segoe UI");
+            badgeBlock.FontSize = 11;
+            badgeBlock.Foreground = (Brush)FindResource("SetupChecklistBadgeTextBrush");
+        }
     }
 
     private void RefreshServiceSummary()
@@ -3365,30 +3385,22 @@ public partial class OperatorPanel : Window
 
     private void BtnTakeScreenshot_Click(object sender, RoutedEventArgs e)
     {
+        var captureMode = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)
+            ? ScreenshotCaptureMode.Region
+            : ScreenshotCaptureMode.FullScreen;
+        OpenScreenshotCapture(captureMode);
+    }
+
+    private void OpenScreenshotCapture(ScreenshotCaptureMode captureMode)
+    {
         try
         {
-            UpdateLayout();
-            Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
-            var bitmap = WindowScreenshotHelper.Capture(this);
-            var selectedBitmap = RegionCaptureOverlayWindow.SelectArea(this, bitmap);
-            if (selectedBitmap is null)
-            {
-                return;
-            }
-
-            var screenshotFolder = ResolveScreenshotFolder();
-
-            var editor = new ScreenshotAnnotatorWindow(
-                selectedBitmap,
-                screenshotFolder,
+            ScreenCaptureWorkflow.TryOpenAnnotator(
+                this,
+                captureMode,
+                ResolveScreenshotFolder(),
                 "WeakestLink",
-                AppendLog)
-            {
-                Owner = this
-            };
-
-            editor.Show();
-            AppendLog("Снимок области открыт в редакторе разметки.");
+                AppendLog);
         }
         catch (Exception ex)
         {

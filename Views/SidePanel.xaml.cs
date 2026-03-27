@@ -56,6 +56,7 @@ public partial class SidePanel : Window
         RefreshScreenLayoutButtons();
         ApplyScreenLayout();
         ApplyMonitorChrome();
+        PreviewKeyDown += SidePanel_PreviewKeyDown;
         Loaded += (_, _) =>
         {
             if (_isPreviewMode)
@@ -273,7 +274,13 @@ public partial class SidePanel : Window
         ApplyScreenLayout();
     }
 
-    private void BtnTakeScreenshot_Click(object sender, RoutedEventArgs e) => CaptureScreenshot();
+    private void BtnTakeScreenshot_Click(object sender, RoutedEventArgs e)
+    {
+        var captureMode = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift)
+            ? ScreenshotCaptureMode.Region
+            : ScreenshotCaptureMode.FullScreen;
+        CaptureScreenshot(captureMode);
+    }
     private void BtnClose_Click(object sender, RoutedEventArgs e) => Close();
     private void BtnApplyPin_Click(object sender, RoutedEventArgs e)
     {
@@ -706,37 +713,56 @@ public partial class SidePanel : Window
         LiveStateOverlay.Visibility = Visibility.Collapsed;
     }
 
-    private void CaptureScreenshot()
+    private void SidePanel_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (!HandleScreenshotHotkeys(e))
+        {
+            return;
+        }
+
+        e.Handled = true;
+    }
+
+    private bool HandleScreenshotHotkeys(KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != (ModifierKeys.Control | ModifierKeys.Shift) || IsTextInputFocused())
+        {
+            return false;
+        }
+
+        switch (e.Key)
+        {
+            case Key.A:
+                CaptureScreenshot(ScreenshotCaptureMode.FullScreen);
+                return true;
+            case Key.Z:
+                CaptureScreenshot(ScreenshotCaptureMode.Region);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void CaptureScreenshot(ScreenshotCaptureMode captureMode)
     {
         try
         {
-            UpdateLayout();
-            Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
-            var bitmap = WindowScreenshotHelper.Capture(this);
-            var selectedBitmap = RegionCaptureOverlayWindow.SelectArea(this, bitmap);
-            if (selectedBitmap is null)
-            {
-                return;
-            }
-
-            var screenshotFolder = ResolveScreenshotFolder();
-
-            var editor = new ScreenshotAnnotatorWindow(
-                selectedBitmap,
-                screenshotFolder,
+            ScreenCaptureWorkflow.TryOpenAnnotator(
+                this,
+                captureMode,
+                ResolveScreenshotFolder(),
                 "WeakestLink_Monitor2",
-                message => TxtFooterHint.Text = message)
-            {
-                Owner = this
-            };
-
-            editor.Show();
-            TxtFooterHint.Text = "Снимок области открыт в редакторе разметки.";
+                message => TxtFooterHint.Text = message);
         }
         catch (Exception ex)
         {
             ObsidianMessageBox.Warn(this, $"Не удалось открыть редактор скриншота.\n{ex.Message}", "Скриншот Monitor 2");
         }
+    }
+
+    private static bool IsTextInputFocused()
+    {
+        return Keyboard.FocusedElement is TextBox or PasswordBox or ComboBox;
     }
 
     private static string ResolveScreenshotFolder()

@@ -826,14 +826,15 @@ public partial class BroadcastWindow : Window
         card.BorderBrush = Brushes.Transparent;
         card.BorderThickness = new Thickness(0);
         card.Background = Brushes.Transparent;
-        card.Opacity = isActive ? 1.0 : 0.92;
+        card.Opacity = isActive ? 1.0 : 0.95;
         card.Effect = new DropShadowEffect
         {
-            BlurRadius = isActive ? 26 : 12,
+            BlurRadius = isActive ? 24 : 16,
             Color = isActive
                 ? (isSuddenDeath ? Color.FromRgb(176, 38, 38) : Color.FromRgb(168, 123, 33))
                 : Colors.Black,
-            Opacity = isActive ? 0.34 : 0.12,
+            Opacity = isActive ? 0.28 : 0.10,
+            RenderingBias = RenderingBias.Quality,
             ShadowDepth = 0
         };
 
@@ -856,15 +857,19 @@ public partial class BroadcastWindow : Window
             Width = 54,
             Height = 54,
             Margin = new Thickness(4, 0, 4, 0),
-            IsHitTestVisible = false
+            IsHitTestVisible = false,
+            ClipToBounds = false
         };
+        ApplySoftRendering(badge);
 
-        badge.Children.Add(new Image
+        var badgeImage = new Image
         {
             Source = image,
             Stretch = Stretch.Uniform,
-            SnapsToDevicePixels = true
-        });
+            SnapsToDevicePixels = false
+        };
+        ApplySoftRendering(badgeImage);
+        badge.Children.Add(badgeImage);
 
         if (!value.HasValue)
         {
@@ -884,9 +889,10 @@ public partial class BroadcastWindow : Window
                     Text = number.ToString(),
                     Effect = new DropShadowEffect
                     {
-                        BlurRadius = 2,
-                        ShadowDepth = 2,
-                        Opacity = 0.72,
+                        BlurRadius = 4,
+                        ShadowDepth = 0,
+                        Opacity = 0.78,
+                        RenderingBias = RenderingBias.Quality,
                         Color = Colors.Black
                     }
                 }
@@ -919,9 +925,10 @@ public partial class BroadcastWindow : Window
             },
             Effect = new DropShadowEffect
             {
-                BlurRadius = 12,
+                BlurRadius = 14,
                 Color = Colors.Black,
-                Opacity = 0.32,
+                Opacity = 0.26,
+                RenderingBias = RenderingBias.Quality,
                 ShadowDepth = 0
             }
         };
@@ -1165,6 +1172,7 @@ public partial class BroadcastWindow : Window
 
         void PlaceChainElement(string key, FrameworkElement element, double left, double top, int zIndex)
         {
+            ApplySoftRendering(element);
             Panel.SetZIndex(element, zIndex);
 
             if (shouldAnimateLayout && _chainLayoutCache.TryGetValue(key, out var previous))
@@ -1270,15 +1278,30 @@ public partial class BroadcastWindow : Window
             Width = chipWidth,
             Height = chipHeight,
             IsHitTestVisible = false,
-            ClipToBounds = true
+            ClipToBounds = false,
+            Effect = new DropShadowEffect
+            {
+                BlurRadius = isActive ? 22 : isPassed ? 16 : 12,
+                Color = isActive
+                    ? Color.FromRgb(167, 41, 41)
+                    : isBankBase
+                        ? Color.FromRgb(68, 84, 112)
+                        : Color.FromRgb(6, 10, 17),
+                Opacity = isActive ? 0.24 : isPassed ? 0.15 : 0.10,
+                RenderingBias = RenderingBias.Quality,
+                ShadowDepth = 0
+            }
         };
+        ApplySoftRendering(grid);
 
-        grid.Children.Add(new Image
+        var chipImage = new Image
         {
             Source = texture,
             Stretch = Stretch.Fill,
-            SnapsToDevicePixels = true
-        });
+            SnapsToDevicePixels = false
+        };
+        ApplySoftRendering(chipImage);
+        grid.Children.Add(chipImage);
 
         // Центр текста строго на оси верхнего эллипса чипа (45.7% высоты текстуры)
         var chipEllipseCenterY = chipHeight * 0.457;
@@ -1304,9 +1327,10 @@ public partial class BroadcastWindow : Window
                 Effect = new DropShadowEffect
                 {
                     Color = Colors.Black,
-                    BlurRadius = 2,
+                    BlurRadius = 4,
                     ShadowDepth = 0,
-                    Opacity = 1.0
+                    Opacity = 0.82,
+                    RenderingBias = RenderingBias.Quality
                 }
             }
         });
@@ -1319,10 +1343,14 @@ public partial class BroadcastWindow : Window
         var animation = new DoubleAnimation
         {
             From = 1.0,
-            To = 1.06,
-            Duration = TimeSpan.FromMilliseconds(900),
+            To = 1.035,
+            Duration = TimeSpan.FromMilliseconds(1300),
             AutoReverse = true,
-            RepeatBehavior = RepeatBehavior.Forever
+            RepeatBehavior = RepeatBehavior.Forever,
+            EasingFunction = new SineEase
+            {
+                EasingMode = EasingMode.EaseInOut
+            }
         };
 
         element.RenderTransformOrigin = new Point(0.5, 0.5);
@@ -1351,10 +1379,10 @@ public partial class BroadcastWindow : Window
         {
             From = from,
             To = to,
-            Duration = TimeSpan.FromMilliseconds(320),
-            EasingFunction = new CubicEase
+            Duration = TimeSpan.FromMilliseconds(520),
+            EasingFunction = new SineEase
             {
-                EasingMode = EasingMode.EaseOut
+                EasingMode = EasingMode.EaseInOut
             }
         };
 
@@ -1386,15 +1414,26 @@ public partial class BroadcastWindow : Window
             Width = width,
             Height = height,
             IsHitTestVisible = false,
-            ClipToBounds = false
+            ClipToBounds = false,
+            Effect = new DropShadowEffect
+            {
+                BlurRadius = 16,
+                Color = Color.FromRgb(54, 69, 96),
+                Opacity = 0.16,
+                RenderingBias = RenderingBias.Quality,
+                ShadowDepth = 0
+            }
         };
+        ApplySoftRendering(grid);
 
-        grid.Children.Add(new Image
+        var bankImage = new Image
         {
             Source = texture,
             Stretch = Stretch.Fill,
-            SnapsToDevicePixels = true
-        });
+            SnapsToDevicePixels = false
+        };
+        ApplySoftRendering(bankImage);
+        grid.Children.Add(bankImage);
 
         // Цифра банка — центр строго на оси верхнего эллипса (49.1% высоты текстуры)
         // VerticalAlignment=Top + Margin top = ellipseCenter - halfTextHeight
@@ -1422,9 +1461,10 @@ public partial class BroadcastWindow : Window
                 Effect = new DropShadowEffect
                 {
                     Color = Colors.Black,
-                    BlurRadius = 2,
+                    BlurRadius = 4,
                     ShadowDepth = 0,
-                    Opacity = 1.0
+                    Opacity = 0.82,
+                    RenderingBias = RenderingBias.Quality
                 }
             }
         });
@@ -1466,9 +1506,10 @@ public partial class BroadcastWindow : Window
             BorderThickness = new Thickness(2),
             Effect = new DropShadowEffect
             {
-                BlurRadius = isActive ? 16 : 10,
+                BlurRadius = isActive ? 20 : 14,
                 Color = Colors.Black,
-                Opacity = isActive ? 0.30 : 0.20,
+                Opacity = isActive ? 0.26 : 0.16,
+                RenderingBias = RenderingBias.Quality,
                 ShadowDepth = 0
             },
             Child = new Grid
@@ -1598,6 +1639,16 @@ public partial class BroadcastWindow : Window
             : isPassed
                 ? CreateBrush(Color.FromRgb(84, 107, 152))
                 : CreateBrush(Color.FromRgb(61, 82, 116));
+    }
+
+    private static void ApplySoftRendering(FrameworkElement element)
+    {
+        element.SnapsToDevicePixels = false;
+        element.UseLayoutRounding = false;
+        RenderOptions.SetBitmapScalingMode(element, BitmapScalingMode.Fant);
+        RenderOptions.SetEdgeMode(element, EdgeMode.Unspecified);
+        TextOptions.SetTextFormattingMode(element, TextFormattingMode.Ideal);
+        TextOptions.SetTextHintingMode(element, TextHintingMode.Animated);
     }
 
     private Brush CreateTimerPlateFill(bool isPremium)

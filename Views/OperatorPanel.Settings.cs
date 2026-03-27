@@ -341,6 +341,12 @@ public partial class OperatorPanel
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
+        if (HandleScreenshotHotkeys(e))
+        {
+            e.Handled = true;
+            return;
+        }
+
         if (HandleQuestionEditorHotkeys(e))
         {
             e.Handled = true;
@@ -357,6 +363,26 @@ public partial class OperatorPanel
         {
             e.Handled = true;
             return;
+        }
+    }
+
+    private bool HandleScreenshotHotkeys(KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != (ModifierKeys.Control | ModifierKeys.Shift) || IsTextInputFocused())
+        {
+            return false;
+        }
+
+        switch (e.Key)
+        {
+            case Key.A:
+                OpenScreenshotCapture(ScreenshotCaptureMode.FullScreen);
+                return true;
+            case Key.Z:
+                OpenScreenshotCapture(ScreenshotCaptureMode.Region);
+                return true;
+            default:
+                return false;
         }
     }
 

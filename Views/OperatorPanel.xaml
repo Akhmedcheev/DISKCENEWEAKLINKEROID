@@ -148,10 +148,11 @@
                                Text="— Оператор"
                                FontSize="16"
                                Foreground="{StaticResource OperatorTextSecondaryBrush}" />
-                    <TextBlock Margin="24,0,0,0"
+                    <TextBlock x:Name="SessionLedDot"
+                               Margin="24,0,0,0"
                                Text="•"
                                FontSize="20"
-                               Foreground="{DynamicResource AccentTealBrush}" />
+                               Foreground="#993333" />
                     <TextBlock x:Name="TxtSessionIndicator"
                                Margin="8,0,0,0"
                                Width="152"
@@ -181,8 +182,8 @@
                         </Border>
                         <Border x:Name="BroadcastIndicatorBadge"
                                 Padding="14,5"
-                                Background="#24171B"
-                                BorderBrush="#57313A"
+                                Background="#1E1014"
+                                BorderBrush="#5C1E24"
                                 BorderThickness="1"
                                 CornerRadius="11"
                                 Visibility="Collapsed">
@@ -282,7 +283,7 @@
                             Height="30"
                             Margin="0,0,6,0"
                             Style="{StaticResource TopChromeIconButtonStyle}"
-                            ToolTip="Сделать скриншот"
+                            ToolTip="Скриншот монитора: клик — весь экран, Shift+клик — область, Ctrl+Shift+A/Z — хоткеи"
                             Click="BtnTakeScreenshot_Click">
                         <TextBlock FontFamily="Segoe MDL2 Assets"
                                    FontSize="11"
@@ -357,7 +358,7 @@
                             Height="22"
                             Margin="12,0,12,0"
                             VerticalAlignment="Center"
-                            Background="#2A2830" />
+                            Background="#232326" />
                     <Button Width="34"
                             Height="30"
                             Margin="0,0,6,0"
@@ -488,15 +489,15 @@
                                     </Border>
                                     <Border x:Name="RosterConfirmedBadge"
                                             Margin="12,4,0,0"
-                                            Padding="16,7"
-                                            Background="{StaticResource OperatorReadySurfaceBrush}"
-                                            BorderBrush="{StaticResource OperatorReadyBorderBrush}"
+                                            Padding="10,5"
+                                            Background="#1A1A1E"
+                                            BorderBrush="#2A2A2E"
                                             BorderThickness="1"
-                                            CornerRadius="12"
+                                            CornerRadius="8"
                                             Visibility="Collapsed">
-                                        <TextBlock Text="✓ Утверждён"
-                                                   Foreground="{StaticResource OperatorReadyTextBrush}"
-                                                   FontWeight="Bold" />
+                                        <TextBlock Text="✓"
+                                                   Foreground="#6A6A72"
+                                                   FontSize="13" />
                                     </Border>
                                 </StackPanel>
 
@@ -538,18 +539,18 @@
                                             Margin="0,0,6,0"
                                             Padding="12,9"
                                             VerticalAlignment="Center"
-                                            Style="{StaticResource SetupConfirmButton}"
+                                            Style="{StaticResource GhostButton}"
                                             FontSize="13"
-                                            Content="✓ Утвердить состав"
+                                            Content="Утвердить состав"
                                             Click="BtnConfirmRoster_Click" />
                                     <Button x:Name="BtnStartSession"
                                             Grid.Column="3"
                                             MinHeight="40"
                                             Padding="12,9"
                                             VerticalAlignment="Center"
-                                            Style="{StaticResource SetupStartButton}"
+                                            Style="{StaticResource GhostButton}"
                                             FontSize="13"
-                                            Content="▶ Начать сессию"
+                                            Content="Начать сессию"
                                             Click="BtnStartSession_Click" />
                                 </Grid>
                             </Grid>
@@ -819,7 +820,7 @@
                                                     <Border.Effect>
                                                         <DropShadowEffect BlurRadius="18"
                                                                           ShadowDepth="8"
-                                                                          Color="#090A0D"
+                                                                          Color="#0C0C0E"
                                                                           Opacity="0.26" />
                                                     </Border.Effect>
                                                 <Grid>
@@ -853,7 +854,7 @@
                                                                 CornerRadius="22"
                                                                 BorderBrush="{StaticResource SetupCardBadgeBorderBrush}"
                                                                 BorderThickness="1"
-                                                                Background="#14181E">
+                                                                Background="#141416">
                                                             <TextBlock HorizontalAlignment="Center"
                                                                        VerticalAlignment="Center"
                                                                        FontWeight="Bold"
@@ -912,8 +913,8 @@
                                                             <Border.Background>
                                                                 <LinearGradientBrush StartPoint="0,0"
                                                                                      EndPoint="1,1">
-                                                                    <GradientStop Color="#1C212C" Offset="0" />
-                                                                    <GradientStop Color="#181C25" Offset="1" />
+                                                                    <GradientStop Color="#1E1E22" Offset="0" />
+                                                                    <GradientStop Color="#1A1A1E" Offset="1" />
                                                                 </LinearGradientBrush>
                                                             </Border.Background>
                                                             <Grid>
@@ -923,7 +924,7 @@
                                                                         HorizontalAlignment="Right"
                                                                         VerticalAlignment="Top"
                                                                         Margin="0,-12,-4,0"
-                                                                        Background="#38C77D86"
+                                                                        Background="#38808088"
                                                                         CornerRadius="28"
                                                                         Opacity="0.5">
                                                                     <Border.Effect>
@@ -937,13 +938,13 @@
                                                                         VerticalAlignment="Top"
                                                                         Margin="0,-8,-1,0"
                                                                         CornerRadius="24"
-                                                                        Background="#1A1F27"
-                                                                        BorderBrush="#B56E81"
+                                                                        Background="#1A1A1E"
+                                                                        BorderBrush="#3A3A3E"
                                                                         BorderThickness="1.2">
                                                                     <Grid>
                                                                         <Border Margin="6"
                                                                                 Background="Transparent"
-                                                                                BorderBrush="#3A4250"
+                                                                                BorderBrush="#2A2A2E"
                                                                                 BorderThickness="1"
                                                                                 CornerRadius="18"
                                                                                 Opacity="0.78" />
@@ -1010,8 +1011,8 @@
                                                         <Border x:Name="ProfileFooterStrip"
                                                                 Grid.Row="2"
                                                                 Padding="14,0"
-                                                                Background="#13171E"
-                                                                BorderBrush="#2E3340"
+                                                                Background="#141416"
+                                                                BorderBrush="#2A2A2E"
                                                                 BorderThickness="1"
                                                                 CornerRadius="16">
                                                             <Grid>
@@ -1085,7 +1086,7 @@
                                                                 <Border.Effect>
                                                                     <DropShadowEffect BlurRadius="12"
                                                                                       ShadowDepth="4"
-                                                                                      Color="#081123"
+                                                                                      Color="#0C0C0E"
                                                                                       Opacity="0.34" />
                                                                 </Border.Effect>
                                                                 <Grid>
@@ -1154,9 +1155,9 @@
                                                 <Setter TargetName="StatusChip" Property="Visibility" Value="Visible" />
                                                 <Setter TargetName="SlotBadge" Property="BorderBrush" Value="{DynamicResource SetupCardBadgeBorderBrush}" />
                                                 <Setter TargetName="SlotBadge" Property="Background" Value="{DynamicResource SetupCardBadgeBackgroundBrush}" />
-                                                <Setter TargetName="StatusChip" Property="Background" Value="#151C18" />
-                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="{StaticResource OperatorReadyBorderBrush}" />
-                                                <Setter TargetName="StatusChipText" Property="Foreground" Value="{StaticResource OperatorReadyTextBrush}" />
+                                                <Setter TargetName="StatusChip" Property="Background" Value="#1A1A1E" />
+                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="#2A2A2E" />
+                                                <Setter TargetName="StatusChipText" Property="Foreground" Value="#9A9AA2" />
                                                 <Setter TargetName="StatusChipDot" Property="Fill" Value="{StaticResource SetupCardAvailableBrush}" />
                                                 <Setter TargetName="StatusChipGlow" Property="Fill" Value="{StaticResource SetupCardAvailableGlowBrush}" />
                                                 <Setter TargetName="StatusChipGlow" Property="Opacity" Value="0.26" />
@@ -1164,7 +1165,7 @@
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding IsEmpty}" Value="False">
                                                 <Setter TargetName="CardRoot" Property="Background" Value="{StaticResource OperatorCardBrush}" />
-                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="#765D68" />
+                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="#3A3A3E" />
                                                 <Setter TargetName="CardWatermark" Property="Visibility" Value="Collapsed" />
                                                 <Setter TargetName="StatusChip" Property="Visibility" Value="Collapsed" />
                                                 <Setter TargetName="StatusChipGlow" Property="Opacity" Value="0.18" />
@@ -1175,31 +1176,31 @@
                                                 <Setter TargetName="AvatarText" Property="Visibility" Value="Collapsed" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding IsConfirmed}" Value="True">
-                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="{StaticResource OperatorReadyBorderBrush}" />
+                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="#3A3A3E" />
                                                 <Setter TargetName="SlotBadge" Property="BorderBrush" Value="{StaticResource SetupCardBadgeBorderBrush}" />
                                                 <Setter TargetName="SlotBadge" Property="Background" Value="{StaticResource SetupCardBadgeBackgroundBrush}" />
-                                                <Setter TargetName="StatusChip" Property="Background" Value="{StaticResource OperatorReadySurfaceBrush}" />
-                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="{StaticResource OperatorReadyBorderBrush}" />
+                                                <Setter TargetName="StatusChip" Property="Background" Value="#141616" />
+                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="#3A3A3E" />
                                                 <Setter TargetName="StatusChipText" Property="Foreground" Value="{StaticResource OperatorReadyTextBrush}" />
                                                 <Setter TargetName="StatusChipDot" Property="Fill" Value="{StaticResource OperatorReadyBrush}" />
                                                 <Setter TargetName="StatusChipGlow" Property="Fill" Value="{StaticResource OperatorReadyBrush}" />
                                                 <Setter TargetName="StatusChipGlow" Property="Opacity" Value="0.26" />
-                                                <Setter TargetName="AvatarCoin" Property="BorderBrush" Value="{StaticResource OperatorReadyBorderBrush}" />
-                                                <Setter TargetName="ProfileFooterStrip" Property="BorderBrush" Value="{StaticResource OperatorReadyBorderBrush}" />
+                                                <Setter TargetName="AvatarCoin" Property="BorderBrush" Value="#3A3A3E" />
+                                                <Setter TargetName="ProfileFooterStrip" Property="BorderBrush" Value="#3A3A3E" />
                                                 <Setter TargetName="FilledStatusBadgeText" Property="Foreground" Value="{StaticResource OperatorReadyTextBrush}" />
-                                                <Setter TargetName="CardBottomAccent" Property="Background" Value="{StaticResource OperatorReadyBrush}" />
+                                                <Setter TargetName="CardBottomAccent" Property="Background" Value="Transparent" />
                                                 <Setter TargetName="CardBottomAccent" Property="Opacity" Value="0" />
                                                 <Setter TargetName="CardWatermark" Property="Opacity" Value="0.06" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
-                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="#A47A87" />
-                                                <Setter TargetName="CardBottomAccent" Property="Background" Value="#A47A87" />
+                                                <Setter TargetName="CardRoot" Property="BorderBrush" Value="#4A4A50" />
+                                                <Setter TargetName="CardBottomAccent" Property="Background" Value="Transparent" />
                                                 <Setter TargetName="CardBottomAccent" Property="Opacity" Value="0" />
-                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="#A47A87" />
-                                                <Setter TargetName="AvatarCoin" Property="BorderBrush" Value="#D594A6" />
+                                                <Setter TargetName="StatusChip" Property="BorderBrush" Value="#4A4A50" />
+                                                <Setter TargetName="AvatarCoin" Property="BorderBrush" Value="#4A4A50" />
                                                 <Setter TargetName="AvatarAura" Property="Opacity" Value="0.72" />
                                                 <Setter TargetName="EmptyActionGlow" Property="Opacity" Value="0.34" />
-                                                <Setter TargetName="EmptyActionFrame" Property="BorderBrush" Value="#85AFFF" />
+                                                <Setter TargetName="EmptyActionFrame" Property="BorderBrush" Value="#4A4A50" />
                                                 <Setter TargetName="EmptyActionInnerStroke" Property="Opacity" Value="0.74" />
                                             </DataTrigger>
                                         </DataTemplate.Triggers>
@@ -1295,7 +1296,7 @@
                         </Border>
                         <Border x:Name="DimGameplayLeftScrim"
                                 Background="#9A101217"
-                                BorderBrush="#2F333B"
+                                BorderBrush="#2A2A2E"
                                 BorderThickness="1"
                                 CornerRadius="22"
                                 Opacity="0"
@@ -1486,7 +1487,7 @@
                                                         Margin="0,12,0,0"
                                                         Padding="12,6"
                                                         HorizontalAlignment="Center"
-                                                        Background="#241A11"
+                                                        Background="#1E1A0E"
                                                         BorderBrush="{StaticResource OperatorGoldBrush}"
                                                         BorderThickness="1"
                                                         CornerRadius="12"
@@ -1549,8 +1550,8 @@
                                             Grid.Row="1"
                                             MinHeight="198"
                                             Padding="24,20,24,18"
-                                            Background="#16191E"
-                                            BorderBrush="#38404C"
+                                            Background="#161618"
+                                            BorderBrush="#2A2A2E"
                                             BorderThickness="1"
                                             CornerRadius="24">
                                         <Grid>
@@ -1564,11 +1565,11 @@
                                                     IsHitTestVisible="False">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                                        <GradientStop Color="#253B60" Offset="0" />
-                                                        <GradientStop Color="#1F3252" Offset="0.16" />
-                                                        <GradientStop Color="#18243D" Offset="0.34" />
-                                                        <GradientStop Color="#16191E" Offset="0.54" />
-                                                        <GradientStop Color="#16191E" Offset="1" />
+                                                        <GradientStop Color="#1E3A5F" Offset="0" />
+                                                        <GradientStop Color="#162A4A" Offset="0.16" />
+                                                        <GradientStop Color="#141416" Offset="0.34" />
+                                                        <GradientStop Color="#161618" Offset="0.54" />
+                                                        <GradientStop Color="#161618" Offset="1" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                             </Border>
@@ -1582,8 +1583,8 @@
                                                                          GradientOrigin="0.12,0.24"
                                                                          RadiusX="0.52"
                                                                          RadiusY="0.92">
-                                                        <GradientStop Color="#D6DAE2" Offset="0" />
-                                                        <GradientStop Color="#676E79" Offset="0.46" />
+                                                        <GradientStop Color="#F0F0F2" Offset="0" />
+                                                        <GradientStop Color="#5A5A62" Offset="0.46" />
                                                         <GradientStop Color="#00676E79" Offset="1" />
                                                     </RadialGradientBrush>
                                                 </Border.Background>
@@ -1598,7 +1599,7 @@
                                                        Margin="24,6,24,24"
                                                        FontSize="32"
                                                        FontWeight="SemiBold"
-                                                       Foreground="#F5F4F1"
+                                                       Foreground="#F0F0F2"
                                                        LineHeight="40"
                                                        TextAlignment="Center"
                                                        TextWrapping="Wrap"
@@ -1611,13 +1612,13 @@
                                                     <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
                                                 <Border Height="1"
-                                                        Background="#353B46" />
+                                                        Background="#2A2A2E" />
                                                 <TextBlock Grid.Row="1"
                                                            Margin="0,12,0,0"
                                                            HorizontalAlignment="Center"
                                                            FontSize="13"
                                                            FontWeight="Bold"
-                                                           Foreground="#A8ADB6"
+                                                           Foreground="#8E8E96"
                                                            Text="ПРАВИЛЬНЫЙ ОТВЕТ" />
                                                 <TextBlock x:Name="TxtAnswer"
                                                            Grid.Row="2"
@@ -1647,8 +1648,8 @@
 
                                 <Border x:Name="PlayRoundScenarioBorder"
                                         MinHeight="78"
-                                        Background="#191C21"
-                                        BorderBrush="#232C3D"
+                                        Background="#1A1A1E"
+                                        BorderBrush="#232326"
                                         BorderThickness="1"
                                         CornerRadius="18"
                                         Padding="12">
@@ -1664,7 +1665,7 @@
                                                 Height="60"
                                                 MinWidth="184"
                                                 HorizontalAlignment="Right"
-                                                Style="{StaticResource PlayScenarioIdleButton}"
+                                                Style="{StaticResource PlayStartClockButton}"
                                                 ToolTip="Горячая клавиша: S / F7"
                                                 Click="BtnStartClock_Click">
                                             <StackPanel>
@@ -1689,7 +1690,7 @@
                                             <TextBlock x:Name="TxtRoundActionHint"
                                                        Margin="0,6,0,0"
                                                        FontSize="15"
-                                                       Foreground="#D1D6DE"
+                                                       Foreground="#B0B0B8"
                                                        TextWrapping="Wrap"
                                                        MaxHeight="44"
                                                        Text="Подготовьте раунд и запустите таймер, когда студия готова." />
@@ -1786,8 +1787,8 @@
                                 <Border Width="28"
                                         Height="28"
                                         Margin="0,0,10,0"
-                                        Background="#12151A"
-                                        BorderBrush="#2C3138"
+                                        Background="#131315"
+                                        BorderBrush="#2A2A2E"
                                         BorderThickness="1"
                                         CornerRadius="9">
                                     <TextBlock HorizontalAlignment="Center"
@@ -1799,8 +1800,8 @@
                                 <Border Width="4" CornerRadius="2" Margin="0,2,10,2" VerticalAlignment="Stretch">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#E9E6DE" Offset="0" />
-                                            <GradientStop Color="#BFC4CD" Offset="1" />
+                                            <GradientStop Color="#F0F0F2" Offset="0" />
+                                            <GradientStop Color="#8E8E96" Offset="1" />
                                         </LinearGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -1911,7 +1912,7 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <Border Width="38" Height="38" CornerRadius="10" VerticalAlignment="Center"
-                                            Background="#211B14">
+                                            Background="#1E1A0E">
                                         <TextBlock Text="&#xE734;" FontFamily="Segoe MDL2 Assets" FontSize="17"
                                                    Foreground="{DynamicResource OperatorGoldBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
@@ -1931,7 +1932,7 @@
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <Border Width="38" Height="38" CornerRadius="10" VerticalAlignment="Center"
-                                            Background="#21151A">
+                                            Background="#1E1014">
                                         <TextBlock Text="&#xE823;" FontFamily="Segoe MDL2 Assets" FontSize="17"
                                                    Foreground="{DynamicResource OperatorRoseBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
@@ -2074,8 +2075,8 @@
                                             <Border Width="4" CornerRadius="2" Margin="0,2,10,2" VerticalAlignment="Stretch">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#E9E6DE" Offset="0" />
-                                                        <GradientStop Color="#BFC4CD" Offset="1" />
+                                                        <GradientStop Color="#F0F0F2" Offset="0" />
+                                                        <GradientStop Color="#8E8E96" Offset="1" />
                                                     </LinearGradientBrush>
                                                 </Border.Background>
                                             </Border>
@@ -2083,7 +2084,7 @@
                                                        VerticalAlignment="Center"
                                                        FontFamily="Segoe MDL2 Assets"
                                                        FontSize="14"
-                                                       Foreground="#8F95A0"
+                                                       Foreground="#8E8E96"
                                                        Text="&#xE8D1;" />
                                             <TextBlock x:Name="TxtVotingMatrixTitle"
                                                        VerticalAlignment="Center"
@@ -2253,9 +2254,9 @@
                                 <!-- (детали голосования перенесены в Grid.Row="2" ниже) -->
 
                                 <!-- LEGACY: replaced stepper header, keeping detail border below -->
-                                <Border Background="#10151D"
+                                <Border Background="#111113"
                                         Visibility="Collapsed"
-                                        BorderBrush="#2C3139"
+                                        BorderBrush="#2A2A2E"
                                         BorderThickness="1"
                                         CornerRadius="13"
                                         Padding="11,9">
@@ -2277,7 +2278,7 @@
                                                            VerticalAlignment="Center"
                                                            FontFamily="Segoe MDL2 Assets"
                                                            FontSize="14"
-                                                           Foreground="#8F95A0"
+                                                           Foreground="#8E8E96"
                                                            Text="&#xE8D1;" />
                                                 <TextBlock x:Name="TxtFilmSectionTitle"
                                                            VerticalAlignment="Center"
@@ -2542,8 +2543,8 @@
                                                 Grid.Row="3"
                                                 Margin="0,24,0,0"
                                                 Padding="18,16"
-                                                Background="#2B141B"
-                                                BorderBrush="#D0464F"
+                                                Background="#1C1A1A"
+                                                BorderBrush="#605050"
                                                 BorderThickness="1"
                                                 CornerRadius="12"
                                                 Visibility="Collapsed">
@@ -2769,7 +2770,7 @@
                                         <StackPanel MinWidth="176">
                                             <TextBlock Text="ШОРТКАТЫ"
                                                        Style="{StaticResource LabelTextStyle}"
-                                                       Foreground="{DynamicResource OperatorGoldBrush}" />
+                                                       Foreground="{DynamicResource OperatorCardTextBrush}" />
                                             <TextBlock Margin="0,6,0,0"
                                                        Foreground="{DynamicResource PrimaryTextBrush}"
                                                        FontWeight="SemiBold"
@@ -2907,7 +2908,7 @@
                                                 Orientation="Horizontal">
                                         <Button x:Name="BtnFilterAllQuestions"
                                                 Margin="0,0,10,0"
-                                                Style="{StaticResource SmallPillButtonActive}"
+                                                Style="{StaticResource QuestionEditorFilterPillActive}"
                                                 Content="Все"
                                                 Click="BtnFilterAllQuestions_Click" />
                                         <Button x:Name="BtnFilterRoundsQuestions"
@@ -2927,7 +2928,7 @@
                                     <TextBlock HorizontalAlignment="Right"
                                                Text="СТРАНИЦА"
                                                Style="{StaticResource LabelTextStyle}"
-                                               Foreground="{DynamicResource OperatorGoldBrush}" />
+                                               Foreground="{DynamicResource OperatorCardTextBrush}" />
                                     <StackPanel Margin="0,10,0,0"
                                                 Orientation="Horizontal"
                                                 HorizontalAlignment="Right">
@@ -3181,7 +3182,7 @@
                                                 Grid.Row="5"
                                                 Margin="0,6,0,0"
                                                 MinHeight="40"
-                                                Style="{StaticResource AccentButton}"
+                                                Style="{StaticResource QuestionEditorSaveButton}"
                                                 ToolTip="Сохранить запись (Ctrl+S)"
                                                 Click="BtnQuestionSave_Click">
                                             <StackPanel Orientation="Horizontal"
@@ -3219,8 +3220,8 @@
                                 <Border Width="4" Margin="0,2,12,2" CornerRadius="2">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#E9E6DE" Offset="0" />
-                                            <GradientStop Color="#BFC4CD" Offset="1" />
+                                            <GradientStop Color="#F0F0F2" Offset="0" />
+                                            <GradientStop Color="#8E8E96" Offset="1" />
                                         </LinearGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -3234,7 +3235,7 @@
                                     CornerRadius="16">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Рапортов:" Foreground="#9197A0" FontSize="12" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="TxtSessionArchiveCountBadge" Margin="8,0,0,0" Foreground="#F5F4F1" FontSize="12" FontWeight="Bold" Text="0" />
+                                    <TextBlock x:Name="TxtSessionArchiveCountBadge" Margin="8,0,0,0" Foreground="#F0F0F2" FontSize="12" FontWeight="Bold" Text="0" />
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -3281,15 +3282,15 @@
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
                                     <StackPanel>
-                                        <TextBlock Text="Каталог рапортов" FontSize="17" FontWeight="Bold" Foreground="#F5F4F1" />
+                                        <TextBlock Text="Каталог рапортов" FontSize="17" FontWeight="Bold" Foreground="#F0F0F2" />
                                         <TextBlock Margin="0,6,0,0" Foreground="#9197A0" FontSize="12" TextWrapping="Wrap" Text="Выберите игру слева, чтобы открыть её таблицу." />
                                     </StackPanel>
                                     <Grid Grid.Row="1" Margin="0,16,0,0">
-                                        <Border x:Name="SessionArchiveListEmptyState" Padding="18" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16" Visibility="Collapsed">
+                                        <Border x:Name="SessionArchiveListEmptyState" Padding="18" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16" Visibility="Collapsed">
                                             <StackPanel>
-                                                <TextBlock Text="Рапортов пока нет" FontSize="18" FontWeight="Bold" Foreground="#F5F4F1" />
+                                                <TextBlock Text="Рапортов пока нет" FontSize="18" FontWeight="Bold" Foreground="#F0F0F2" />
                                                 <TextBlock Margin="0,8,0,0" Foreground="#9197A0" FontSize="12" TextWrapping="Wrap" Text="После финала сохраните HTML или таблицу по игре, и они появятся здесь." />
-                                                <TextBlock x:Name="TxtSessionArchivePrimaryFolder" Margin="0,14,0,0" Foreground="#E9E6DE" FontSize="11" TextWrapping="Wrap" Text="—" />
+                                                <TextBlock x:Name="TxtSessionArchivePrimaryFolder" Margin="0,14,0,0" Foreground="#F0F0F2" FontSize="11" TextWrapping="Wrap" Text="—" />
                                             </StackPanel>
                                         </Border>
                                         <ListBox x:Name="SessionArchiveList"
@@ -3309,7 +3310,7 @@
                                                                 <Border x:Name="ItemBorder"
                                                                         Padding="14"
                                                                         Background="#121419"
-                                                                        BorderBrush="#2C3139"
+                                                                        BorderBrush="#2A2A2E"
                                                                         BorderThickness="1"
                                                                         CornerRadius="16">
                                                                     <ContentPresenter />
@@ -3337,14 +3338,14 @@
                                                                 <ColumnDefinition Width="Auto" />
                                                             </Grid.ColumnDefinitions>
                                                             <TextBlock Text="{Binding DisplayTitle}"
-                                                                       Foreground="#F5F4F1"
+                                                                       Foreground="#F0F0F2"
                                                                        FontSize="16"
                                                                        FontWeight="Bold"
                                                                        TextTrimming="CharacterEllipsis" />
                                                             <Border Grid.Column="1"
                                                                     Padding="10,4"
-                                                                    Background="#16191E"
-                                                                    BorderBrush="#353B46"
+                                                                    Background="#161618"
+                                                                    BorderBrush="#2A2A2E"
                                                                     BorderThickness="1"
                                                                     CornerRadius="12">
                                                                 <TextBlock Text="{Binding FormatLabel}"
@@ -3359,7 +3360,7 @@
                                                                    Text="{Binding DisplaySubtitle}"
                                                                    TextWrapping="Wrap" />
                                                         <TextBlock Margin="0,8,0,0"
-                                                                   Foreground="#E9E6DE"
+                                                                   Foreground="#F0F0F2"
                                                                    FontSize="11"
                                                                    Text="{Binding GeneratedAtLabel}" />
                                                     </StackPanel>
@@ -3384,7 +3385,7 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock x:Name="TxtSessionArchiveSelectedTitle" FontSize="22" FontWeight="Bold" Foreground="#F5F4F1" Text="Выберите рапорт" />
+                                            <TextBlock x:Name="TxtSessionArchiveSelectedTitle" FontSize="22" FontWeight="Bold" Foreground="#F0F0F2" Text="Выберите рапорт" />
                                             <TextBlock x:Name="TxtSessionArchiveSelectedMeta" Margin="0,6,0,0" Foreground="#9197A0" FontSize="12" TextWrapping="Wrap" Text="Слева появится список завершённых сессий." />
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -3407,25 +3408,25 @@
                                     </Grid>
 
                                     <UniformGrid Grid.Row="1" Margin="0,16,0,0" Columns="4">
-                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16">
+                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16">
                                             <StackPanel>
                                                 <TextBlock Text="ПОБЕДИТЕЛЬ" Style="{StaticResource LabelTextStyle}" />
                                                 <TextBlock x:Name="TxtSessionArchiveWinnerValue" Margin="0,8,0,0" Foreground="#F4D77A" FontSize="22" FontWeight="Bold" Text="—" />
                                             </StackPanel>
                                         </Border>
-                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16">
+                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16">
                                             <StackPanel>
                                                 <TextBlock Text="ФИНАЛИСТ 2" Style="{StaticResource LabelTextStyle}" />
-                                                <TextBlock x:Name="TxtSessionArchiveRunnerUpValue" Margin="0,8,0,0" Foreground="#F5F4F1" FontSize="22" FontWeight="Bold" Text="—" />
+                                                <TextBlock x:Name="TxtSessionArchiveRunnerUpValue" Margin="0,8,0,0" Foreground="#F0F0F2" FontSize="22" FontWeight="Bold" Text="—" />
                                             </StackPanel>
                                         </Border>
-                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16">
+                                        <Border Margin="0,0,10,0" Padding="14,12" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16">
                                             <StackPanel>
                                                 <TextBlock Text="СЧЁТ" Style="{StaticResource LabelTextStyle}" />
-                                                <TextBlock x:Name="TxtSessionArchiveScoreValue" Margin="0,8,0,0" Foreground="#F5F4F1" FontSize="22" FontWeight="Bold" Text="—" />
+                                                <TextBlock x:Name="TxtSessionArchiveScoreValue" Margin="0,8,0,0" Foreground="#F0F0F2" FontSize="22" FontWeight="Bold" Text="—" />
                                             </StackPanel>
                                         </Border>
-                                        <Border Padding="14,12" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16">
+                                        <Border Padding="14,12" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16">
                                             <StackPanel>
                                                 <TextBlock Text="ВЫИГРЫШ" Style="{StaticResource LabelTextStyle}" />
                                                 <TextBlock x:Name="TxtSessionArchiveWinningsValue" Margin="0,8,0,0" Foreground="#7CE2B3" FontSize="22" FontWeight="Bold" Text="—" />
@@ -3447,9 +3448,9 @@
                                     </Grid>
 
                                     <Grid Grid.Row="3" Margin="0,16,0,0">
-                                        <Border x:Name="SessionArchivePreviewEmptyState" Padding="18" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="16">
+                                        <Border x:Name="SessionArchivePreviewEmptyState" Padding="18" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="16">
                                             <StackPanel>
-                                                <TextBlock Text="Таблица появится после выбора рапорта" FontSize="18" FontWeight="Bold" Foreground="#F5F4F1" />
+                                                <TextBlock Text="Таблица появится после выбора рапорта" FontSize="18" FontWeight="Bold" Foreground="#F0F0F2" />
                                                 <TextBlock x:Name="TxtSessionArchivePreviewEmptyText" Margin="0,8,0,0" Foreground="#9197A0" FontSize="12" TextWrapping="Wrap" Text="Выберите файл слева, и здесь откроется состав и статистика игроков." />
                                             </StackPanel>
                                         </Border>
@@ -3523,8 +3524,8 @@
                                 <Border Width="4" CornerRadius="2" Margin="0,2,12,2" VerticalAlignment="Stretch">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#E9E6DE" Offset="0" />
-                                            <GradientStop Color="#BFC4CD" Offset="1" />
+                                            <GradientStop Color="#F0F0F2" Offset="0" />
+                                            <GradientStop Color="#8E8E96" Offset="1" />
                                         </LinearGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -3532,7 +3533,7 @@
                             </StackPanel>
 
                             <!-- Ваш интерфейс -->
-                            <Border Margin="0,18,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,18,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="Ваш интерфейс" FontSize="16" FontWeight="SemiBold" Foreground="White" />
                                     <TextBlock Text="Переключение языка интерфейса и локализации." Foreground="#767C86" FontSize="12" Margin="0,4,0,12" />
@@ -3544,7 +3545,7 @@
                             </Border>
 
                             <!-- Пропустить вступление -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -3559,7 +3560,7 @@
                             </Border>
 
                             <!-- Подзвучивать события -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -3573,7 +3574,7 @@
                                 </Grid>
                             </Border>
 
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -3591,7 +3592,7 @@
                             </Border>
 
                             <!-- Громкость -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="Громкость" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,12" />
                                     <Grid>
@@ -3618,7 +3619,7 @@
                             </Border>
 
                             <!-- Экраны, хромакей и отладка -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="Экраны, хромакей и отладка" FontSize="16" FontWeight="SemiBold" Foreground="White" />
                                     <TextBlock Text="Основной хромакей-фон клиентских экранов и отладка кнопок." Foreground="#767C86" FontSize="12" Margin="0,4,0,12" />
@@ -3633,7 +3634,7 @@
                             </Border>
 
                             <!-- PIN-код Web Remote -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="PIN-код Web Remote" FontSize="16" FontWeight="SemiBold" Foreground="White" />
                                     <TextBlock Text="PIN для защиты удалённого пульта." Foreground="#767C86" FontSize="12" Margin="0,4,0,10" />
@@ -3653,7 +3654,7 @@
                             </Border>
 
                             <!-- Диагностика -->
-                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#191C21" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Margin="0,12,0,0" Padding="18" CornerRadius="14" Background="#1A1A1E" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="Диагностика" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10" />
                                     <TextBlock x:Name="TxtServerStatus" FontSize="14" Text="TCP сервер: —" Foreground="#B4B8C0" />
@@ -3676,14 +3677,14 @@
               Grid.Column="1"
               Grid.Row="1"
               Margin="14,14,18,14"
-              Background="#F20E131B"
+              Background="#F20C0C0E"
               Panel.ZIndex="90"
               Visibility="Collapsed">
             <Border HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     MaxWidth="1220"
-                    Background="#111723"
-                    BorderBrush="#30353F"
+                    Background="#141416"
+                    BorderBrush="#2A2A2E"
                     BorderThickness="1"
                     CornerRadius="{StaticResource ShellCornerRadius}">
                 <Grid Margin="48">
@@ -3697,8 +3698,8 @@
 
                     <Border Padding="14,6"
                             HorizontalAlignment="Left"
-                            Background="#1D2128"
-                            BorderBrush="#343B46"
+                            Background="#1A1A1E"
+                            BorderBrush="#2A2A2E"
                             BorderThickness="1"
                             CornerRadius="14">
                         <TextBlock x:Name="TxtTransitionBadge"
@@ -3723,8 +3724,8 @@
                         </Grid.ColumnDefinitions>
                         <Border Margin="0,0,14,0"
                                 Padding="18"
-                                Background="#17191E"
-                                BorderBrush="#30353F"
+                                Background="#1A1A1E"
+                                BorderBrush="#2A2A2E"
                                 BorderThickness="1"
                                 CornerRadius="18">
                             <StackPanel>
@@ -3741,8 +3742,8 @@
                         <Border Grid.Column="1"
                                 Margin="0,0,14,0"
                                 Padding="18"
-                                Background="#17191E"
-                                BorderBrush="#30353F"
+                                Background="#1A1A1E"
+                                BorderBrush="#2A2A2E"
                                 BorderThickness="1"
                                 CornerRadius="18">
                             <StackPanel>
@@ -3759,8 +3760,8 @@
                         </Border>
                         <Border Grid.Column="2"
                                 Padding="18"
-                                Background="#17191E"
-                                BorderBrush="#30353F"
+                                Background="#1A1A1E"
+                                BorderBrush="#2A2A2E"
                                 BorderThickness="1"
                                 CornerRadius="18">
                             <StackPanel>
@@ -3780,8 +3781,8 @@
                             Grid.Row="3"
                             Margin="0,26,0,0"
                             Padding="22"
-                            Background="#10161F"
-                            BorderBrush="#2A3750"
+                            Background="#1A1A1E"
+                            BorderBrush="#2A2A2E"
                             BorderThickness="1"
                             CornerRadius="20"
                             Visibility="Collapsed">
@@ -3963,7 +3964,7 @@
                                 Grid.Column="3"
                                 Margin="12,0,0,0"
                                 MinWidth="180"
-                                Style="{StaticResource GoldButton}"
+                                Style="{StaticResource GhostButton}"
                                 Content="▶ СТАРТ РАУНДА"
                                 ToolTip="Горячая клавиша: F8"
                                 Click="BtnTransitionAction_Click" />
@@ -3971,7 +3972,7 @@
                                 Grid.Column="3"
                                 Margin="20,0,0,0"
                                 MinWidth="220"
-                                Style="{StaticResource GoldButton}"
+                                Style="{StaticResource GhostButton}"
                                 Content="ПЕРЕЙТИ К ФИНАЛУ"
                                 ToolTip="Горячая клавиша: F8"
                                 Visibility="Collapsed"
@@ -4220,7 +4221,7 @@
                                                    Margin="0,6,0,0"
                                                    FontSize="22"
                                                    FontWeight="Bold"
-                                                   Foreground="#9CD9C2"
+                                                   Foreground="{StaticResource OperatorCardTextBrush}"
                                                    Text="0" />
                                     </StackPanel>
                                 </Border>
@@ -4240,7 +4241,7 @@
                                                    Margin="0,6,0,0"
                                                    FontSize="22"
                                                    FontWeight="Bold"
-                                                   Foreground="#F0E4B2"
+                                                   Foreground="{StaticResource OperatorCardTextBrush}"
                                                    Text="0" />
                                     </StackPanel>
                                 </Border>
@@ -4319,7 +4320,7 @@
                                 <Button x:Name="BtnLaunchHostScreen" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,8" MinHeight="42" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE77B;" Content="Ведущий" Click="BtnLaunchHostScreen_Click" />
                                 <Button x:Name="BtnAddSidePanel" Grid.Row="2" Grid.ColumnSpan="2" MinHeight="40" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE7F4;" Content="+ M2 [0]" Click="BtnAddSidePanel_Click" />
                             </Grid>
-                            <Border x:Name="DirectorScreensStatusBorder" Margin="0,10,0,0" Padding="10,8" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="13" Visibility="Collapsed">
+                            <Border x:Name="DirectorScreensStatusBorder" Margin="0,10,0,0" Padding="10,8" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="13" Visibility="Collapsed">
                                 <TextBlock x:Name="TxtScreenLaunchStatus"
                                            Style="{StaticResource DirectorStatusTextStyle}"
                                            Text="Экраны пока не запущены." />
@@ -4348,7 +4349,7 @@
                                     <Button x:Name="BtnIntro2" Margin="0,0,8,0" MinHeight="40" Style="{StaticResource DirectorActionButton}" Content="Intro 2" Click="BtnIntro2_Click" />
                                     <Button x:Name="BtnRules" MinHeight="40" Style="{StaticResource DirectorActionButton}" Content="Правила" Click="BtnRules_Click" />
                                 </UniformGrid>
-                                <Border x:Name="DirectorIntroStatusBorder" Margin="0,10,0,0" Padding="10,8" Background="#121419" BorderBrush="#2C3139" BorderThickness="1" CornerRadius="13" Visibility="Collapsed">
+                                <Border x:Name="DirectorIntroStatusBorder" Margin="0,10,0,0" Padding="10,8" Background="#121419" BorderBrush="#2A2A2E" BorderThickness="1" CornerRadius="13" Visibility="Collapsed">
                                     <TextBlock x:Name="TxtIntroStatus"
                                                Style="{StaticResource DirectorStatusTextStyle}"
                                                Text="Открытие и интро доступны после запуска сессии." />
@@ -4426,7 +4427,8 @@
                                             BorderBrush="{DynamicResource SetupChecklistBadgeBorderBrush}"
                                             BorderThickness="1"
                                             VerticalAlignment="Top">
-                                        <TextBlock HorizontalAlignment="Center"
+                                        <TextBlock x:Name="TxtSetupChecklistBadge1"
+                                                   HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    Foreground="{DynamicResource SetupChecklistBadgeTextBrush}"
                                                    FontSize="11"
@@ -4468,7 +4470,8 @@
                                             BorderBrush="{DynamicResource SetupChecklistBadgeBorderBrush}"
                                             BorderThickness="1"
                                             VerticalAlignment="Top">
-                                        <TextBlock HorizontalAlignment="Center"
+                                        <TextBlock x:Name="TxtSetupChecklistBadge2"
+                                                   HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    Foreground="{DynamicResource SetupChecklistBadgeTextBrush}"
                                                    FontSize="11"
@@ -4510,7 +4513,8 @@
                                             BorderBrush="{DynamicResource SetupChecklistBadgeBorderBrush}"
                                             BorderThickness="1"
                                             VerticalAlignment="Top">
-                                        <TextBlock HorizontalAlignment="Center"
+                                        <TextBlock x:Name="TxtSetupChecklistBadge3"
+                                                   HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    Foreground="{DynamicResource SetupChecklistBadgeTextBrush}"
                                                    FontSize="11"
@@ -4552,7 +4556,8 @@
                                             BorderBrush="{DynamicResource SetupChecklistBadgeBorderBrush}"
                                             BorderThickness="1"
                                             VerticalAlignment="Top">
-                                        <TextBlock HorizontalAlignment="Center"
+                                        <TextBlock x:Name="TxtSetupChecklistBadge4"
+                                                   HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    Foreground="{DynamicResource SetupChecklistBadgeTextBrush}"
                                                    FontSize="11"
@@ -4575,44 +4580,47 @@
                                 </Grid>
                             </Border>
 
-                            <Border Margin="0,12,0,0"
-                                    Padding="12,10"
-                                    Background="{DynamicResource SetupChecklistSurfaceBrush}"
-                                    BorderBrush="{DynamicResource SetupChecklistBorderBrush}"
+                            <Border Margin="0,16,0,0"
+                                    Padding="10,8"
+                                    Background="Transparent"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
-                                    CornerRadius="14">
+                                    CornerRadius="8"
+                                    Opacity="0.6">
                                 <StackPanel>
-                                    <TextBlock Text="DEV-ПЕРЕХОДЫ"
-                                               Style="{StaticResource DirectorLabelTextStyle}"
-                                               Foreground="{DynamicResource SetupChecklistDevTitleBrush}" />
-                                    <TextBlock Margin="0,4,0,0"
-                                               Foreground="{DynamicResource SetupChecklistDevTextBrush}"
-                                               FontSize="11"
-                                               Text="Внутренние быстрые входы для проверки поздних стадий." />
+                                    <TextBlock Text="&#xE90F; DEV"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="10"
+                                               Foreground="#5A5A62"
+                                               FontWeight="Medium" />
+                                    <TextBlock Margin="0,3,0,0"
+                                               Foreground="#4A4A52"
+                                               FontSize="10"
+                                               Text="Быстрые переходы для отладки" />
                                     <StackPanel Orientation="Horizontal"
-                                                Margin="0,10,0,0">
+                                                Margin="0,6,0,0">
                                         <Button x:Name="BtnFillDemoRoster"
-                                                MinHeight="36"
-                                                Margin="0,0,8,0"
-                                                Padding="12,8"
+                                                MinHeight="26"
+                                                Margin="0,0,6,0"
+                                                Padding="8,4"
+                                                FontSize="10"
                                                 Style="{StaticResource GhostButton}"
-                                                Content="Демо-состав"
+                                                Content="Демо"
                                                 Click="BtnFillDemoRoster_Click" />
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal"
-                                                Margin="0,8,0,0">
                                         <Button x:Name="BtnDebugRoundSeven"
-                                                MinHeight="36"
-                                                Margin="0,0,8,0"
-                                                Padding="12,8"
-                                                Style="{StaticResource SetupChecklistDevButton}"
+                                                MinHeight="26"
+                                                Margin="0,0,6,0"
+                                                Padding="8,4"
+                                                FontSize="10"
+                                                Style="{StaticResource GhostButton}"
                                                 Content="R7"
                                                 Click="BtnDebugRoundSeven_Click" />
                                         <Button x:Name="BtnDebugFinalDuel"
-                                                MinHeight="36"
-                                                Padding="12,8"
-                                                Style="{StaticResource SetupChecklistDevButton}"
-                                                Content="ФИНАЛ"
+                                                MinHeight="26"
+                                                Padding="8,4"
+                                                FontSize="10"
+                                                Style="{StaticResource GhostButton}"
+                                                Content="Финал"
                                                 Click="BtnDebugFinalDuel_Click" />
                                     </StackPanel>
                                 </StackPanel>
@@ -4645,7 +4653,7 @@
                             <Border Margin="0,12,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4666,7 +4674,7 @@
                             <Border Margin="0,8,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4688,7 +4696,7 @@
                             <Border Margin="0,8,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4709,7 +4717,7 @@
 
                             <TextBlock x:Name="TxtArchiveSidebarFormats"
                                        Margin="0,12,0,0"
-                                       Foreground="#8F95A0"
+                                       Foreground="#8E8E96"
                                        FontSize="11"
                                        TextWrapping="Wrap"
                                        Text="Форматы: —" />
@@ -4740,7 +4748,7 @@
                             <Border Margin="0,12,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4765,7 +4773,7 @@
                             <Border Margin="0,8,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4790,7 +4798,7 @@
                             <Border Margin="0,8,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4815,7 +4823,7 @@
                             <Border Margin="0,8,0,0"
                                     Padding="12,10"
                                     Background="#121419"
-                                    BorderBrush="#2C3139"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="14">
                                 <Grid>
@@ -4839,7 +4847,7 @@
 
                             <TextBlock x:Name="TxtServiceSummaryNote"
                                        Margin="0,12,0,0"
-                                       Foreground="#8F95A0"
+                                       Foreground="#8E8E96"
                                        FontSize="11"
                                        TextWrapping="Wrap"
                                        Text="Полные параметры остаются в настройках слева." />
@@ -4876,7 +4884,7 @@
                                     Margin="0,10,0,0"
                                     Padding="12,10"
                                     Background="#13161B"
-                                    BorderBrush="#38404C"
+                                    BorderBrush="#2A2A2E"
                                     BorderThickness="1"
                                     CornerRadius="13">
                                 <StackPanel>
@@ -4930,13 +4938,13 @@
                             <Border x:Name="DirEliminationPanel"
                                     Margin="0,16,0,0"
                                     Padding="14,12"
-                                    Background="#32131B"
-                                    BorderBrush="#E36479"
+                                    Background="#1C1A1A"
+                                    BorderBrush="#605050"
                                     BorderThickness="1"
                                     CornerRadius="14"
                                     Visibility="Collapsed">
                                 <StackPanel>
-                                    <TextBlock Foreground="#FFB6C3"
+                                    <TextBlock Foreground="#B0A8A8"
                                                FontSize="10"
                                                FontWeight="Bold"
                                                Text="ВЫБЫВАЕТ" />
@@ -5016,12 +5024,12 @@
                     <Border Width="300"
                             Padding="14"
                             Background="#121417"
-                            BorderBrush="#2C3139"
+                            BorderBrush="#2A2A2E"
                             BorderThickness="1"
                             CornerRadius="20"
                             SnapsToDevicePixels="True">
                         <StackPanel>
-                            <TextBlock Foreground="#F5F4F1"
+                            <TextBlock Foreground="#F0F0F2"
                                        FontSize="14"
                                        FontWeight="Bold"
                                        Text="Новый студийный экран" />
@@ -5068,7 +5076,7 @@
 
                             <Border Margin="0,10,0,10"
                                     Height="1"
-                                    Background="#2C3139" />
+                                    Background="#2A2A2E" />
 
                             <TextBlock Foreground="#2DBE73"
                                        FontSize="11"
@@ -5179,12 +5187,12 @@
                     <Border Width="280"
                             Padding="14"
                             Background="#121417"
-                            BorderBrush="#2C3139"
+                            BorderBrush="#2A2A2E"
                             BorderThickness="1"
                             CornerRadius="20"
                             SnapsToDevicePixels="True">
                         <StackPanel>
-                            <TextBlock Foreground="#F5F4F1"
+                            <TextBlock Foreground="#F0F0F2"
                                        FontSize="14"
                                        FontWeight="Bold"
                                        Text="Сервисные действия" />
@@ -5326,4 +5334,3 @@
                 IsHitTestVisible="False" />
     </Grid>
 </Window>
-

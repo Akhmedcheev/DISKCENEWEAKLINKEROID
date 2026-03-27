@@ -25,17 +25,17 @@ public partial class OperatorPanel
 
         PlayLeftRailBorder.BorderBrush = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(58, 68, 84)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(46, 57, 74)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(52, 64, 86)),
-            _ => new SolidColorBrush(Color.FromRgb(41, 49, 68))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(62, 54, 30)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(30, 50, 50)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(36, 46, 66)),
+            _ => new SolidColorBrush(Color.FromRgb(42, 42, 46))
         };
         PlayLeftRailBorder.Background = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(25, 24, 17)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(22, 28, 42)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(24, 31, 46)),
-            _ => new SolidColorBrush(Color.FromRgb(26, 29, 39))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(22, 20, 14)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(14, 22, 22)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(16, 18, 26)),
+            _ => new SolidColorBrush(Color.FromRgb(20, 20, 22))
         };
         PlayLeftRailBorder.Opacity = _sessionStarted ? 1 : 0.9;
         PlayLeftRailBorder.Visibility = isFinalDuel ? Visibility.Collapsed : Visibility.Visible;
@@ -55,51 +55,51 @@ public partial class OperatorPanel
         PlayTimerCardBorder.BorderBrush = accentBrush;
         PlayTimerCardBorder.Background = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(26, 23, 16)),
-            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(42, 18, 22)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(13, 25, 35)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(16, 25, 40)),
-            _ => new SolidColorBrush(Color.FromRgb(13, 21, 34))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(24, 22, 14)),
+            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(30, 14, 16)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(14, 20, 20)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(14, 16, 26)),
+            _ => new SolidColorBrush(Color.FromRgb(18, 18, 20))
         };
 
         TimerIconBadge.BorderBrush = accentBrush;
         TimerIconBadge.Background = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(41, 33, 18)),
-            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(54, 23, 28)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(16, 35, 46)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(22, 38, 58)),
-            _ => new SolidColorBrush(Color.FromRgb(13, 23, 38))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(34, 30, 16)),
+            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(40, 18, 20)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(16, 28, 28)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(18, 22, 36)),
+            _ => new SolidColorBrush(Color.FromRgb(22, 22, 26))
         };
 
         PlayQuestionHeaderBorder.BorderBrush = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(103, 82, 39)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(36, 65, 74)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(54, 77, 122)),
-            _ => new SolidColorBrush(Color.FromRgb(35, 42, 57))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(100, 82, 36)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(30, 58, 58)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(40, 52, 80)),
+            _ => new SolidColorBrush(Color.FromRgb(42, 42, 46))
         };
         PlayQuestionHeaderBorder.Background = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(28, 24, 18)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(22, 29, 36)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(22, 29, 42)),
-            _ => new SolidColorBrush(Color.FromRgb(22, 26, 37))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(22, 20, 14)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(16, 22, 22)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(16, 18, 26)),
+            _ => new SolidColorBrush(Color.FromRgb(22, 22, 24))
         };
 
         PlayLastActionBorder.BorderBrush = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(98, 79, 39)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(38, 63, 71)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(49, 67, 103)),
-            _ => new SolidColorBrush(Color.FromRgb(40, 50, 72))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(94, 78, 36)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(28, 52, 52)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(36, 48, 72)),
+            _ => new SolidColorBrush(Color.FromRgb(38, 38, 42))
         };
         PlayLastActionBorder.Background = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(28, 23, 16)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(18, 28, 35)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(19, 27, 38)),
-            _ => new SolidColorBrush(Color.FromRgb(20, 25, 35))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(22, 20, 14)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(14, 20, 20)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(14, 16, 24)),
+            _ => new SolidColorBrush(Color.FromRgb(20, 20, 22))
         };
         PlayLastActionBorder.Visibility = isFinalDuel
             ? Visibility.Collapsed
@@ -107,11 +107,11 @@ public partial class OperatorPanel
 
         PlayBoardBorder.BorderBrush = state switch
         {
-            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(141, 111, 49)),
-            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(152, 57, 66)),
-            GameState.Playing => new SolidColorBrush(Color.FromRgb(39, 83, 94)),
-            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(57, 84, 133)),
-            _ => new SolidColorBrush(Color.FromRgb(34, 48, 76))
+            GameState.FinalDuel => new SolidColorBrush(Color.FromRgb(140, 110, 46)),
+            GameState.Playing when _roundSecondsRemaining <= 10 => new SolidColorBrush(Color.FromRgb(150, 56, 62)),
+            GameState.Playing => new SolidColorBrush(Color.FromRgb(34, 72, 72)),
+            GameState.RoundReady => new SolidColorBrush(Color.FromRgb(46, 60, 96)),
+            _ => new SolidColorBrush(Color.FromRgb(42, 42, 46))
         };
         PlayBoardBorder.Opacity = _sessionStarted ? 1 : 0.94;
         PlayBoardBorder.Padding = isFinalDuel
@@ -274,38 +274,38 @@ public partial class OperatorPanel
     {
         if (string.IsNullOrWhiteSpace(text) || text == "—")
         {
-            return ("—", Color.FromRgb(24, 28, 38), Color.FromRgb(47, 56, 77), Color.FromRgb(167, 177, 198));
+            return ("—", Color.FromRgb(26, 26, 30), Color.FromRgb(42, 42, 46), Color.FromRgb(142, 142, 150));
         }
 
         if (text.Contains("неверно", StringComparison.OrdinalIgnoreCase))
         {
-            return ("✕", Color.FromRgb(58, 18, 23), Color.FromRgb(179, 62, 73), Color.FromRgb(255, 135, 145));
+            return ("✕", Color.FromRgb(50, 16, 20), Color.FromRgb(248, 113, 113), Color.FromRgb(254, 202, 202));
         }
 
         if (text.Contains("верно", StringComparison.OrdinalIgnoreCase) ||
             text.Contains("замыкает цепочку", StringComparison.OrdinalIgnoreCase))
         {
-            return ("✓", Color.FromRgb(21, 56, 37), Color.FromRgb(61, 160, 101), Color.FromRgb(133, 232, 173));
+            return ("✓", Color.FromRgb(14, 40, 28), Color.FromRgb(52, 211, 153), Color.FromRgb(209, 250, 229));
         }
 
         if (text.Contains("банк", StringComparison.OrdinalIgnoreCase))
         {
-            return ("₽", Color.FromRgb(18, 34, 64), Color.FromRgb(76, 118, 214), Color.FromRgb(168, 195, 255));
+            return ("₽", Color.FromRgb(30, 24, 14), Color.FromRgb(251, 191, 36), Color.FromRgb(254, 243, 199));
         }
 
         if (text.Contains("дуэль", StringComparison.OrdinalIgnoreCase) ||
             text.Contains("финал", StringComparison.OrdinalIgnoreCase))
         {
-            return ("◆", Color.FromRgb(27, 35, 46), Color.FromRgb(102, 122, 149), Color.FromRgb(228, 236, 247));
+            return ("◆", Color.FromRgb(26, 26, 30), Color.FromRgb(96, 165, 250), Color.FromRgb(219, 234, 254));
         }
 
         if (text.Contains("выбывает", StringComparison.OrdinalIgnoreCase) ||
             text.Contains("голос", StringComparison.OrdinalIgnoreCase))
         {
-            return ("!", Color.FromRgb(53, 31, 17), Color.FromRgb(201, 127, 62), Color.FromRgb(255, 187, 119));
+            return ("!", Color.FromRgb(40, 28, 14), Color.FromRgb(251, 146, 60), Color.FromRgb(254, 215, 170));
         }
 
-        return ("•", Color.FromRgb(30, 35, 44), Color.FromRgb(92, 106, 126), Color.FromRgb(222, 230, 240));
+        return ("•", Color.FromRgb(26, 26, 30), Color.FromRgb(90, 90, 98), Color.FromRgb(176, 176, 184));
     }
 
     private void UpdateGameplayFocusZones(GameState state)
@@ -328,20 +328,14 @@ public partial class OperatorPanel
         var qrIsActive = QrPopup.IsOpen;
 
         BtnShowQr.Background = qrIsActive
-            ? new SolidColorBrush(Color.FromRgb(60, 111, 168))
-            : remoteAvailable
-                ? new SolidColorBrush(Color.FromRgb(41, 80, 137))
-                : new SolidColorBrush(Color.FromRgb(29, 48, 71));
+            ? new SolidColorBrush(Color.FromRgb(42, 42, 46))
+            : new SolidColorBrush(Color.FromRgb(26, 26, 30));
         BtnShowQr.BorderBrush = qrIsActive
-            ? new SolidColorBrush(Color.FromRgb(211, 224, 235))
-            : _webRemote.IsLocalhostOnly
-                ? new SolidColorBrush(Color.FromRgb(219, 181, 116))
-                : remoteAvailable
-                    ? new SolidColorBrush(Color.FromRgb(122, 167, 209))
-                    : new SolidColorBrush(Color.FromRgb(86, 125, 173));
+            ? new SolidColorBrush(Color.FromRgb(90, 90, 96))
+            : new SolidColorBrush(Color.FromRgb(42, 42, 46));
         BtnShowQr.Foreground = qrIsActive || remoteAvailable
-            ? new SolidColorBrush(Color.FromRgb(239, 245, 250))
-            : new SolidColorBrush(Color.FromRgb(188, 202, 221));
+            ? new SolidColorBrush(Color.FromRgb(240, 240, 242))
+            : new SolidColorBrush(Color.FromRgb(142, 142, 150));
         BtnShowQr.Opacity = remoteAvailable ? 1 : 0.82;
         BtnShowQr.ToolTip = !remoteAvailable
             ? "Веб-пульт не запущен"
@@ -358,24 +352,24 @@ public partial class OperatorPanel
     {
         var hasSnapshot = _analyticsSnapshot is not null;
         var votingAccent = !string.IsNullOrWhiteSpace(_filmTieMessage)
-            ? Color.FromRgb(219, 142, 68)
+            ? Color.FromRgb(251, 146, 60)
             : _filmVotesAccepted
-                ? Color.FromRgb(67, 193, 168)
+                ? Color.FromRgb(45, 212, 191)
                 : showVotingPanel
-                    ? Color.FromRgb(101, 149, 255)
-                    : Color.FromRgb(69, 86, 114);
+                    ? Color.FromRgb(96, 165, 250)
+                    : Color.FromRgb(58, 58, 62);
 
         PredictionCardBorder.BorderBrush = new SolidColorBrush(votingAccent);
         PredictionCardBorder.Background = showVotingPanel
-            ? new SolidColorBrush(Color.FromRgb(22, 31, 44))
-            : new SolidColorBrush(Color.FromRgb(20, 27, 38));
+            ? new SolidColorBrush(Color.FromRgb(20, 20, 24))
+            : new SolidColorBrush(Color.FromRgb(18, 18, 22));
         PredictionCardBorder.Opacity = hasSnapshot || showVotingPanel ? 1 : 0.82;
         TxtPrediction.Foreground = new SolidColorBrush(votingAccent);
         TxtPredictionValue.Foreground = !string.IsNullOrWhiteSpace(_filmTieMessage)
-            ? new SolidColorBrush(Color.FromRgb(255, 226, 186))
+            ? new SolidColorBrush(Color.FromRgb(254, 215, 170))
             : showVotingPanel
-                ? new SolidColorBrush(Color.FromRgb(232, 239, 252))
-                : new SolidColorBrush(Color.FromRgb(211, 219, 235));
+                ? new SolidColorBrush(Color.FromRgb(219, 234, 254))
+                : new SolidColorBrush(Color.FromRgb(176, 176, 184));
 
         KpiRoundCard.Opacity = hasSnapshot ? 1 : 0.72;
         KpiAverageBankCard.Opacity = hasSnapshot ? 1 : 0.72;
@@ -383,27 +377,27 @@ public partial class OperatorPanel
         KpiDurationCard.Opacity = hasSnapshot ? 1 : 0.72;
 
         AnalyticsDataPanelBorder.BorderBrush = showVotingPanel
-            ? new SolidColorBrush(Color.FromRgb(34, 44, 58))
-            : new SolidColorBrush(Color.FromRgb(32, 40, 53));
+            ? new SolidColorBrush(Color.FromRgb(35, 35, 40))
+            : new SolidColorBrush(Color.FromRgb(30, 30, 34));
         AnalyticsDataPanelBorder.Background = showVotingPanel
-            ? new SolidColorBrush(Color.FromRgb(18, 24, 35))
-            : new SolidColorBrush(Color.FromRgb(18, 24, 35));
+            ? new SolidColorBrush(Color.FromRgb(16, 16, 20))
+            : new SolidColorBrush(Color.FromRgb(16, 16, 20));
 
         var filmAccent = (_filmVotingStage == 0 ? 1 : _filmVotingStage) switch
         {
-            1 => Color.FromRgb(50, 64, 86),
-            2 => Color.FromRgb(49, 75, 79),
-            3 => Color.FromRgb(84, 76, 52),
-            4 => Color.FromRgb(79, 65, 68),
-            _ => Color.FromRgb(39, 47, 60)
+            1 => Color.FromRgb(42, 42, 50),
+            2 => Color.FromRgb(30, 50, 50),
+            3 => Color.FromRgb(50, 44, 30),
+            4 => Color.FromRgb(50, 36, 38),
+            _ => Color.FromRgb(36, 36, 40)
         };
 
         FilmVotingDetailBorder.BorderBrush = new SolidColorBrush(showVotingPanel
             ? filmAccent
-            : Color.FromRgb(33, 41, 56));
+            : Color.FromRgb(30, 30, 34));
         FilmVotingDetailBorder.Background = showVotingPanel
-            ? new SolidColorBrush(Color.FromRgb(17, 24, 35))
-            : new SolidColorBrush(Color.FromRgb(18, 24, 35));
+            ? new SolidColorBrush(Color.FromRgb(14, 14, 18))
+            : new SolidColorBrush(Color.FromRgb(16, 16, 20));
 
         BtnExportCsv.IsEnabled = true;
         BtnExportHtml.IsEnabled = true;
@@ -415,9 +409,9 @@ public partial class OperatorPanel
 
     private void RefreshDirectorSectionChrome(GameState currentState, int launchedScreens, bool introAvailable)
     {
-        var cardBackground = Color.FromRgb(16, 23, 33);
-        var defaultBorder = Color.FromRgb(30, 42, 57);
-        var activeBorder = Color.FromRgb(67, 95, 131);
+        var cardBackground = Color.FromRgb(18, 18, 22);
+        var defaultBorder = Color.FromRgb(30, 30, 34);
+        var activeBorder = Color.FromRgb(58, 58, 66);
         var activeView = _currentDirectorPanelView;
 
         ApplyCardChrome(
@@ -441,11 +435,11 @@ public partial class OperatorPanel
             cardBackground,
             activeView == DirectorPanelViewShow ? activeBorder : defaultBorder);
 
-        DirectorGraphicsLogoBorder.Background = new SolidColorBrush(Color.FromRgb(14, 21, 31));
+        DirectorGraphicsLogoBorder.Background = new SolidColorBrush(Color.FromRgb(14, 14, 18));
         DirectorGraphicsLogoBorder.BorderBrush = new SolidColorBrush(activeView == DirectorPanelViewGraphics
-            ? Color.FromRgb(58, 84, 117)
-            : Color.FromRgb(35, 45, 60));
-        DirectorSidebarBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(37, 42, 54));
+            ? Color.FromRgb(50, 50, 58)
+            : Color.FromRgb(30, 30, 34));
+        DirectorSidebarBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(35, 35, 40));
     }
 
     private void RefreshFooterChrome()
@@ -453,17 +447,17 @@ public partial class OperatorPanel
         var (label, fill, border, text) = _sessionStarted
             ? _engine.CurrentState switch
             {
-                GameState.FinalDuel => ("DUEL", Color.FromRgb(27, 35, 46), Color.FromRgb(102, 122, 149), Color.FromRgb(228, 236, 247)),
-                GameState.Voting or GameState.Reveal or GameState.Discussion => ("VOTE", Color.FromRgb(22, 37, 67), Color.FromRgb(76, 118, 214), Color.FromRgb(180, 209, 255)),
-                GameState.RoundReady => ("READY", Color.FromRgb(22, 35, 62), Color.FromRgb(78, 122, 222), Color.FromRgb(195, 215, 255)),
-                GameState.Playing => ("LIVE", Color.FromRgb(20, 55, 40), Color.FromRgb(44, 132, 98), Color.FromRgb(138, 255, 201)),
-                _ => ("LIVE", Color.FromRgb(20, 55, 40), Color.FromRgb(44, 132, 98), Color.FromRgb(138, 255, 201))
+                GameState.FinalDuel => ("DUEL", Color.FromRgb(30, 24, 14), Color.FromRgb(251, 191, 36), Color.FromRgb(254, 243, 199)),
+                GameState.Voting or GameState.Reveal or GameState.Discussion => ("VOTE", Color.FromRgb(14, 20, 40), Color.FromRgb(96, 165, 250), Color.FromRgb(219, 234, 254)),
+                GameState.RoundReady => ("READY", Color.FromRgb(14, 18, 38), Color.FromRgb(96, 165, 250), Color.FromRgb(219, 234, 254)),
+                GameState.Playing => ("LIVE", Color.FromRgb(14, 30, 22), Color.FromRgb(52, 211, 153), Color.FromRgb(209, 250, 229)),
+                _ => ("LIVE", Color.FromRgb(14, 30, 22), Color.FromRgb(52, 211, 153), Color.FromRgb(209, 250, 229))
             }
-            : ("STBY", Color.FromRgb(40, 44, 54), Color.FromRgb(86, 95, 115), Color.FromRgb(202, 210, 226));
+            : ("STBY", Color.FromRgb(26, 26, 30), Color.FromRgb(58, 58, 62), Color.FromRgb(142, 142, 150));
 
         var statusTextColor = _isLogPanelOpen
-            ? Color.FromRgb(233, 240, 253)
-            : Color.FromRgb(216, 226, 242);
+            ? Color.FromRgb(240, 240, 242)
+            : Color.FromRgb(176, 176, 184);
 
         if (_footerNoticeOverride is FooterNoticeState notice)
         {
@@ -480,11 +474,11 @@ public partial class OperatorPanel
         TxtFooterMode.Foreground = new SolidColorBrush(text);
 
         FooterBarBorder.Background = _isLogPanelOpen
-            ? new SolidColorBrush(Color.FromRgb(14, 21, 31))
-            : new SolidColorBrush(Color.FromRgb(12, 17, 24));
+            ? new SolidColorBrush(Color.FromRgb(14, 14, 18))
+            : new SolidColorBrush(Color.FromRgb(12, 12, 14));
         FooterBarBorder.BorderBrush = new SolidColorBrush(_isLogPanelOpen
-            ? Color.FromRgb(42, 61, 94)
-            : Color.FromRgb(32, 40, 56));
+            ? Color.FromRgb(42, 42, 50)
+            : Color.FromRgb(30, 30, 34));
         TxtFooterStatus.Foreground = new SolidColorBrush(statusTextColor);
 
         TxtLogPanelTitle.Text = _engine.CurrentState switch
@@ -496,8 +490,8 @@ public partial class OperatorPanel
         TxtLogPanelTitle.Foreground = new SolidColorBrush(text);
         LogPanelBorder.BorderBrush = new SolidColorBrush(border);
         LogPanelBorder.Background = _isLogPanelOpen
-            ? new SolidColorBrush(Color.FromRgb(10, 15, 24))
-            : new SolidColorBrush(Color.FromRgb(12, 16, 23));
+            ? new SolidColorBrush(Color.FromRgb(10, 10, 14))
+            : new SolidColorBrush(Color.FromRgb(12, 12, 14));
     }
 
     private static void ApplyCardChrome(Border border, Color background, Color borderColor)

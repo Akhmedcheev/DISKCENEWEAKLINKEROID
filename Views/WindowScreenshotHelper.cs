@@ -13,6 +13,7 @@ namespace WeakestLink.Views;
 internal static class WindowScreenshotHelper
 {
     private const int DwmaExtendedFrameBounds = 9;
+    private const uint MonitorDefaultToNearest = 2;
 
     public static BitmapSource Capture(Window window)
     {
@@ -26,6 +27,19 @@ internal static class WindowScreenshotHelper
 
         var bounds = GetCaptureBounds(handle);
         return CaptureBounds(bounds);
+    }
+
+    public static BitmapSource CaptureMonitor(Window window)
+    {
+        ArgumentNullException.ThrowIfNull(window);
+
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero)
+        {
+            throw new InvalidOperationException("Окно ещё не создано.");
+        }
+
+        return CaptureBounds(GetMonitorBounds(handle));
     }
 
     public static Rect GetCaptureBoundsDip(Window window)
@@ -141,6 +155,27 @@ internal static class WindowScreenshotHelper
         return windowRect;
     }
 
+    private static RectInt GetMonitorBounds(IntPtr handle)
+    {
+        var monitor = MonitorFromWindow(handle, MonitorDefaultToNearest);
+        if (monitor == IntPtr.Zero)
+        {
+            throw new InvalidOperationException("Не удалось определить монитор окна.");
+        }
+
+        var monitorInfo = new MonitorInfo
+        {
+            Size = Marshal.SizeOf<MonitorInfo>()
+        };
+
+        if (!GetMonitorInfo(monitor, ref monitorInfo))
+        {
+            throw new InvalidOperationException("Не удалось получить границы монитора.");
+        }
+
+        return monitorInfo.MonitorArea;
+    }
+
     [DllImport("dwmapi.dll")]
     private static extern int DwmGetWindowAttribute(
         IntPtr hwnd,
@@ -151,6 +186,13 @@ internal static class WindowScreenshotHelper
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetWindowRect(IntPtr hWnd, out RectInt lpRect);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
+
+    [DllImport("user32.dll", CharSet = CharSet.Auto)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfo lpmi);
 
     [DllImport("gdi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -167,5 +209,14 @@ internal static class WindowScreenshotHelper
         public int Width => Right - Left;
 
         public int Height => Bottom - Top;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+    private struct MonitorInfo
+    {
+        public int Size;
+        public RectInt MonitorArea;
+        public RectInt WorkArea;
+        public uint Flags;
     }
 }

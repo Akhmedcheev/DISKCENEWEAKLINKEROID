@@ -17,7 +17,7 @@
         UseLayoutRounding="True">
     <Window.Resources>
         <DataTemplate x:Key="RoundStatsRowTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
-            <Border Margin="0,0,0,4" Padding="12,8" Background="#111721" CornerRadius="10" BorderBrush="#1E2834" BorderThickness="1">
+            <Border Margin="0,0,0,4" Padding="12,8" Background="#111113" CornerRadius="10" BorderBrush="#1E1E22" BorderThickness="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -37,7 +37,7 @@
             </Border>
         </DataTemplate>
         <DataTemplate x:Key="CompactRoundStatsRowTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
-            <Border Margin="0,0,0,3" Padding="10,6" Background="#111721" CornerRadius="8" BorderBrush="#1E2834" BorderThickness="1">
+            <Border Margin="0,0,0,3" Padding="10,6" Background="#111113" CornerRadius="8" BorderBrush="#1E1E22" BorderThickness="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -112,7 +112,7 @@
         <DataTemplate x:Key="PlayerCardTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
             <Border Margin="0,0,0,5"
                     Padding="16,8"
-                    Background="#1A2030"
+                    Background="#1A1A1E"
                     CornerRadius="12"
                     BorderBrush="{Binding RowBorderBrush}"
                     BorderThickness="1">
@@ -124,7 +124,7 @@
                     </Grid.ColumnDefinitions>
                     <Border Grid.ColumnSpan="3"
                             Margin="0"
-                            Background="#1A2030"
+                            Background="#1A1A1E"
                             CornerRadius="12" />
                     <Border Grid.Column="2"
                             Margin="18,-8,-16,-8"
@@ -140,7 +140,7 @@
                     </Border>
                     <Border Width="52"
                             Height="52"
-                            Background="#0D1624"
+                            Background="#0C0C0E"
                             BorderBrush="{Binding RowBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="14">
@@ -225,14 +225,14 @@
             </Border>
         </DataTemplate>
         <Style x:Key="MonitorCardStyle" TargetType="Border" BasedOn="{StaticResource GlassCardBorderStyle}">
-            <Setter Property="Background" Value="#1A2230" />
+            <Setter Property="Background" Value="#1A1A1E" />
             <Setter Property="BorderBrush">
                 <Setter.Value>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#3A465A" Offset="0" />
-                        <GradientStop Color="#313C4E" Offset="0.1" />
-                        <GradientStop Color="#283243" Offset="0.22" />
-                        <GradientStop Color="#283243" Offset="1" />
+                        <GradientStop Color="#2A2A2E" Offset="0" />
+                        <GradientStop Color="#2A2A2E" Offset="0.1" />
+                        <GradientStop Color="#232326" Offset="0.22" />
+                        <GradientStop Color="#232326" Offset="1" />
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
@@ -257,22 +257,22 @@
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                         <GradientStop Color="#4F79C0" Offset="0" />
                         <GradientStop Color="#39537E" Offset="0.08" />
-                        <GradientStop Color="#293345" Offset="0.2" />
-                        <GradientStop Color="#293345" Offset="1" />
+                        <GradientStop Color="#232326" Offset="0.2" />
+                        <GradientStop Color="#232326" Offset="1" />
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
             <Setter Property="BorderThickness" Value="1,2,1,1" />
         </Style>
         <Style x:Key="MonitorInsetCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
-            <Setter Property="Background" Value="#18202D" />
+            <Setter Property="Background" Value="#161618" />
             <Setter Property="BorderBrush">
                 <Setter.Value>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#364154" Offset="0" />
-                        <GradientStop Color="#2E3748" Offset="0.1" />
-                        <GradientStop Color="#253243" Offset="0.22" />
-                        <GradientStop Color="#253243" Offset="1" />
+                        <GradientStop Color="#2A2A2E" Offset="0" />
+                        <GradientStop Color="#2A2A2E" Offset="0.1" />
+                        <GradientStop Color="#232326" Offset="0.22" />
+                        <GradientStop Color="#232326" Offset="1" />
                     </LinearGradientBrush>
                 </Setter.Value>
             </Setter>
@@ -280,20 +280,20 @@
             <Setter Property="Padding" Value="12" />
         </Style>
         <Style x:Key="MonitorMetricCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
-            <Setter Property="Background" Value="#1B2230" />
+            <Setter Property="Background" Value="#1A1A1E" />
             <Setter Property="Padding" Value="12,10" />
             <Setter Property="CornerRadius" Value="16" />
         </Style>
         <Style x:Key="MonitorRailCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
-            <Setter Property="Background" Value="#171D2A" />
+            <Setter Property="Background" Value="#161618" />
             <Setter Property="Padding" Value="12,10" />
             <Setter Property="CornerRadius" Value="16" />
         </Style>
         <Style x:Key="MonitorChromeBadgeStyle" TargetType="Border">
             <Setter Property="Padding" Value="10,4" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Background" Value="#121A26" />
-            <Setter Property="BorderBrush" Value="#263446" />
+            <Setter Property="Background" Value="#131315" />
+            <Setter Property="BorderBrush" Value="#232326" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="12" />
         </Style>
@@ -319,7 +319,7 @@
 
         <Border Grid.Row="0"
                 Background="{StaticResource TopChromeGradientBrush}"
-                BorderBrush="#1B2635"
+                BorderBrush="#1A1A1E"
                 BorderThickness="0,0,0,1"
                 MouseLeftButtonDown="TopChrome_MouseLeftButtonDown">
             <Grid Margin="12,0">
@@ -349,7 +349,7 @@
                             Height="16"
                             Margin="16,0,12,0"
                             VerticalAlignment="Center"
-                            Background="#2A384A"
+                            Background="#2A2A2E"
                             Opacity="0.9" />
 
                     <Border Style="{StaticResource MonitorChromeAccentBadgeStyle}">
@@ -403,7 +403,7 @@
                             Margin="0,0,8,0"
                             VerticalAlignment="Center"
                             Style="{StaticResource TopChromeIconButtonStyle}"
-                            ToolTip="Сделать скриншот"
+                            ToolTip="Скриншот монитора: клик — весь экран, Shift+клик — область, Ctrl+Shift+A/Z — хоткеи"
                             Click="BtnTakeScreenshot_Click">
                         <TextBlock FontFamily="Segoe MDL2 Assets"
                                    FontSize="11"
@@ -428,7 +428,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Background="{StaticResource ShellRailGradientBrush}" BorderBrush="#1B2635" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{StaticResource ShellRailGradientBrush}" BorderBrush="#1A1A1E" BorderThickness="0,0,1,0">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -442,7 +442,7 @@
                             <TextBlock x:Name="TxtSidebarCurrentBank" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" />
                         </StackPanel>
                     </Border>
-                    <TextBlock Grid.Row="1" Margin="4,16,0,10" FontSize="11" FontWeight="SemiBold" Foreground="#676C79" Text="МОНИТОР 2" />
+                    <TextBlock Grid.Row="1" Margin="4,16,0,10" FontSize="11" FontWeight="SemiBold" Foreground="#5A5A62" Text="МОНИТОР 2" />
                     <StackPanel Grid.Row="2">
                         <Button x:Name="BtnTabOverview" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabOverview_Click">
                             <StackPanel Orientation="Horizontal">
@@ -677,8 +677,8 @@
                                         <Border Margin="10,0,0,0"
                                                 Padding="9,4"
                                                 VerticalAlignment="Center"
-                                                Background="#151D2A"
-                                                BorderBrush="#202C3C"
+                                                Background="#141416"
+                                                BorderBrush="#1E1E22"
                                                 BorderThickness="1"
                                                 CornerRadius="11">
                                             <TextBlock x:Name="TxtTeleprompterStatus"
@@ -704,8 +704,8 @@
                                     </StackPanel>
                                     <Border Grid.Column="1"
                                             Padding="10,8"
-                                            Background="#131B27"
-                                            BorderBrush="#202C3C"
+                                            Background="#131315"
+                                            BorderBrush="#1E1E22"
                                             BorderThickness="1"
                                             CornerRadius="12">
                                         <StackPanel>
@@ -877,8 +877,8 @@
                         <Border x:Name="LiveStateOverlay"
                                 Grid.RowSpan="5"
                                 Panel.ZIndex="20"
-                                Background="#C10B1119"
-                                BorderBrush="#223043"
+                                Background="#C10B0B11"
+                                BorderBrush="#1E1E22"
                                 BorderThickness="1"
                                 CornerRadius="24"
                                 Visibility="Collapsed">
@@ -887,8 +887,8 @@
                                         Padding="24,22"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        Background="#E5111824"
-                                        BorderBrush="#2C3C55"
+                                        Background="#E5111113"
+                                        BorderBrush="#2A2A2E"
                                         BorderThickness="1"
                                         CornerRadius="20">
                                     <StackPanel>

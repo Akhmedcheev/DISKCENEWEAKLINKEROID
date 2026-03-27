@@ -13,8 +13,28 @@
         ResizeMode="NoResize"
         SnapsToDevicePixels="True"
         UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="BroadcastSoftImageStyle" TargetType="Image">
+            <Setter Property="SnapsToDevicePixels" Value="False" />
+            <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        </Style>
+
+        <Style x:Key="BroadcastGlassPanelStyle" TargetType="Border">
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="24"
+                                      Color="#081018"
+                                      Opacity="0.20"
+                                      RenderingBias="Quality"
+                                      ShadowDepth="0" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
     <Grid x:Name="RootGrid"
-          Background="#00B140">
+          Background="#00B140"
+          TextOptions.TextFormattingMode="Ideal"
+          TextOptions.TextHintingMode="Animated">
         <Canvas x:Name="ChainCanvas"
                 Width="480"
                 Margin="72,50,0,20"
@@ -22,6 +42,7 @@
                 IsHitTestVisible="False" />
 
         <Border x:Name="InfoPanel"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Margin="0,48,0,0"
                 Padding="24,18"
                 HorizontalAlignment="Center"
@@ -96,6 +117,7 @@
         </Border>
 
         <Border x:Name="StatusOverlay"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Margin="0,164,0,0"
                 Padding="28,16"
                 HorizontalAlignment="Center"
@@ -126,8 +148,9 @@
                   ClipToBounds="False"
                   IsHitTestVisible="False">
                 <Image x:Name="ImgBankOverlay"
+                       Style="{StaticResource BroadcastSoftImageStyle}"
                        Stretch="Uniform"
-                       SnapsToDevicePixels="True" />
+                       SnapsToDevicePixels="False" />
                 <Viewbox HorizontalAlignment="Center"
                          VerticalAlignment="Top"
                          Width="137"
@@ -211,6 +234,7 @@
                                     BorderThickness="2"
                                     CornerRadius="28" />
                             <Image x:Name="FinalistOneNameplateImage"
+                                   Style="{StaticResource BroadcastSoftImageStyle}"
                                    Stretch="Fill"
                                    Visibility="Collapsed" />
                             <TextBlock x:Name="TxtFinalistOneName"
@@ -260,6 +284,7 @@
                                     BorderThickness="2"
                                     CornerRadius="28" />
                             <Image x:Name="FinalistTwoNameplateImage"
+                                   Style="{StaticResource BroadcastSoftImageStyle}"
                                    Stretch="Fill"
                                    Visibility="Collapsed" />
                             <TextBlock x:Name="TxtFinalistTwoName"
@@ -281,6 +306,7 @@
             </StackPanel>
 
             <Border x:Name="FinalDuelFooter"
+                    Style="{StaticResource BroadcastGlassPanelStyle}"
                     Grid.Row="2"
                     Margin="0,30,0,0"
                     Padding="22,14"
@@ -320,6 +346,7 @@
         </Grid>
 
         <Border x:Name="QuestionBorder"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Width="920"
                 Margin="0,0,0,84"
                 Padding="28,18"
@@ -344,6 +371,7 @@
         </Border>
 
         <Border x:Name="QuestionPlaque"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Width="680"
                 Margin="0,0,0,30"
                 Padding="18,10"
@@ -362,6 +390,7 @@
         </Border>
 
         <Border x:Name="TimerBorder"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Width="205"
                 Height="148"
                 Margin="0,0,86,20"
@@ -412,9 +441,11 @@
                 Visibility="Collapsed">
             <Grid>
                 <Image x:Name="LogoImage"
+                       Style="{StaticResource BroadcastSoftImageStyle}"
                        Stretch="Uniform"
                        Visibility="Collapsed" />
                 <Border x:Name="LogoFallback"
+                        Style="{StaticResource BroadcastGlassPanelStyle}"
                         Background="#E60B1016"
                         BorderBrush="#4B5B76"
                         BorderThickness="2"
@@ -437,6 +468,7 @@
         </Border>
 
         <Border x:Name="EliminationOverlay"
+                Style="{StaticResource BroadcastGlassPanelStyle}"
                 Margin="0,0,0,78"
                 Padding="30,18"
                 HorizontalAlignment="Center"
@@ -467,6 +499,7 @@
               IsHitTestVisible="False"
               Visibility="Collapsed">
             <Border x:Name="VotingCardBorder"
+                    Style="{StaticResource BroadcastGlassPanelStyle}"
                     Width="1160"
                     Padding="36"
                     HorizontalAlignment="Center"

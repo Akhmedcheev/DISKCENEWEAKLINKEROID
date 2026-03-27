@@ -6,12 +6,30 @@
              SnapsToDevicePixels="True"
              UseLayoutRounding="True">
     <UserControl.Resources>
+        <Style x:Key="BroadcastMirrorSoftImageStyle" TargetType="Image">
+            <Setter Property="SnapsToDevicePixels" Value="False" />
+            <Setter Property="RenderOptions.BitmapScalingMode" Value="Fant" />
+        </Style>
+
+        <Style x:Key="BroadcastMirrorPanelStyle" TargetType="Border">
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="24"
+                                      Color="#081018"
+                                      Opacity="0.20"
+                                      RenderingBias="Quality"
+                                      ShadowDepth="0" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="BroadcastMirrorBadgeLabelStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Arial" />
             <Setter Property="FontSize" Value="18" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Foreground" Value="#9AA7C0" />
-            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="TextOptions.TextHintingMode" Value="Animated" />
         </Style>
 
         <Style x:Key="BroadcastMirrorBadgeValueStyle" TargetType="TextBlock">
@@ -19,11 +37,14 @@
             <Setter Property="FontSize" Value="48" />
             <Setter Property="FontWeight" Value="Black" />
             <Setter Property="Foreground" Value="White" />
-            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+            <Setter Property="TextOptions.TextHintingMode" Value="Animated" />
         </Style>
     </UserControl.Resources>
 
-    <Grid Background="#00B140">
+    <Grid Background="#00B140"
+          TextOptions.TextFormattingMode="Ideal"
+          TextOptions.TextHintingMode="Animated">
         <Viewbox x:Name="FallbackViewbox" Stretch="Uniform">
             <Grid Width="1920" Height="1080" Background="#00B140">
                 <Grid.ColumnDefinitions>
@@ -32,6 +53,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0"
+                        Style="{StaticResource BroadcastMirrorPanelStyle}"
                         Margin="72,88,0,72"
                         Padding="18,18,18,18"
                         Background="#160D1118"
@@ -119,6 +141,7 @@
 
                 <Grid Grid.Column="1">
                     <Border Margin="120,82,120,0"
+                            Style="{StaticResource BroadcastMirrorPanelStyle}"
                             Padding="28,20"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Top"
@@ -179,6 +202,7 @@
                     </Border>
 
                     <Border x:Name="StatusCard"
+                            Style="{StaticResource BroadcastMirrorPanelStyle}"
                             Margin="0,0,0,272"
                             Padding="34,20"
                             HorizontalAlignment="Center"
@@ -214,6 +238,7 @@
                         </Grid.ColumnDefinitions>
 
                         <Border Grid.Column="0"
+                                Style="{StaticResource BroadcastMirrorPanelStyle}"
                                 Height="176"
                                 Background="#9DB7D7"
                                 BorderBrush="#587B9E"
@@ -232,6 +257,7 @@
                         </Border>
 
                         <Border Grid.Column="2"
+                                Style="{StaticResource BroadcastMirrorPanelStyle}"
                                 Height="176"
                                 Background="#9DB7D7"
                                 BorderBrush="#587B9E"
@@ -253,6 +279,7 @@
             </Grid>
         </Viewbox>
         <Image x:Name="CapturedFrameImage"
+               Style="{StaticResource BroadcastMirrorSoftImageStyle}"
                Stretch="Uniform"
                Visibility="Collapsed" />
     </Grid>

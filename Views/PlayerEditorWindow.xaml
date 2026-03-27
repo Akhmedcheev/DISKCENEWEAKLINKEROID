@@ -39,7 +39,7 @@
             CornerRadius="24"
             Background="{DynamicResource OperatorPanelBrush}">
         <Border.Effect>
-            <DropShadowEffect Color="#000814" BlurRadius="40" ShadowDepth="0" Opacity="0.7" />
+            <DropShadowEffect Color="#0C0C0E" BlurRadius="40" ShadowDepth="0" Opacity="0.7" />
         </Border.Effect>
 
         <!-- Gradient border effect -->
@@ -47,7 +47,7 @@
                 BorderThickness="1"
                 Padding="0">
             <Border.BorderBrush>
-                <SolidColorBrush Color="#2A282F" />
+                <SolidColorBrush Color="#232326" />
             </Border.BorderBrush>
 
             <Grid>
@@ -55,8 +55,8 @@
                 <Border CornerRadius="23">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Color="#121116" Offset="0" />
-                            <GradientStop Color="#0F0E12" Offset="1" />
+                            <GradientStop Color="#111113" Offset="0" />
+                            <GradientStop Color="#0C0C0E" Offset="1" />
                         </LinearGradientBrush>
                     </Border.Background>
                 </Border>
@@ -127,7 +127,7 @@
                                 Cursor="Hand"
                                 MouseLeftButtonUp="PhotoArea_Click">
                             <Border.BorderBrush>
-                                <SolidColorBrush Color="#2B2930" />
+                                <SolidColorBrush Color="#232326" />
                             </Border.BorderBrush>
                             <Border.BorderThickness>
                                 <Thickness>1.5</Thickness>
@@ -162,7 +162,7 @@
                                 <Border VerticalAlignment="Bottom"
                                         HorizontalAlignment="Stretch"
                                         Height="28"
-                                        Background="#CC131217"
+                                        Background="#CC131315"
                                         CornerRadius="0,0,12,12"
                                         Cursor="Hand"
                                         MouseLeftButtonUp="BtnChangePhoto_MouseClick">

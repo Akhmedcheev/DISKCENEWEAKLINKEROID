@@ -33,6 +33,7 @@ public partial class ScreenshotAnnotatorWindow : Window
     private readonly Dictionary<Button, Color> _colorButtonMap = [];
     private readonly Dictionary<Button, double> _thicknessButtonMap = [];
     private readonly ScaleTransform _workspaceScale = new(1, 1);
+    private readonly ScreenshotAnnotatorOverlayContext? _overlayContext;
 
     private AnnotatorTool _currentTool = AnnotatorTool.Move;
     private Color _currentColor = Color.FromRgb(255, 179, 0);
@@ -46,12 +47,14 @@ public partial class ScreenshotAnnotatorWindow : Window
     private bool _moveHistoryCaptured;
     private int _nextNumber = 1;
     private double _zoom = 1;
+    private double _baseScale = 1;
 
     public ScreenshotAnnotatorWindow(
         BitmapSource screenshot,
         string screenshotFolder,
         string filePrefix,
-        Action<string>? statusSink = null)
+        Action<string>? statusSink = null,
+        ScreenshotAnnotatorOverlayContext? overlayContext = null)
     {
         ArgumentNullException.ThrowIfNull(screenshot);
         ArgumentException.ThrowIfNullOrWhiteSpace(screenshotFolder);
@@ -70,6 +73,7 @@ public partial class ScreenshotAnnotatorWindow : Window
         _screenshotFolder = screenshotFolder;
         _filePrefix = filePrefix;
         _statusSink = statusSink;
+        _overlayContext = overlayContext;
 
         WorkspaceHost.LayoutTransform = _workspaceScale;
         ApplyBaseBitmap(_baseBitmap);
@@ -127,7 +131,15 @@ public partial class ScreenshotAnnotatorWindow : Window
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        FitWindowToAvailableBounds();
+        if (_overlayContext is not null)
+        {
+            ConfigureOverlayMode();
+        }
+        else
+        {
+            FitWindowToAvailableBounds();
+        }
+
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(ZoomToFit));
     }
 
@@ -255,6 +267,11 @@ public partial class ScreenshotAnnotatorWindow : Window
     private void BtnSave_Click(object sender, RoutedEventArgs e)
     {
         SaveCompositeBitmap();
+    }
+
+    private void BtnCloseWindow_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
     }
 
     private void DrawingCanvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -491,8 +508,8 @@ public partial class ScreenshotAnnotatorWindow : Window
         foreach (var (button, tool) in _toolButtonMap)
         {
             button.Style = (Style)FindResource(tool == _currentTool
-                ? "SmallPillButtonActive"
-                : "SmallPillButton");
+                ? "AnnotatorToolButtonStyleActive"
+                : "AnnotatorToolButtonStyle");
         }
 
         TxtNoteContent.IsEnabled = _currentTool == AnnotatorTool.Text;
@@ -514,15 +531,14 @@ public partial class ScreenshotAnnotatorWindow : Window
         foreach (var (button, color) in _colorButtonMap)
         {
             var isSelected = color == _currentColor;
-            button.Background = isSelected
-                ? new SolidColorBrush(Color.FromRgb(25, 36, 51))
-                : new SolidColorBrush(Color.FromRgb(15, 22, 32));
+            button.Background = Brushes.Transparent;
             button.BorderBrush = isSelected
-                ? new SolidColorBrush(Color.FromRgb(188, 201, 221))
-                : new SolidColorBrush(Color.FromRgb(39, 53, 71));
+                ? new SolidColorBrush(Color.FromRgb(101, 185, 255))
+                : new SolidColorBrush(Color.FromRgb(209, 216, 224));
             button.BorderThickness = isSelected
-                ? new Thickness(2)
-                : new Thickness(1);
+                ? new Thickness(2.5)
+                : new Thickness(1.5);
+            button.Opacity = isSelected ? 1 : 0.88;
         }
     }
 
@@ -531,8 +547,8 @@ public partial class ScreenshotAnnotatorWindow : Window
         foreach (var (button, thickness) in _thicknessButtonMap)
         {
             button.Style = (Style)FindResource(Math.Abs(thickness - _currentStrokeThickness) < 0.1
-                ? "SmallPillButtonActive"
-                : "SmallPillButton");
+                ? "AnnotatorThicknessButtonStyleActive"
+                : "AnnotatorThicknessButtonStyle");
         }
     }
 
@@ -774,8 +790,7 @@ public partial class ScreenshotAnnotatorWindow : Window
     private void SetZoom(double zoom)
     {
         _zoom = Math.Clamp(zoom, 0.25, 4);
-        _workspaceScale.ScaleX = _zoom;
-        _workspaceScale.ScaleY = _zoom;
+        ApplyWorkspaceScale();
         UpdateZoomState();
     }
 
@@ -790,7 +805,11 @@ public partial class ScreenshotAnnotatorWindow : Window
             WorkspaceScrollViewer.ViewportWidth / Math.Max(1, _baseBitmap.PixelWidth),
             WorkspaceScrollViewer.ViewportHeight / Math.Max(1, _baseBitmap.PixelHeight));
 
-        SetZoom(Math.Min(1, fitScale));
+        var normalizedZoom = _baseScale <= 0
+            ? fitScale
+            : fitScale / _baseScale;
+
+        SetZoom(Math.Min(1, normalizedZoom));
         SetStatus("Скриншот вписан в окно. Для точной работы можно приблизить.");
     }
 
@@ -802,6 +821,114 @@ public partial class ScreenshotAnnotatorWindow : Window
     private void UpdateZoomState()
     {
         TxtZoomValue.Text = $"{Math.Round(_zoom * 100):0}%";
+    }
+
+    private void ApplyWorkspaceScale()
+    {
+        var effectiveScale = Math.Max(0.05, _baseScale * _zoom);
+        _workspaceScale.ScaleX = effectiveScale;
+        _workspaceScale.ScaleY = effectiveScale;
+    }
+
+    private void ConfigureOverlayMode()
+    {
+        if (_overlayContext is null)
+        {
+            return;
+        }
+
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
+        ShowInTaskbar = false;
+        Topmost = true;
+
+        Left = _overlayContext.OverlayBoundsDip.Left;
+        Top = _overlayContext.OverlayBoundsDip.Top;
+        Width = _overlayContext.OverlayBoundsDip.Width;
+        Height = _overlayContext.OverlayBoundsDip.Height;
+
+        ShellFrame.Margin = new Thickness(0);
+        ShellFrame.Background = Brushes.Transparent;
+        ShellFrame.BorderThickness = new Thickness(0);
+        ShellFrame.CornerRadius = new CornerRadius(0);
+
+        StageFrame.Margin = new Thickness(0);
+        StageFrame.Background = Brushes.Transparent;
+        StageFrame.BorderThickness = new Thickness(0);
+        StageFrame.CornerRadius = new CornerRadius(0);
+
+        MonitorBackgroundImage.Source = _overlayContext.BackgroundBitmap;
+        MonitorBackgroundImage.Visibility = Visibility.Visible;
+        MonitorBackgroundShade.Visibility = Visibility.Visible;
+        StageGlowLeft.Visibility = Visibility.Collapsed;
+        StageGlowRight.Visibility = Visibility.Collapsed;
+
+        WorkspaceViewport.HorizontalAlignment = HorizontalAlignment.Left;
+        WorkspaceViewport.VerticalAlignment = VerticalAlignment.Top;
+        WorkspaceViewport.Margin = new Thickness(
+            _overlayContext.SelectionBoundsDip.Left,
+            _overlayContext.SelectionBoundsDip.Top,
+            0,
+            0);
+        WorkspaceViewport.Width = _overlayContext.SelectionBoundsDip.Width;
+        WorkspaceViewport.Height = _overlayContext.SelectionBoundsDip.Height;
+
+        SelectedAreaFrame.Visibility = Visibility.Visible;
+        SelectedAreaFrame.HorizontalAlignment = HorizontalAlignment.Left;
+        SelectedAreaFrame.VerticalAlignment = VerticalAlignment.Top;
+        SelectedAreaFrame.Margin = WorkspaceViewport.Margin;
+        SelectedAreaFrame.Width = WorkspaceViewport.Width;
+        SelectedAreaFrame.Height = WorkspaceViewport.Height;
+
+        InfoCard.Visibility = Visibility.Collapsed;
+
+        _baseScale = Math.Min(
+            _overlayContext.SelectionBoundsDip.Width / Math.Max(1, _baseBitmap.PixelWidth),
+            _overlayContext.SelectionBoundsDip.Height / Math.Max(1, _baseBitmap.PixelHeight));
+        _baseScale = Math.Max(0.05, _baseScale);
+        ApplyWorkspaceScale();
+
+        Dispatcher.BeginInvoke(
+            DispatcherPriority.Loaded,
+            new Action(PositionOverlayChrome));
+    }
+
+    private void PositionOverlayChrome()
+    {
+        if (_overlayContext is null)
+        {
+            return;
+        }
+
+        BottomToolbarHost.HorizontalAlignment = HorizontalAlignment.Left;
+        BottomToolbarHost.VerticalAlignment = VerticalAlignment.Top;
+        BottomToolbarHost.Margin = new Thickness(
+            Math.Max(18, _overlayContext.SelectionBoundsDip.Left + ((_overlayContext.SelectionBoundsDip.Width - BottomToolbarHost.ActualWidth) / 2)),
+            Math.Min(Height - BottomToolbarHost.ActualHeight - 18, _overlayContext.SelectionBoundsDip.Bottom + 18),
+            0,
+            0);
+
+        var railLeft = _overlayContext.SelectionBoundsDip.Right + 18;
+        if (railLeft + ActionRailHost.ActualWidth > Width - 18)
+        {
+            railLeft = Math.Max(18, _overlayContext.SelectionBoundsDip.Left - ActionRailHost.ActualWidth - 18);
+        }
+
+        ActionRailHost.HorizontalAlignment = HorizontalAlignment.Left;
+        ActionRailHost.VerticalAlignment = VerticalAlignment.Top;
+        ActionRailHost.Margin = new Thickness(
+            railLeft,
+            Math.Max(18, _overlayContext.SelectionBoundsDip.Top + ((_overlayContext.SelectionBoundsDip.Height - ActionRailHost.ActualHeight) / 2)),
+            0,
+            0);
+
+        NoteCard.VerticalAlignment = VerticalAlignment.Top;
+        NoteCard.HorizontalAlignment = HorizontalAlignment.Left;
+        NoteCard.Margin = new Thickness(
+            Math.Max(18, _overlayContext.SelectionBoundsDip.Left),
+            Math.Max(18, _overlayContext.SelectionBoundsDip.Top - NoteCard.ActualHeight - 18),
+            0,
+            0);
     }
 
     private int FindAnnotationIndexAt(Point point)
@@ -1362,3 +1489,8 @@ public partial class ScreenshotAnnotatorWindow : Window
         int NextNumber,
         int SelectedIndex);
 }
+
+public sealed record ScreenshotAnnotatorOverlayContext(
+    BitmapSource BackgroundBitmap,
+    Rect OverlayBoundsDip,
+    Rect SelectionBoundsDip);

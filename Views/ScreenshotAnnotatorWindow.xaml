@@ -6,403 +6,674 @@
         Height="980"
         MinWidth="1180"
         MinHeight="760"
-        Background="{DynamicResource WindowGradientBrush}"
-        Foreground="{DynamicResource PrimaryTextBrush}"
+        Background="#090A0D"
+        Foreground="#F3F5F8"
         WindowStartupLocation="CenterOwner"
         SnapsToDevicePixels="True"
         UseLayoutRounding="True"
         Loaded="Window_Loaded"
         PreviewKeyDown="Window_PreviewKeyDown">
     <Window.Resources>
+        <LinearGradientBrush x:Key="AnnotatorShellBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#101216" Offset="0" />
+            <GradientStop Color="#0B0C10" Offset="0.55" />
+            <GradientStop Color="#090A0D" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="AnnotatorStageBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#151820" Offset="0" />
+            <GradientStop Color="#0D1015" Offset="0.52" />
+            <GradientStop Color="#090A0C" Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="AnnotatorWhiteSurfaceBrush" Color="#F7F7F4" />
+        <SolidColorBrush x:Key="AnnotatorWhiteBorderBrush" Color="#D7DDE4" />
+        <SolidColorBrush x:Key="AnnotatorInkBrush" Color="#1F2328" />
+        <SolidColorBrush x:Key="AnnotatorAccentBorderBrush" Color="#9ED3FF" />
+        <SolidColorBrush x:Key="AnnotatorOverlayBorderBrush" Color="#262C34" />
+        <SolidColorBrush x:Key="AnnotatorOverlaySurfaceBrush" Color="#CC12161C" />
+        <SolidColorBrush x:Key="AnnotatorOverlayMutedBrush" Color="#9DA7B4" />
+        <SolidColorBrush x:Key="AnnotatorOverlaySoftBrush" Color="#7D8896" />
+
+        <DropShadowEffect x:Key="AnnotatorFloatShadow"
+                          BlurRadius="28"
+                          ShadowDepth="10"
+                          Direction="270"
+                          Color="#000000"
+                          Opacity="0.34" />
+
+        <Style x:Key="AnnotatorFloatingWhiteCardStyle"
+               TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource AnnotatorWhiteSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AnnotatorWhiteBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="28" />
+            <Setter Property="Effect" Value="{StaticResource AnnotatorFloatShadow}" />
+        </Style>
+
+        <Style x:Key="AnnotatorOverlayCardStyle"
+               TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource AnnotatorOverlaySurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AnnotatorOverlayBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="Effect" Value="{StaticResource AnnotatorFloatShadow}" />
+        </Style>
+
+        <Style x:Key="AnnotatorToolButtonStyle"
+               TargetType="Button">
+            <Setter Property="Width" Value="56" />
+            <Setter Property="Height" Value="56" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource AnnotatorInkBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="18"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Chrome"
+                                        Property="Background"
+                                        Value="#EEF3F8" />
+                                <Setter TargetName="Chrome"
+                                        Property="BorderBrush"
+                                        Value="#D6DEE8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="Chrome"
+                                        Property="Background"
+                                        Value="#DDE7F0" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+                                <Setter TargetName="Chrome"
+                                        Property="Opacity"
+                                        Value="0.36" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AnnotatorToolButtonStyleActive"
+               TargetType="Button"
+               BasedOn="{StaticResource AnnotatorToolButtonStyle}">
+            <Setter Property="Background" Value="#EAF5FF" />
+            <Setter Property="BorderBrush" Value="{StaticResource AnnotatorAccentBorderBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style x:Key="AnnotatorThicknessButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource AnnotatorToolButtonStyle}">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="42" />
+        </Style>
+
+        <Style x:Key="AnnotatorThicknessButtonStyleActive"
+               TargetType="Button"
+               BasedOn="{StaticResource AnnotatorThicknessButtonStyle}">
+            <Setter Property="Background" Value="#EAF5FF" />
+            <Setter Property="BorderBrush" Value="{StaticResource AnnotatorAccentBorderBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style x:Key="AnnotatorActionButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource AnnotatorToolButtonStyle}">
+            <Setter Property="Width" Value="52" />
+            <Setter Property="Height" Value="52" />
+        </Style>
+
+        <Style x:Key="AnnotatorMiniActionButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource AnnotatorToolButtonStyle}">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="44" />
+        </Style>
+
         <Style x:Key="AnnotatorSwatchButtonStyle"
                TargetType="Button"
-               BasedOn="{StaticResource SmallPillButton}">
+               BasedOn="{StaticResource AnnotatorToolButtonStyle}">
             <Setter Property="Width" Value="34" />
             <Setter Property="Height" Value="34" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="Margin" Value="0,0,6,0" />
-            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#D1D8E0" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+
+        <Style x:Key="AnnotatorNoteTextBoxStyle"
+               TargetType="TextBox"
+               BasedOn="{StaticResource ObsidianTextBoxStyle}">
+            <Setter Property="Background" Value="#D60E1116" />
+            <Setter Property="BorderBrush" Value="#2B313A" />
+            <Setter Property="Foreground" Value="#F2F5F8" />
+            <Setter Property="CaretBrush" Value="#F2F5F8" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="FontSize" Value="13" />
         </Style>
     </Window.Resources>
 
-    <Grid Margin="14">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Grid>
+        <Rectangle Fill="#06070A" />
 
-        <Border Grid.Row="0"
-                Padding="18,16"
-                Background="{StaticResource TopChromeGradientBrush}"
-                BorderBrush="{StaticResource BorderBrush}"
+        <Border x:Name="ShellFrame"
+                Margin="16"
+                Background="{StaticResource AnnotatorShellBrush}"
+                BorderBrush="#1D222A"
                 BorderThickness="1"
-                CornerRadius="24">
+                CornerRadius="30">
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                <Border x:Name="StageFrame"
+                        Margin="18"
+                        Background="{StaticResource AnnotatorStageBrush}"
+                        BorderBrush="#161B23"
+                        BorderThickness="1"
+                        CornerRadius="26">
+                    <Grid ClipToBounds="True">
+                        <Image x:Name="MonitorBackgroundImage"
+                               Visibility="Collapsed"
+                               Stretch="Fill"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
 
-                <StackPanel Grid.Row="0"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center">
-                    <TextBlock Text="Редактор скриншота"
-                               FontSize="18"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource PrimaryTextBrush}" />
-                    <TextBlock x:Name="TxtImageMeta"
-                               Margin="14,0,0,0"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource SecondaryTextBrush}"
-                               FontSize="13"
-                               Text="0 × 0" />
-                </StackPanel>
+                        <Rectangle x:Name="MonitorBackgroundShade"
+                                   Visibility="Collapsed"
+                                   Fill="#7A090B10" />
 
-                <StackPanel Grid.Row="0"
-                            Grid.Column="1"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center">
-                    <Button x:Name="BtnZoomOut"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="−"
-                            Click="BtnZoomOut_Click" />
-                    <Border Margin="0,0,8,0"
-                            Padding="12,8"
-                            Background="#0F1620"
-                            BorderBrush="{StaticResource BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="14">
-                        <TextBlock x:Name="TxtZoomValue"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"
-                                   Text="100%" />
-                    </Border>
-                    <Button x:Name="BtnZoomIn"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="+"
-                            Click="BtnZoomIn_Click" />
-                    <Button x:Name="BtnZoomFit"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="Вписать"
-                            Click="BtnZoomFit_Click" />
-                    <Button x:Name="BtnZoomReset"
-                            MinHeight="38"
-                            Margin="0,0,16,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="100%"
-                            Click="BtnZoomReset_Click" />
-                    <Button x:Name="BtnUndo"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="Отменить"
-                            Click="BtnUndo_Click" />
-                    <Button x:Name="BtnClear"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="Очистить"
-                            Click="BtnClear_Click" />
-                    <Button x:Name="BtnCopy"
-                            MinHeight="38"
-                            Margin="0,0,8,0"
-                            Style="{StaticResource GhostButton}"
-                            Content="Копировать"
-                            Click="BtnCopy_Click" />
-                    <Button x:Name="BtnSave"
-                            MinHeight="38"
-                            Style="{StaticResource AccentButton}"
-                            Content="Сохранить PNG"
-                            Click="BtnSave_Click" />
-                </StackPanel>
+                        <Ellipse x:Name="StageGlowLeft"
+                                 Width="520"
+                                 Height="520"
+                                 Margin="-180,-180,0,0"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Top"
+                                 Fill="#142846"
+                                 Opacity="0.24"
+                                 IsHitTestVisible="False" />
 
-                <ScrollViewer Grid.Row="1"
-                              Grid.ColumnSpan="2"
-                              Margin="0,14,0,0"
-                              HorizontalScrollBarVisibility="Auto"
-                              VerticalScrollBarVisibility="Disabled"
-                              CanContentScroll="False"
-                              Focusable="False">
-                    <StackPanel Orientation="Horizontal"
-                                VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="0,0,16,0">
-                            <Button x:Name="BtnToolMove"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Перемещение"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolCrop"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Область"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolArrow"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Стрелка"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolLine"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Линия"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolRectangle"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Квадрат/рамка"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolNumber"
-                                    MinHeight="38"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Нумерация"
-                                    Click="BtnTool_Click" />
-                            <Button x:Name="BtnToolText"
-                                    MinHeight="38"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="Текст"
-                                    Click="BtnTool_Click" />
-                        </StackPanel>
+                        <Ellipse x:Name="StageGlowRight"
+                                 Width="420"
+                                 Height="420"
+                                 Margin="0,0,-140,-120"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Bottom"
+                                 Fill="#1C2C1B"
+                                 Opacity="0.16"
+                                 IsHitTestVisible="False" />
 
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="0,0,16,0"
+                        <Border x:Name="SelectedAreaFrame"
+                                Visibility="Collapsed"
+                                Margin="34,112,122,214"
+                                BorderBrush="#E8F1FF"
+                                BorderThickness="1.5"
+                                CornerRadius="12"
+                                Background="#08000000"
+                                IsHitTestVisible="False" />
+
+                        <Border x:Name="WorkspaceViewport"
+                                Margin="34,112,122,214"
+                                Background="#0A0C10"
+                                BorderBrush="#2A3140"
+                                BorderThickness="1"
+                                CornerRadius="12">
+                            <ScrollViewer x:Name="WorkspaceScrollViewer"
+                                          HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Auto"
+                                          PreviewMouseWheel="WorkspaceScrollViewer_PreviewMouseWheel">
+                                <Grid x:Name="WorkspaceHost"
+                                      SnapsToDevicePixels="True">
+                                    <Image x:Name="ScreenshotImage"
+                                           Stretch="None"
+                                           SnapsToDevicePixels="True"
+                                           RenderOptions.BitmapScalingMode="HighQuality" />
+                                    <Canvas x:Name="DrawingCanvas"
+                                            Background="Transparent"
+                                            MouseLeftButtonDown="DrawingCanvas_MouseLeftButtonDown"
+                                            MouseMove="DrawingCanvas_MouseMove"
+                                            MouseLeftButtonUp="DrawingCanvas_MouseLeftButtonUp"
+                                            MouseRightButtonDown="DrawingCanvas_MouseRightButtonDown" />
+                                </Grid>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Border x:Name="InfoCard"
+                                Width="432"
+                                Margin="28,26,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Padding="20,18"
+                                Style="{StaticResource AnnotatorOverlayCardStyle}">
+                            <StackPanel>
+                                <TextBlock FontFamily="Bahnschrift SemiBold"
+                                           FontSize="19"
+                                           Foreground="#F4F7FB"
+                                           Text="SCREENSHOT STUDIO" />
+                                <TextBlock Margin="0,4,0,0"
+                                           Foreground="{StaticResource AnnotatorOverlaySoftBrush}"
+                                           FontSize="12.5"
+                                           Text="Разметка кадра поверх изображения, без тяжёлой панели вокруг холста" />
+
+                                <StackPanel Margin="0,16,0,0"
+                                            Orientation="Horizontal">
+                                    <Border Padding="10,5"
+                                            Background="#161B22"
+                                            BorderBrush="#2B313B"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                        <TextBlock Foreground="#E6ECF4"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Text="EDITOR" />
+                                    </Border>
+                                    <Border Margin="8,0,0,0"
+                                            Padding="10,5"
+                                            Background="#161B22"
+                                            BorderBrush="#2B313B"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                        <TextBlock x:Name="TxtImageMeta"
+                                                   Foreground="#D1D8E2"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Text="0 × 0" />
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBlock Margin="0,18,0,0"
+                                           Foreground="{StaticResource AnnotatorOverlayMutedBrush}"
+                                           FontSize="11"
+                                           FontWeight="SemiBold"
+                                           Text="АКТИВНЫЙ ИНСТРУМЕНТ" />
+                                <TextBlock x:Name="TxtToolHint"
+                                           Margin="0,8,0,0"
+                                           Foreground="#F4F7FB"
+                                           FontSize="13.5"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Text="Стрелка: кликните и тяните по скриншоту." />
+
+                                <Border Margin="0,14,0,0"
+                                        Padding="12,10"
+                                        Background="#11161D"
+                                        BorderBrush="#27303A"
+                                        BorderThickness="1"
+                                        CornerRadius="16">
+                                    <TextBlock x:Name="TxtStatus"
+                                               Foreground="#DCE4EE"
+                                               FontSize="12.5"
+                                               TextWrapping="Wrap"
+                                               Text="Скриншот открыт. Можно сразу делать пометки." />
+                                </Border>
+
+                                <TextBlock Margin="0,14,0,0"
+                                           Foreground="{StaticResource AnnotatorOverlaySoftBrush}"
+                                           FontSize="11.5"
+                                           TextWrapping="Wrap"
+                                           Text="Ctrl+колёсико zoom • Ctrl+S сохранить • Ctrl+C копировать • Ctrl+Z отменить • Delete удалить • Esc закрыть" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Margin="0,26,28,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Padding="12,10"
+                                Style="{StaticResource AnnotatorOverlayCardStyle}">
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="BtnZoomOut"
+                                        Style="{StaticResource AnnotatorMiniActionButtonStyle}"
+                                        ToolTip="Отдалить"
+                                        Click="BtnZoomOut_Click">
+                                    <TextBlock Foreground="{StaticResource AnnotatorInkBrush}"
+                                               FontSize="20"
+                                               FontWeight="SemiBold"
+                                               Text="−" />
+                                </Button>
+
+                                <StackPanel Margin="12,0"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Foreground="{StaticResource AnnotatorOverlayMutedBrush}"
+                                               FontSize="10.5"
+                                               FontWeight="SemiBold"
+                                               Text="ZOOM" />
+                                    <TextBlock x:Name="TxtZoomValue"
+                                               Margin="0,2,0,0"
+                                               Foreground="#F4F7FB"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Text="100%" />
+                                </StackPanel>
+
+                                <Button x:Name="BtnZoomIn"
+                                        Style="{StaticResource AnnotatorMiniActionButtonStyle}"
+                                        ToolTip="Приблизить"
+                                        Click="BtnZoomIn_Click">
+                                    <TextBlock Foreground="{StaticResource AnnotatorInkBrush}"
+                                               FontSize="20"
+                                               FontWeight="SemiBold"
+                                               Text="+" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="NoteCard"
+                                Width="388"
+                                Margin="28,0,0,118"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                Padding="18,18,18,16"
+                                Style="{StaticResource AnnotatorOverlayCardStyle}">
+                            <StackPanel>
+                                <DockPanel LastChildFill="False">
+                                    <TextBlock VerticalAlignment="Center"
+                                               Foreground="#F4F7FB"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Text="Текстовая метка" />
+                                    <Border DockPanel.Dock="Right"
+                                            Padding="10,5"
+                                            Background="#161B22"
+                                            BorderBrush="#2B313B"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                        <TextBlock x:Name="TxtMarkerCounter"
+                                                   Foreground="#D3DBE7"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Text="Следующий номер: 1" />
+                                    </Border>
+                                </DockPanel>
+
+                                <TextBox x:Name="TxtNoteContent"
+                                         Margin="0,10,0,0"
+                                         Style="{StaticResource AnnotatorNoteTextBoxStyle}"
+                                         Text="Пометка" />
+
+                                <DockPanel Margin="0,14,0,0">
+                                    <TextBlock VerticalAlignment="Center"
+                                               Foreground="#F4F7FB"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Text="Комментарий для Codex" />
+                                    <StackPanel DockPanel.Dock="Right"
+                                                Orientation="Horizontal"
+                                                VerticalAlignment="Center">
+                                        <CheckBox x:Name="ChkIncludeCommentInExport"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="True" />
+                                        <TextBlock Margin="8,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{StaticResource AnnotatorOverlayMutedBrush}"
+                                                   FontSize="11.5"
+                                                   Text="в PNG" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <TextBox x:Name="TxtCodexComment"
+                                         Height="104"
+                                         Margin="0,10,0,0"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Style="{StaticResource AnnotatorNoteTextBoxStyle}"
+                                         Text="Что именно нужно посмотреть, что сломано, что сравнить..." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="BottomToolbarHost"
+                                Margin="0,0,0,28"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Padding="10,8"
+                                Style="{StaticResource AnnotatorFloatingWhiteCardStyle}">
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="BtnToolMove"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Перемещение"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="22"
+                                               FontWeight="SemiBold"
+                                               Text="✥" />
+                                </Button>
+                                <Button x:Name="BtnToolArrow"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Стрелка"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="24"
+                                               FontWeight="SemiBold"
+                                               Text="↗" />
+                                </Button>
+                                <Button x:Name="BtnToolLine"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Линия"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="22"
+                                               FontWeight="SemiBold"
+                                               Text="╱" />
+                                </Button>
+                                <Button x:Name="BtnToolCrop"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Выделить область"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="21"
+                                               Text="✂" />
+                                </Button>
+                                <Button x:Name="BtnToolRectangle"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Рамка"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="22"
+                                               Text="▭" />
+                                </Button>
+                                <Button x:Name="BtnToolText"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Текст"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontFamily="Bahnschrift SemiBold"
+                                               FontSize="22"
+                                               Text="T" />
+                                </Button>
+                                <Button x:Name="BtnToolNumber"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Нумерация"
+                                        Click="BtnTool_Click">
+                                    <TextBlock FontSize="22"
+                                               Text="①" />
+                                </Button>
+
+                                <Border Width="1"
+                                        Height="34"
+                                        Margin="12,0"
+                                        Background="#D7DDE4" />
+
+                                <Button x:Name="BtnThicknessThin"
+                                        Style="{StaticResource AnnotatorThicknessButtonStyle}"
+                                        ToolTip="Толщина 3 px"
+                                        Click="BtnThickness_Click">
+                                    <TextBlock FontSize="18"
+                                               Text="─" />
+                                </Button>
+                                <Button x:Name="BtnThicknessMedium"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorThicknessButtonStyle}"
+                                        ToolTip="Толщина 6 px"
+                                        Click="BtnThickness_Click">
+                                    <TextBlock FontSize="20"
+                                               FontWeight="SemiBold"
+                                               Text="━" />
+                                </Button>
+                                <Button x:Name="BtnThicknessBold"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorThicknessButtonStyle}"
+                                        ToolTip="Толщина 10 px"
+                                        Click="BtnThickness_Click">
+                                    <TextBlock FontSize="20"
+                                               FontWeight="Black"
+                                               Text="▬" />
+                                </Button>
+
+                                <Border Width="1"
+                                        Height="34"
+                                        Margin="12,0"
+                                        Background="#D7DDE4" />
+
+                                <Button x:Name="BtnColorAmber"
+                                        Style="{StaticResource AnnotatorSwatchButtonStyle}"
+                                        ToolTip="Янтарный"
+                                        Click="BtnColor_Click">
+                                    <Ellipse Width="18"
+                                             Height="18"
+                                             Fill="#FFB300" />
+                                </Button>
+                                <Button x:Name="BtnColorRed"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorSwatchButtonStyle}"
+                                        ToolTip="Красный"
+                                        Click="BtnColor_Click">
+                                    <Ellipse Width="18"
+                                             Height="18"
+                                             Fill="#FF0000" />
+                                </Button>
+                                <Button x:Name="BtnColorTeal"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorSwatchButtonStyle}"
+                                        ToolTip="Бирюзовый"
+                                        Click="BtnColor_Click">
+                                    <Ellipse Width="18"
+                                             Height="18"
+                                             Fill="#00D1C3" />
+                                </Button>
+                                <Button x:Name="BtnColorBlue"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorSwatchButtonStyle}"
+                                        ToolTip="Синий"
+                                        Click="BtnColor_Click">
+                                    <Ellipse Width="18"
+                                             Height="18"
+                                             Fill="#3F8CFF" />
+                                </Button>
+                                <Button x:Name="BtnColorWhite"
+                                        Margin="6,0,0,0"
+                                        Style="{StaticResource AnnotatorSwatchButtonStyle}"
+                                        ToolTip="Белый"
+                                        Click="BtnColor_Click">
+                                    <Ellipse Width="18"
+                                             Height="18"
+                                             Stroke="#CBD4E0"
+                                             StrokeThickness="1"
+                                             Fill="#F0F0F2" />
+                                </Button>
+
+                                <Border Width="1"
+                                        Height="34"
+                                        Margin="12,0"
+                                        Background="#D7DDE4" />
+
+                                <Button x:Name="BtnUndo"
+                                        Style="{StaticResource AnnotatorToolButtonStyle}"
+                                        ToolTip="Отменить"
+                                        Click="BtnUndo_Click">
+                                    <TextBlock FontSize="24"
+                                               Text="↶" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel x:Name="ActionRailHost"
+                                    Margin="0,138,28,110"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center">
-                            <TextBlock Margin="0,0,10,0"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="Цвет" />
+                            <Border Padding="8"
+                                    Style="{StaticResource AnnotatorFloatingWhiteCardStyle}">
+                                <StackPanel>
+                                    <Button x:Name="BtnZoomFit"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Вписать в окно"
+                                            Click="BtnZoomFit_Click">
+                                        <TextBlock FontSize="22"
+                                                   Text="⤢" />
+                                    </Button>
+                                    <Button x:Name="BtnZoomReset"
+                                            Margin="0,6,0,0"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Сбросить масштаб"
+                                            Click="BtnZoomReset_Click">
+                                        <TextBlock FontFamily="Bahnschrift SemiBold"
+                                                   FontSize="14"
+                                                   Text="100%" />
+                                    </Button>
+                                </StackPanel>
+                            </Border>
 
-                            <Button x:Name="BtnColorAmber"
-                                    Style="{StaticResource AnnotatorSwatchButtonStyle}"
-                                    Click="BtnColor_Click">
-                                <Border Width="16"
-                                        Height="16"
-                                        Background="#FFB300"
-                                        CornerRadius="8" />
-                            </Button>
-                            <Button x:Name="BtnColorRed"
-                                    Style="{StaticResource AnnotatorSwatchButtonStyle}"
-                                    Click="BtnColor_Click">
-                                <Border Width="16"
-                                        Height="16"
-                                        Background="#FF0000"
-                                        CornerRadius="8" />
-                            </Button>
-                            <Button x:Name="BtnColorTeal"
-                                    Style="{StaticResource AnnotatorSwatchButtonStyle}"
-                                    Click="BtnColor_Click">
-                                <Border Width="16"
-                                        Height="16"
-                                        Background="#00D1C3"
-                                        CornerRadius="8" />
-                            </Button>
-                            <Button x:Name="BtnColorBlue"
-                                    Style="{StaticResource AnnotatorSwatchButtonStyle}"
-                                    Click="BtnColor_Click">
-                                <Border Width="16"
-                                        Height="16"
-                                        Background="#3F8CFF"
-                                        CornerRadius="8" />
-                            </Button>
-                            <Button x:Name="BtnColorWhite"
-                                    Style="{StaticResource AnnotatorSwatchButtonStyle}"
-                                    Margin="0,0,0,0"
-                                    Click="BtnColor_Click">
-                                <Border Width="16"
-                                        Height="16"
-                                        Background="#F3F6FC"
-                                        CornerRadius="8" />
-                            </Button>
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="0,0,16,0"
-                                    VerticalAlignment="Center">
-                            <TextBlock Margin="0,0,10,0"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="Толщина" />
-                            <Button x:Name="BtnThicknessThin"
-                                    MinHeight="38"
-                                    MinWidth="54"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="3 px"
-                                    Click="BtnThickness_Click" />
-                            <Button x:Name="BtnThicknessMedium"
-                                    MinHeight="38"
-                                    MinWidth="54"
-                                    Margin="0,0,8,0"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="6 px"
-                                    Click="BtnThickness_Click" />
-                            <Button x:Name="BtnThicknessBold"
-                                    MinHeight="38"
-                                    MinWidth="54"
-                                    Style="{StaticResource SmallPillButton}"
-                                    Content="10 px"
-                                    Click="BtnThickness_Click" />
-                        </StackPanel>
-
-                        <StackPanel Orientation="Horizontal"
-                                    VerticalAlignment="Center">
-                            <TextBlock Margin="0,0,10,0"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="Текст заметки" />
-                            <TextBox x:Name="TxtNoteContent"
-                                     Width="260"
-                                     MinHeight="38"
-                                     Margin="0,0,8,0"
-                                     Style="{StaticResource ObsidianTextBoxStyle}"
-                                     Text="Пометка" />
-                            <Border Padding="12,8"
-                                    Background="#0F1620"
-                                    BorderBrush="{StaticResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="14">
-                                <TextBlock x:Name="TxtMarkerCounter"
-                                           Foreground="{DynamicResource SecondaryTextBrush}"
-                                           Text="Следующий номер: 1" />
+                            <Border Margin="0,14,0,0"
+                                    Padding="8"
+                                    Style="{StaticResource AnnotatorFloatingWhiteCardStyle}">
+                                <StackPanel>
+                                    <Button x:Name="BtnCopy"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Копировать"
+                                            Click="BtnCopy_Click">
+                                        <TextBlock FontSize="22"
+                                                   Text="⧉" />
+                                    </Button>
+                                    <Button x:Name="BtnSave"
+                                            Margin="0,6,0,0"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Сохранить PNG"
+                                            Click="BtnSave_Click">
+                                        <TextBlock FontSize="24"
+                                                   Text="↓" />
+                                    </Button>
+                                    <Button x:Name="BtnClear"
+                                            Margin="0,6,0,0"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Очистить пометки"
+                                            Click="BtnClear_Click">
+                                        <TextBlock FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   Text="⊘" />
+                                    </Button>
+                                    <Rectangle Height="1"
+                                               Margin="6,10"
+                                               Fill="#D7DDE4" />
+                                    <Button Margin="0,0,0,0"
+                                            Style="{StaticResource AnnotatorActionButtonStyle}"
+                                            ToolTip="Закрыть"
+                                            Click="BtnCloseWindow_Click">
+                                        <TextBlock FontSize="22"
+                                                   Text="✕" />
+                                    </Button>
+                                </StackPanel>
                             </Border>
                         </StackPanel>
-                    </StackPanel>
-                </ScrollViewer>
-            </Grid>
-        </Border>
-
-        <Border Grid.Row="1"
-                Margin="0,14,0,14"
-                Padding="12"
-                Background="#091018"
-                BorderBrush="#1A2735"
-                BorderThickness="1"
-                CornerRadius="28">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="14" />
-                    <ColumnDefinition Width="340" />
-                </Grid.ColumnDefinitions>
-
-                <ScrollViewer x:Name="WorkspaceScrollViewer"
-                              HorizontalScrollBarVisibility="Auto"
-                              VerticalScrollBarVisibility="Auto"
-                              PreviewMouseWheel="WorkspaceScrollViewer_PreviewMouseWheel">
-                    <Grid x:Name="WorkspaceHost"
-                          SnapsToDevicePixels="True">
-                        <Image x:Name="ScreenshotImage"
-                               Stretch="None"
-                               SnapsToDevicePixels="True"
-                               RenderOptions.BitmapScalingMode="HighQuality" />
-                        <Canvas x:Name="DrawingCanvas"
-                                Background="Transparent"
-                                MouseLeftButtonDown="DrawingCanvas_MouseLeftButtonDown"
-                                MouseMove="DrawingCanvas_MouseMove"
-                                MouseLeftButtonUp="DrawingCanvas_MouseLeftButtonUp"
-                                MouseRightButtonDown="DrawingCanvas_MouseRightButtonDown" />
-                    </Grid>
-                </ScrollViewer>
-
-                <Border Grid.Column="2"
-                        Padding="16"
-                        Background="#0D141D"
-                        BorderBrush="#1F2B3A"
-                        BorderThickness="1"
-                        CornerRadius="22">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-
-                        <TextBlock Foreground="{DynamicResource PrimaryTextBrush}"
-                                   FontSize="16"
-                                   FontWeight="SemiBold"
-                                   Text="Комментарий для Codex" />
-
-                        <StackPanel Grid.Row="1"
-                                    Margin="0,10,0,0"
-                                    Orientation="Horizontal"
-                                    VerticalAlignment="Center">
-                            <CheckBox x:Name="ChkIncludeCommentInExport"
-                                      VerticalAlignment="Center"
-                                      IsChecked="True" />
-                            <TextBlock Margin="8,0,0,0"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       Text="включать в PNG" />
-                        </StackPanel>
-
-                        <TextBox x:Name="TxtCodexComment"
-                                 Grid.Row="2"
-                                 Margin="0,12,0,0"
-                                 Padding="14,12"
-                                 Style="{StaticResource ObsidianTextBoxStyle}"
-                                 AcceptsReturn="True"
-                                 TextWrapping="Wrap"
-                                 VerticalContentAlignment="Top"
-                                 VerticalScrollBarVisibility="Auto"
-                                 Text="Что именно нужно посмотреть, что сломано, что сравнить..." />
-
-                        <TextBlock Grid.Row="3"
-                                   Margin="0,10,0,0"
-                                   Foreground="{DynamicResource MutedTextBrush}"
-                                   TextWrapping="Wrap"
-                                   Text="Этот текст попадёт в экспортируемый PNG, так что я увижу его сразу вместе со скрином." />
                     </Grid>
                 </Border>
-            </Grid>
-        </Border>
-
-        <Border Grid.Row="2"
-                Padding="16,12"
-                Background="#101720"
-                BorderBrush="#1D2A39"
-                BorderThickness="1"
-                CornerRadius="20">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <StackPanel>
-                    <TextBlock x:Name="TxtToolHint"
-                               Foreground="{DynamicResource PrimaryTextBrush}"
-                               FontWeight="SemiBold"
-                               Text="Стрелка: кликните и тяните по скриншоту." />
-                    <TextBlock x:Name="TxtStatus"
-                               Margin="0,6,0,0"
-                               Foreground="{DynamicResource SecondaryTextBrush}"
-                               Text="Скриншот открыт. Можно сразу делать пометки." />
-                    <TextBlock Margin="0,12,0,0"
-                               Foreground="{DynamicResource MutedTextBrush}"
-                               Text="Ctrl+колёсико zoom • Ctrl+S сохранить • Ctrl+C копировать • Ctrl+Z отменить • Delete удалить • Esc закрыть" />
-                </StackPanel>
-
-                <TextBlock Grid.Column="1"
-                           VerticalAlignment="Center"
-                           Foreground="{DynamicResource MutedTextBrush}"
-                           Text="Комментарий справа • PNG с пометками и текстом" />
             </Grid>
         </Border>
     </Grid>

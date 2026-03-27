@@ -180,7 +180,7 @@ public sealed class PlayerCardModel : ObservableObject
     public string DisplayInitials => IsEmpty ? "+" : BuildInitials(Name);
 
     public string DisplayStatusChip => IsEmpty
-        ? "СВОБОДНО"
+        ? "ЗАПОЛНИТЬ"
         : IsConfirmed
             ? "ГОТОВ"
             : "ДОСЬЕ";
