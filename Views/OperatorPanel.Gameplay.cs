@@ -222,6 +222,7 @@ public partial class OperatorPanel
 
         _isUpcomingRoundPrepOverlayDismissed = true;
         CancelPendingRoundStart();
+        CancelPostEliminationBankTimer();
         _roundTimer.Stop();
         ResetFilmVotingFlow();
         _latestVoteCounts.Clear();
@@ -246,11 +247,20 @@ public partial class OperatorPanel
         _roundSecondsRemaining = _roundTotalSeconds;
         LoadNextQuestion(false);
         _audioManager.Play("Assets/Audio/playgame_with_general_bed.mp3", true, _musicVolume);
+
+        // Автоматически переключить ТВ-оверлей на графику раунда (цепочка + таймер)
+        _broadcastForceRoundGraphics = true;
+        _broadcastShowBankOverlay = false;
+        _broadcastForceDuelOverlay = false;
+        ApplyBroadcastGraphicsSettings();
+        RefreshBroadcastGraphicsControls();
+
         RefreshPlayState();
         RefreshChrome();
         Broadcast($"{GameCommands.State}|{_engine.CurrentState}");
         Broadcast($"{GameCommands.UpdateTimer}|{_roundSecondsRemaining}");
         Broadcast($"{GameCommands.CurrentPlayer}|{_engine.CurrentPlayer}");
+        SyncBroadcastWindow();
         OpenView("Play");
     }
 
@@ -428,6 +438,13 @@ public partial class OperatorPanel
         _engine.TransitionTo(GameState.Idle);
         _isUpcomingRoundPrepOverlayDismissed = false;
         _currentQuestion = null;
+
+        // Сбросить force-флаги — чистый зелёный экран до автопоказа банка (30 сек) или ручной кнопки
+        _broadcastForceRoundGraphics = false;
+        _broadcastForceDuelOverlay = false;
+        ApplyBroadcastGraphicsSettings();
+        RefreshBroadcastGraphicsControls();
+
         RefreshSetupState();
         RefreshPlayState();
         RefreshAnalyticsState();

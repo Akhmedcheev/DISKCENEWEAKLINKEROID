@@ -81,6 +81,7 @@ public partial class OperatorPanel
     {
         screen.SetVisualStyle(_broadcastVisualStyle);
         screen.SetElementsMode(_broadcastElementMode);
+        screen.SetForceRoundGraphics(_broadcastForceRoundGraphics);
         screen.SetBankOverlayVisible(_broadcastShowBankOverlay);
         screen.SetForceDuelOverlay(_broadcastForceDuelOverlay);
     }
@@ -148,7 +149,7 @@ public partial class OperatorPanel
         BtnBroadcastStylePremium.Style = _broadcastVisualStyle == BroadcastVisualStyle.Premium ? activeCommandStyle : commandStyle;
         BtnBroadcastElementsTimer.Style = roundGraphicsActive && _broadcastElementMode == BroadcastElementMode.TimerOnly ? activeCommandStyle : commandStyle;
         BtnBroadcastElementsChain.Style = roundGraphicsActive && _broadcastElementMode == BroadcastElementMode.ChainOnly ? activeCommandStyle : commandStyle;
-        BtnBroadcastElementsBoth.Style = roundGraphicsActive && _broadcastElementMode == BroadcastElementMode.Both ? activeCommandStyle : commandStyle;
+        BtnBroadcastElementsBoth.Style = _broadcastForceRoundGraphics ? activeCommandStyle : commandStyle;
         BtnBroadcastOverlayBank.Style = _broadcastShowBankOverlay ? activeCommandStyle : commandStyle;
         BtnBroadcastOverlayDuel.Style = _broadcastForceDuelOverlay ? activeCommandStyle : commandStyle;
 
@@ -219,12 +220,13 @@ public partial class OperatorPanel
 
     private void BtnBroadcastElementsBoth_Click(object sender, RoutedEventArgs e)
     {
-        if (_broadcastElementMode == BroadcastElementMode.Both && !_broadcastShowBankOverlay && !_broadcastForceDuelOverlay)
+        if (_broadcastForceRoundGraphics && !_broadcastShowBankOverlay && !_broadcastForceDuelOverlay)
         {
             return;
         }
 
         _broadcastElementMode = BroadcastElementMode.Both;
+        _broadcastForceRoundGraphics = true;
         _broadcastShowBankOverlay = false;
         _broadcastForceDuelOverlay = false;
         ApplyBroadcastGraphicsSettings();
@@ -237,6 +239,7 @@ public partial class OperatorPanel
         _broadcastShowBankOverlay = !_broadcastShowBankOverlay;
         if (_broadcastShowBankOverlay)
         {
+            _broadcastForceRoundGraphics = false;
             _broadcastForceDuelOverlay = false;
         }
 
@@ -252,6 +255,7 @@ public partial class OperatorPanel
         _broadcastForceDuelOverlay = !_broadcastForceDuelOverlay;
         if (_broadcastForceDuelOverlay)
         {
+            _broadcastForceRoundGraphics = false;
             _broadcastShowBankOverlay = false;
         }
 

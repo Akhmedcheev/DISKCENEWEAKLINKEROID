@@ -11,6 +11,37 @@ namespace WeakestLink.Views;
 
 public partial class OperatorPanel
 {
+    private System.Windows.Threading.DispatcherTimer? _postEliminationBankTimer;
+
+    private void SchedulePostEliminationBankOverlay()
+    {
+        _postEliminationBankTimer?.Stop();
+        _postEliminationBankTimer = new System.Windows.Threading.DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(30)
+        };
+        AppendLog("ТВ-оверлей: таймер банка запущен (30 сек).");
+        _postEliminationBankTimer.Tick += (_, _) =>
+        {
+            _postEliminationBankTimer.Stop();
+            AppendLog($"ТВ-оверлей: таймер сработал, состояние={_engine.CurrentState}, экранов={EnumerateBroadcastSyncTargets().Count()}.");
+
+            _broadcastForceRoundGraphics = false;
+            _broadcastShowBankOverlay = true;
+            _broadcastForceDuelOverlay = false;
+            ApplyBroadcastGraphicsSettings();
+            RefreshBroadcastGraphicsControls();
+            AppendLog("ТВ-оверлей: автоматический показ общего банка.");
+        };
+        _postEliminationBankTimer.Start();
+    }
+
+    private void CancelPostEliminationBankTimer()
+    {
+        _postEliminationBankTimer?.Stop();
+        _postEliminationBankTimer = null;
+    }
+
     private void RefreshAnalyticsData()
     {
         _analyticsRows.Clear();
@@ -174,6 +205,9 @@ public partial class OperatorPanel
         Broadcast($"{GameCommands.Eliminate}|{playerName}");
         _audioManager.Play("Assets/Audio/VOTING TRACKS/5_walkofshame+after.mp3", false, _musicVolume);
         AppendLog($"Выбывает игрок {playerName}.");
+
+        // Через 30 секунд автоматически показать общий банк на ТВ-оверлее
+        SchedulePostEliminationBankOverlay();
 
         RefreshSetupState();
         RefreshPlayState();

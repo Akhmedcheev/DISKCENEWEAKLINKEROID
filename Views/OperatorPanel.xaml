@@ -4111,6 +4111,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <Border x:Name="DirectorRoundSectionBorder"
@@ -4247,6 +4248,48 @@
                         </StackPanel>
                     </Border>
 
+                    <Border x:Name="DirectorGraphicsSectionBorder"
+                            Grid.Row="2"
+                            Margin="0,12,0,0"
+                            Visibility="Collapsed"
+                            Style="{StaticResource DirectorSectionCardStyle}">
+                        <StackPanel>
+                            <!-- Header: title + open button -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Margin="0,0,8,0" VerticalAlignment="Center"
+                                               FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                               Foreground="#93A8C9" Text="&#xE7F4;" />
+                                    <TextBlock Text="ТВ-ОВЕРЛЕЙ" Style="{StaticResource DirectorLabelTextStyle}" FontSize="11" />
+                                </StackPanel>
+                                <Button x:Name="BtnGraphicsOpenBroadcast"
+                                        Grid.Column="1" MinHeight="28" Padding="10,4"
+                                        Style="{StaticResource DirectorIconCommandButton}"
+                                        Tag="&#xE7F4;" Content="Открыть"
+                                        Click="BtnOpenBroadcast_Click" />
+                            </Grid>
+                            <Border Margin="0,8,0,0" Height="1" Background="{StaticResource DividerBrush}" />
+
+                            <!-- Hidden: legacy style/element buttons kept for code compatibility -->
+                            <Button x:Name="BtnBroadcastStyleClassic" Visibility="Collapsed" Click="BtnBroadcastStyleClassic_Click" />
+                            <Button x:Name="BtnBroadcastStylePremium" Visibility="Collapsed" Click="BtnBroadcastStylePremium_Click" />
+                            <Button x:Name="BtnBroadcastElementsTimer" Visibility="Collapsed" Click="BtnBroadcastElementsTimer_Click" />
+                            <Button x:Name="BtnBroadcastElementsChain" Visibility="Collapsed" Click="BtnBroadcastElementsChain_Click" />
+
+                            <!-- Controls: Раунд / Банк / Дуэль -->
+                            <UniformGrid Margin="0,8,0,0" Columns="3">
+                                <Button x:Name="BtnBroadcastElementsBoth" Margin="0,0,4,0" MinHeight="34" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE1D3;" Content="Раунд" FontSize="11" ToolTip="Цепочка + таймер" Click="BtnBroadcastElementsBoth_Click" />
+                                <Button x:Name="BtnBroadcastOverlayBank" Margin="2,0,2,0" MinHeight="34" Style="{StaticResource DirectorIconCommandButton}" Content="Банк" FontSize="11" Click="BtnBroadcastOverlayBank_Click" />
+                                <Button x:Name="BtnBroadcastOverlayDuel" Margin="4,0,0,0" MinHeight="34" Style="{StaticResource DirectorIconCommandButton}" Content="Дуэль" FontSize="11" Click="BtnBroadcastOverlayDuel_Click" />
+                            </UniformGrid>
+                            <Border x:Name="DirectorGraphicsLogoBorder" Visibility="Collapsed" />
+                        </StackPanel>
+                    </Border>
+
                     <Border x:Name="DirectorScreensSectionBorder"
                             Visibility="Collapsed"
                             Style="{StaticResource DirectorSectionCardStyle}">
@@ -4280,92 +4323,6 @@
                                 <TextBlock x:Name="TxtScreenLaunchStatus"
                                            Style="{StaticResource DirectorStatusTextStyle}"
                                            Text="Экраны пока не запущены." />
-                            </Border>
-                        </StackPanel>
-                    </Border>
-
-                    <Border x:Name="DirectorGraphicsSectionBorder"
-                            Visibility="Collapsed"
-                            Style="{StaticResource DirectorSectionCardStyle}">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Margin="0,0,10,0"
-                                           VerticalAlignment="Center"
-                                           FontFamily="Segoe MDL2 Assets"
-                                           FontSize="15"
-                                           Foreground="#93A8C9"
-                                           Text="&#xE7F4;" />
-                                <TextBlock Text="Графика на экранах" Style="{StaticResource DirectorSectionTitleTextStyle}" />
-                            </StackPanel>
-                            <Border Margin="0,10,0,0" Height="1" Background="{StaticResource DividerBrush}" />
-                            <Border x:Name="DirectorGraphicsLogoBorder" Margin="0,10,0,0" Padding="11,9" Background="#121419" BorderBrush="#213041" BorderThickness="1" CornerRadius="13">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <TextBlock Margin="0,0,8,0"
-                                               FontFamily="Segoe MDL2 Assets"
-                                               FontSize="14"
-                                               Foreground="#9FACC8"
-                                               Text="&#xE7F4;" />
-                                    <TextBlock Foreground="#C8CDD6" Text="Логотип" />
-                                </StackPanel>
-                            </Border>
-                            <Border Margin="0,8,0,0" Padding="0" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="126" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock VerticalAlignment="Center" Style="{StaticResource DirectorLabelTextStyle}" Text="Стиль" />
-                                    <UniformGrid Grid.Column="1" Columns="2">
-                                        <Button x:Name="BtnBroadcastStyleClassic" Margin="0,0,8,0" MinHeight="38" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE8B8;" Content="Classic" Click="BtnBroadcastStyleClassic_Click" />
-                                        <Button x:Name="BtnBroadcastStylePremium" MinHeight="38" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE8B8;" Content="Premium" Click="BtnBroadcastStylePremium_Click" />
-                                    </UniformGrid>
-                                </Grid>
-                            </Border>
-                            <Border Margin="0,8,0,0" Padding="0" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="126" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock VerticalAlignment="Center" Style="{StaticResource DirectorLabelTextStyle}" Text="Графика раунда" />
-                                    <UniformGrid Grid.Column="1" Columns="3">
-                                        <Button x:Name="BtnBroadcastElementsTimer" Margin="0,0,8,0" MinHeight="38" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE121;" Content="Таймер" Click="BtnBroadcastElementsTimer_Click" />
-                                        <Button x:Name="BtnBroadcastElementsChain" Margin="0,0,8,0" MinHeight="38" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE14C;" Content="Цепочка" Click="BtnBroadcastElementsChain_Click" />
-                                        <Button x:Name="BtnBroadcastElementsBoth" MinHeight="38" Style="{StaticResource DirectorIconCommandButton}" Tag="&#xE1D3;" Content="Оба" Click="BtnBroadcastElementsBoth_Click" />
-                                    </UniformGrid>
-                                </Grid>
-                            </Border>
-                            <Border Margin="0,8,0,0" Padding="0" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="126" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock VerticalAlignment="Center" Style="{StaticResource DirectorLabelTextStyle}" Text="Общий банк" />
-                                    <Button Grid.Column="1"
-                                            x:Name="BtnBroadcastOverlayBank"
-                                            MinHeight="38"
-                                            Style="{StaticResource DirectorIconCommandButton}"
-                                            Tag="&#xEAFD;"
-                                            Content="Банк"
-                                            Click="BtnBroadcastOverlayBank_Click" />
-                                </Grid>
-                            </Border>
-                            <Border Margin="0,8,0,0" Padding="0" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" CornerRadius="0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="126" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock VerticalAlignment="Center" Style="{StaticResource DirectorLabelTextStyle}" Text="Графика финала" />
-                                    <Button Grid.Column="1"
-                                            x:Name="BtnBroadcastOverlayDuel"
-                                            MinHeight="38"
-                                            Style="{StaticResource DirectorIconCommandButton}"
-                                            Tag="&#xEC42;"
-                                            Content="Дуэль"
-                                            Click="BtnBroadcastOverlayDuel_Click" />
-                                </Grid>
                             </Border>
                         </StackPanel>
                     </Border>

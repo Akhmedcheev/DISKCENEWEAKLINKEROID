@@ -79,6 +79,7 @@ public partial class OperatorPanel : Window
     private BroadcastVisualStyle _broadcastVisualStyle = BroadcastVisualStyle.Premium;
     private BroadcastElementMode _broadcastElementMode = BroadcastElementMode.Both;
     private bool _broadcastShowBankOverlay;
+    private bool _broadcastForceRoundGraphics;
     private bool _broadcastForceDuelOverlay;
     private string _audioStatus = "idle";
     private string _currentView = "Setup";
@@ -259,7 +260,10 @@ public partial class OperatorPanel : Window
     {
         ConstrainToWorkArea();
         UpdateMonitor2ButtonState();
-        TryAutoOpenSidePanelOnLoad();
+
+        // Автоматически открыть окно трансляции вместо Монитора 2
+        BtnOpenBroadcast_Click(this, new RoutedEventArgs());
+        _broadcastWindow?.SetFullscreen(true);
     }
 
     private void InitializeCollections()
@@ -1384,8 +1388,9 @@ public partial class OperatorPanel : Window
         DirectorSidebarTabsHost.Visibility = Visibility.Collapsed;
         DirectorCurrentPlayerCard.Visibility = Visibility.Collapsed;
         DirectorScreensSectionBorder.Visibility = Visibility.Collapsed;
-        DirectorGraphicsSectionBorder.Visibility = Visibility.Collapsed;
         DirectorShowSectionHost.Visibility = Visibility.Collapsed;
+        var showGraphicsInline = deckMode is OperatorActionDeckMode.RoundControl;
+        DirectorGraphicsSectionBorder.Visibility = showGraphicsInline ? Visibility.Visible : Visibility.Collapsed;
         DirectorRoundSectionBorder.Visibility = deckMode == OperatorActionDeckMode.RoundControl ? Visibility.Visible : Visibility.Collapsed;
         DirectorRoundStatsBorder.Visibility = deckMode == OperatorActionDeckMode.RoundControl && _sessionStarted ? Visibility.Visible : Visibility.Collapsed;
         DirectorVotingSectionBorder.Visibility = deckMode == OperatorActionDeckMode.VotingControl ? Visibility.Visible : Visibility.Collapsed;
@@ -1899,9 +1904,7 @@ public partial class OperatorPanel : Window
         DirectorScreensSectionBorder.Visibility = selectedView == DirectorPanelViewScreens
             ? Visibility.Visible
             : Visibility.Collapsed;
-        DirectorGraphicsSectionBorder.Visibility = selectedView == DirectorPanelViewGraphics && showGraphicsSection
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+        // Graphics section visibility is now managed inline by RefreshRightPanelForContext
         DirectorShowSectionHost.Visibility = selectedView == DirectorPanelViewShow && showShowSection
             ? Visibility.Visible
             : Visibility.Collapsed;

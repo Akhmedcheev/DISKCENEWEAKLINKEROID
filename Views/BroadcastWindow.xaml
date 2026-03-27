@@ -16,8 +16,8 @@
     <Grid x:Name="RootGrid"
           Background="#00B140">
         <Canvas x:Name="ChainCanvas"
-                Width="430"
-                Margin="72,88,0,72"
+                Width="480"
+                Margin="72,50,0,20"
                 HorizontalAlignment="Left"
                 IsHitTestVisible="False" />
 
@@ -121,39 +121,30 @@
                 BorderBrush="Transparent"
                 BorderThickness="0"
                 Visibility="Collapsed">
-            <Grid Width="620"
-                  Height="176"
+            <Grid Width="490"
+                  Height="140"
                   ClipToBounds="False"
                   IsHitTestVisible="False">
                 <Image x:Name="ImgBankOverlay"
                        Stretch="Uniform"
                        SnapsToDevicePixels="True" />
-                <Grid Width="236"
-                      Height="64"
-                      Margin="0,8,0,-8"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      ClipToBounds="True">
-                    <Viewbox Stretch="Uniform"
-                             StretchDirection="DownOnly">
-                        <TextBlock x:Name="TxtBankOverlayValue"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   FontFamily="Arial Black"
-                                   FontSize="56"
-                                   FontWeight="Black"
-                                   Foreground="White"
-                                   Text="0"
-                                   TextAlignment="Center">
-                            <TextBlock.Effect>
-                                <DropShadowEffect BlurRadius="3"
-                                                  ShadowDepth="2"
-                                                  Opacity="0.68"
-                                                  Color="Black" />
-                            </TextBlock.Effect>
-                        </TextBlock>
-                    </Viewbox>
-                </Grid>
+                <Viewbox HorizontalAlignment="Center"
+                         VerticalAlignment="Top"
+                         Width="137"
+                         Height="39"
+                         Margin="0,54,0,0"
+                         Stretch="Uniform"
+                         StretchDirection="DownOnly">
+                    <TextBlock x:Name="TxtBankOverlayValue"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="Impact"
+                               FontSize="40"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Text="0"
+                               TextAlignment="Center" />
+                </Viewbox>
             </Grid>
         </Border>
 
@@ -367,9 +358,9 @@
         </Border>
 
         <Border x:Name="TimerBorder"
-                Width="228"
-                Height="165"
-                Margin="0,0,86,40"
+                Width="205"
+                Height="148"
+                Margin="0,0,86,20"
                 Padding="0"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
@@ -378,13 +369,20 @@
                 BorderThickness="0"
                 CornerRadius="0">
             <Grid>
-                <TextBlock x:Name="TxtTimer"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontFamily="Arial Black"
-                           FontSize="44"
-                           FontWeight="Black"
-                           Text="0:00" />
+                <Viewbox HorizontalAlignment="Center"
+                         VerticalAlignment="Top"
+                         Width="57"
+                         Height="41"
+                         Margin="0,54,0,0"
+                         Stretch="Uniform">
+                    <TextBlock x:Name="TxtTimer"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontFamily="Impact"
+                               FontSize="40"
+                               FontWeight="Bold"
+                               Text="0:00" />
+                </Viewbox>
                 <TextBlock x:Name="TxtTimerState"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Bottom"

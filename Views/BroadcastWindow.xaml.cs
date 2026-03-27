@@ -31,6 +31,7 @@ public partial class BroadcastWindow : Window
     private bool _hasRenderedChainLayout;
     private bool _showBankOverlay;
     private bool _forceDuelOverlay;
+    private bool _forceRoundGraphics;
     private BroadcastElementMode _elementMode = BroadcastElementMode.Both;
     private int _lastRenderedChainIndex = -1;
     private BroadcastVisualStyle _visualStyle = BroadcastVisualStyle.Premium;
@@ -323,13 +324,15 @@ public partial class BroadcastWindow : Window
         }
 
         TxtTimer.Text = string.IsNullOrWhiteSpace(timerText) ? "0:00" : timerText;
+        var neutralColor = _visualStyle == BroadcastVisualStyle.Premium
+            ? CreateBrush(Color.FromRgb(238, 244, 255))
+            : CreateBrush(Color.FromRgb(255, 231, 135));
+        var isPlaying = _engine.CurrentState == GameState.Playing;
         TxtTimer.Foreground = secondsLeft switch
         {
-            <= 10 and >= 0 => CreateBrush(Color.FromRgb(229, 72, 72)),
-            <= 20 and >= 0 => CreateBrush(Color.FromRgb(213, 178, 61)),
-            _ => _visualStyle == BroadcastVisualStyle.Premium
-                ? CreateBrush(Color.FromRgb(238, 244, 255))
-                : CreateBrush(Color.FromRgb(255, 231, 135))
+            <= 10 and >= 0 when isPlaying => CreateBrush(Color.FromRgb(229, 72, 72)),
+            <= 20 and >= 0 when isPlaying => CreateBrush(Color.FromRgb(213, 178, 61)),
+            _ => neutralColor
         };
         TxtTimerState.Text = secondsLeft switch
         {
@@ -572,6 +575,18 @@ public partial class BroadcastWindow : Window
         _showBankOverlay = isVisible;
         RefreshBankOverlay();
         RefreshFinalDuelVisibility();
+        RefreshVisibleElements();
+    }
+
+    public void SetForceRoundGraphics(bool isVisible)
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.Invoke(() => SetForceRoundGraphics(isVisible));
+            return;
+        }
+
+        _forceRoundGraphics = isVisible;
         RefreshVisibleElements();
     }
 
@@ -989,17 +1004,29 @@ public partial class BroadcastWindow : Window
         var shouldShowTimer = _elementMode is BroadcastElementMode.TimerOnly or BroadcastElementMode.Both;
         var shouldShowRoundGraphics = ShouldShowRoundGraphics();
 
+        var wasChainCollapsed = ChainCanvas.Visibility == Visibility.Collapsed;
         ChainCanvas.Visibility = shouldShowRoundGraphics && shouldShowChain
             ? Visibility.Visible
             : Visibility.Collapsed;
         TimerBorder.Visibility = shouldShowRoundGraphics && shouldShowTimer
             ? Visibility.Visible
             : Visibility.Collapsed;
+
+        // Когда ChainCanvas переходит из Collapsed в Visible, ActualHeight ещё 0 —
+        // WPF не успел пересчитать layout. Откладываем RebuildChain на один layout pass.
+        if (wasChainCollapsed && ChainCanvas.Visibility == Visibility.Visible)
+        {
+            Dispatcher.InvokeAsync(
+                () => RebuildChain(_engine.CurrentChainIndex),
+                System.Windows.Threading.DispatcherPriority.Loaded);
+        }
     }
 
     private void RefreshBankOverlay()
     {
-        BankOverlay.Visibility = _showBankOverlay
+        var state = _engine.CurrentState;
+        var isVotingPhase = state is GameState.Voting or GameState.Reveal or GameState.Discussion;
+        BankOverlay.Visibility = _showBankOverlay && !isVotingPhase
             ? Visibility.Visible
             : Visibility.Collapsed;
     }
@@ -1016,7 +1043,18 @@ public partial class BroadcastWindow : Window
 
     private bool ShouldShowRoundGraphics()
     {
-        return !_showBankOverlay && !ShouldShowFinalGraphics();
+        if (_showBankOverlay || ShouldShowFinalGraphics())
+            return false;
+
+        var state = _engine.CurrentState;
+        var isVotingPhase = state is GameState.Voting or GameState.Reveal or GameState.Discussion or GameState.Elimination;
+        if (isVotingPhase)
+            return false;
+
+        if (_forceRoundGraphics)
+            return true;
+
+        return state is GameState.RoundReady or GameState.Playing or GameState.RoundSummary;
     }
 
     private bool ShouldShowFinalGraphics()
@@ -1026,8 +1064,13 @@ public partial class BroadcastWindow : Window
             return false;
         }
 
+        if (_forceDuelOverlay)
+        {
+            return true;
+        }
+
         var finalists = _engine.Finalists.ToArray();
-        return finalists.Length == 2 && (_forceDuelOverlay || _engine.CurrentState == GameState.FinalDuel);
+        return finalists.Length == 2 && _engine.CurrentState == GameState.FinalDuel;
     }
 
     private void RefreshStatusOverlay()
@@ -1075,14 +1118,14 @@ public partial class BroadcastWindow : Window
         var chainCount = Math.Max(1, _chainAmountsDescending.Length);
         const double chipAspectRatio = 1024.0 / 374.0;
         const double bankAspectRatio = 778.0 / 563.0;
-        var baseWidth = _visualStyle == BroadcastVisualStyle.Premium ? 170.0 : 164.0;
-        var chipWidth = Math.Clamp(baseWidth, 146.0, 180.0);
+        var baseWidth = _visualStyle == BroadcastVisualStyle.Premium ? 200.0 : 192.0;
+        var chipWidth = Math.Clamp(baseWidth, 170.0, 220.0);
         var chipHeight = chipWidth / chipAspectRatio;
         var bankWidth = chipWidth * 1.02;
         var bankHeight = bankWidth / bankAspectRatio;
         var topOffset = 12.0;
-        var bottomPadding = 12.0;
-        var bankGap = 18.0;
+        var bottomPadding = 0.0;
+        var bankGap = 0.0;
         var slotRegionHeight = Math.Max(
             chipHeight,
             ChainCanvas.ActualHeight - topOffset - bottomPadding - bankGap - bankHeight);
@@ -1093,7 +1136,9 @@ public partial class BroadcastWindow : Window
         // bank-side stack that grows upward from the BANK plaque.
         var preferredStackStep = Math.Max(18.0, chipHeight * 0.40);
         var stackGapAboveBank = Math.Max(12.0, chipHeight * 0.16);
-        var bankTop = topOffset + slotRegionHeight + bankGap;
+        // Банк на расстоянии rowPitch от последнего чипа (как между чипами)
+        var lastChipTop = topOffset + (chainCount - 1) * rowPitch;
+        var bankTop = lastChipTop + rowPitch;
         var activeAmount = BankChainProgress.GetNextTargetAmount(_chainAmountsAscending, chainIndex);
         var bankElement = CreateBankBaseElement(bankWidth, bankHeight);
         var shouldAnimateLayout = _hasRenderedChainLayout &&
@@ -1235,29 +1280,26 @@ public partial class BroadcastWindow : Window
             SnapsToDevicePixels = true
         });
 
+        // Центр текста строго на оси верхнего эллипса чипа (45.7% высоты текстуры)
+        var chipEllipseCenterY = chipHeight * 0.457;
+        var chipTextH = chipHeight * 0.28;
+        var chipTextW = chipWidth * (isTopPrizeChip ? 0.55 : 0.50);
         grid.Children.Add(new Viewbox
         {
             HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            Width = chipWidth * (isTopPrizeChip ? 0.60 : 0.54),
-            Height = chipHeight * 0.34,
-            Margin = new Thickness(0, 0, 0, Math.Max(0, chipHeight * 0.06)),
+            VerticalAlignment = VerticalAlignment.Top,
+            Width = chipTextW,
+            Height = chipTextH,
+            Margin = new Thickness(0, chipEllipseCenterY - chipTextH / 2, 0, 0),
             Stretch = Stretch.Uniform,
             Child = new TextBlock
             {
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
-                FontFamily = new FontFamily("Arial Black"),
+                FontFamily = new FontFamily("Impact"),
                 FontSize = 40,
-                FontWeight = FontWeights.Black,
+                FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White,
-                Effect = new DropShadowEffect
-                {
-                    BlurRadius = 2,
-                    ShadowDepth = 2,
-                    Opacity = 0.65,
-                    Color = Colors.Black
-                },
                 Text = text
             }
         });
@@ -1337,7 +1379,7 @@ public partial class BroadcastWindow : Window
             Width = width,
             Height = height,
             IsHitTestVisible = false,
-            ClipToBounds = true
+            ClipToBounds = false
         };
 
         grid.Children.Add(new Image
@@ -1347,30 +1389,33 @@ public partial class BroadcastWindow : Window
             SnapsToDevicePixels = true
         });
 
+        // Цифра банка — центр строго на оси верхнего эллипса (49.1% высоты текстуры)
+        // VerticalAlignment=Top + Margin top = ellipseCenter - halfTextHeight
+        // Viewbox занимает ~28% ширины платформы, высота подбирается для pill-shape (1:2)
+        var ellipseCenterY = height * 0.491;
+        var textH = height * 0.28;
+        var textW = width * 0.28;
         grid.Children.Add(new Viewbox
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness(0, height * 0.41, 0, 0),
-            Width = width * 0.25,
-            Height = height * 0.18,
+            Width = textW,
+            Height = textH,
+            Margin = new Thickness(0, ellipseCenterY - textH / 2, 0, 0),
             Stretch = Stretch.Uniform,
             Child = new TextBlock
             {
-                FontFamily = new FontFamily("Arial Black"),
-                FontSize = 44,
-                FontWeight = FontWeights.Black,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                FontFamily = new FontFamily("Impact"),
+                FontSize = 40,
+                FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White,
-                Effect = new DropShadowEffect
-                {
-                    BlurRadius = 2,
-                    ShadowDepth = 2,
-                    Opacity = 0.65,
-                    Color = Colors.Black
-                },
                 Text = "0"
             }
         });
+
+        // "БАНК" уже нарисован на текстуре FIXED_NEW_BANK.png
 
         return grid;
     }
@@ -1765,7 +1810,7 @@ public partial class BroadcastWindow : Window
 
     private void ToggleFullscreen() => SetFullscreen(!_isFullscreen);
 
-    private void SetFullscreen(bool isFullscreen)
+    public void SetFullscreen(bool isFullscreen)
     {
         if (isFullscreen)
         {
