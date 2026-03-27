@@ -1282,8 +1282,8 @@ public partial class BroadcastWindow : Window
 
         // Центр текста строго на оси верхнего эллипса чипа (45.7% высоты текстуры)
         var chipEllipseCenterY = chipHeight * 0.457;
-        var chipTextH = chipHeight * 0.28;
-        var chipTextW = chipWidth * (isTopPrizeChip ? 0.55 : 0.50);
+        var chipTextH = chipHeight * 0.42;
+        var chipTextW = chipWidth * 0.72;
         grid.Children.Add(new Viewbox
         {
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -1300,7 +1300,14 @@ public partial class BroadcastWindow : Window
                 FontSize = 40,
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White,
-                Text = text
+                Text = text,
+                Effect = new DropShadowEffect
+                {
+                    Color = Colors.Black,
+                    BlurRadius = 2,
+                    ShadowDepth = 0,
+                    Opacity = 1.0
+                }
             }
         });
 
@@ -1411,7 +1418,14 @@ public partial class BroadcastWindow : Window
                 FontSize = 40,
                 FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White,
-                Text = "0"
+                Text = "0",
+                Effect = new DropShadowEffect
+                {
+                    Color = Colors.Black,
+                    BlurRadius = 2,
+                    ShadowDepth = 0,
+                    Opacity = 1.0
+                }
             }
         });
 

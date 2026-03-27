@@ -143,7 +143,11 @@
                                FontWeight="Bold"
                                Foreground="White"
                                Text="0"
-                               TextAlignment="Center" />
+                               TextAlignment="Center">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="2" ShadowDepth="0" Opacity="1" />
+                        </TextBlock.Effect>
+                    </TextBlock>
                 </Viewbox>
             </Grid>
         </Border>
@@ -381,7 +385,12 @@
                                FontFamily="Impact"
                                FontSize="40"
                                FontWeight="Bold"
-                               Text="0:00" />
+                               Foreground="White"
+                               Text="0:00">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="2" ShadowDepth="0" Opacity="1" />
+                        </TextBlock.Effect>
+                    </TextBlock>
                 </Viewbox>
                 <TextBlock x:Name="TxtTimerState"
                            HorizontalAlignment="Center"
