@@ -17,3 +17,5 @@ artifacts/
 error_log.txt
 crash_report.txt
 web_remote_status.txt
+weakestlink.db
+app_settings.json

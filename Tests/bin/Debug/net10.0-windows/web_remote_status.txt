@@ -46,3 +46,1446 @@
 [01:45:40] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
 [01:45:40] Web Remote запущен: http://localhost:13581/ (только localhost)
 [01:45:40] Web Remote остановлен.
+[02:38:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:38:23] Web Remote запущен: http://localhost:51173/ (только localhost)
+[02:38:23] Web Remote остановлен.
+[02:47:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:47:53] Web Remote запущен: http://localhost:36833/ (только localhost)
+[02:47:53] Web Remote остановлен.
+[02:49:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:49:00] Web Remote запущен: http://localhost:63554/ (только localhost)
+[02:49:00] Web Remote остановлен.
+[02:57:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:57:16] Web Remote запущен: http://localhost:11012/ (только localhost)
+[02:57:16] Web Remote остановлен.
+[03:25:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[03:25:25] Web Remote запущен: http://localhost:26754/ (только localhost)
+[03:25:25] Web Remote остановлен.
+[03:26:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[03:26:15] Web Remote запущен: http://localhost:1683/ (только localhost)
+[03:26:15] Web Remote остановлен.
+[03:48:10] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[03:48:10] Web Remote запущен: http://localhost:17605/ (только localhost)
+[03:48:10] Web Remote остановлен.
+[03:56:11] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[03:56:11] Web Remote запущен: http://localhost:40163/ (только localhost)
+[03:56:12] Web Remote остановлен.
+[03:56:34] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[03:56:34] Web Remote запущен: http://localhost:40179/ (только localhost)
+[03:56:34] Web Remote остановлен.
+[04:09:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:09:33] Web Remote запущен: http://localhost:61149/ (только localhost)
+[04:09:33] Web Remote остановлен.
+[04:19:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:19:51] Web Remote запущен: http://localhost:17655/ (только localhost)
+[04:19:51] Web Remote остановлен.
+[04:27:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:27:00] Web Remote запущен: http://localhost:11932/ (только localhost)
+[04:27:00] Web Remote остановлен.
+[04:31:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:31:27] Web Remote запущен: http://localhost:25588/ (только localhost)
+[04:31:27] Web Remote остановлен.
+[04:40:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:40:00] Web Remote запущен: http://localhost:21593/ (только localhost)
+[04:40:00] Web Remote остановлен.
+[04:41:10] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:41:10] Web Remote запущен: http://localhost:19031/ (только localhost)
+[04:41:10] Web Remote остановлен.
+[04:46:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:46:50] Web Remote запущен: http://localhost:22331/ (только localhost)
+[04:46:50] Web Remote остановлен.
+[04:55:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:55:38] Web Remote запущен: http://localhost:26935/ (только localhost)
+[04:55:38] Web Remote остановлен.
+[05:10:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:10:00] Web Remote запущен: http://localhost:22937/ (только localhost)
+[05:10:00] Web Remote остановлен.
+[05:10:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:10:42] Web Remote запущен: http://localhost:59476/ (только localhost)
+[05:10:42] Web Remote остановлен.
+[05:15:41] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:15:41] Web Remote запущен: http://localhost:9700/ (только localhost)
+[05:15:41] Web Remote остановлен.
+[05:25:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:25:00] Web Remote запущен: http://localhost:51245/ (только localhost)
+[05:25:00] Web Remote остановлен.
+[05:31:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:31:53] Web Remote запущен: http://localhost:25249/ (только localhost)
+[05:31:53] Web Remote остановлен.
+[05:52:47] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[05:52:47] Web Remote запущен: http://localhost:40689/ (только localhost)
+[05:52:47] Web Remote остановлен.
+[06:20:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[06:20:23] Web Remote запущен: http://localhost:6293/ (только localhost)
+[06:20:23] Web Remote остановлен.
+[06:41:43] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[06:41:44] Web Remote запущен: http://localhost:12563/ (только localhost)
+[06:41:44] Web Remote остановлен.
+[06:50:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[06:50:38] Web Remote запущен: http://localhost:18348/ (только localhost)
+[06:50:38] Web Remote остановлен.
+[06:51:12] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[06:51:12] Web Remote запущен: http://localhost:38610/ (только localhost)
+[06:51:12] Web Remote остановлен.
+[07:37:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[07:37:51] Web Remote запущен: http://localhost:58273/ (только localhost)
+[07:37:51] Web Remote команда: votestart
+[07:37:51] Web Remote остановлен.
+[07:37:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[07:37:51] Web Remote запущен: http://localhost:58275/ (только localhost)
+[07:37:51] Web Remote остановлен.
+[07:37:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[07:37:52] Web Remote запущен: http://localhost:58277/ (только localhost)
+[07:37:52] Web Remote остановлен.
+[07:37:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[07:37:52] Web Remote запущен: http://localhost:58279/ (только localhost)
+[07:37:52] Web Remote остановлен.
+[08:39:40] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:39:40] Web Remote запущен: http://localhost:1243/ (только localhost)
+[08:39:40] Web Remote команда: votestart
+[08:39:40] Web Remote остановлен.
+[08:39:40] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:39:40] Web Remote запущен: http://localhost:1245/ (только localhost)
+[08:39:40] Web Remote остановлен.
+[08:39:40] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:39:40] Web Remote запущен: http://localhost:1247/ (только localhost)
+[08:39:40] Web Remote остановлен.
+[08:39:40] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:39:40] Web Remote запущен: http://localhost:1249/ (только localhost)
+[08:39:40] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29784/ (только localhost)
+[08:56:08] Web Remote команда: eliminateplayer:Иван Петров
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29787/ (только localhost)
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29789/ (только localhost)
+[08:56:08] Web Remote команда: votestart
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29791/ (только localhost)
+[08:56:08] Web Remote голос: Иван -> Ольга
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29793/ (только localhost)
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29795/ (только localhost)
+[08:56:08] Web Remote остановлен.
+[08:56:08] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[08:56:08] Web Remote запущен: http://localhost:29797/ (только localhost)
+[08:56:08] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23323/ (только localhost)
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23325/ (только localhost)
+[09:12:38] Web Remote команда: eliminateplayer:Иван Петров
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23327/ (только localhost)
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23329/ (только localhost)
+[09:12:38] Web Remote команда: votestart
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23331/ (только localhost)
+[09:12:38] Web Remote голос: Иван -> Ольга
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23333/ (только localhost)
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23335/ (только localhost)
+[09:12:38] Web Remote остановлен.
+[09:12:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:12:38] Web Remote запущен: http://localhost:23337/ (только localhost)
+[09:12:38] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:21994/ (только localhost)
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:21996/ (только localhost)
+[09:58:37] Web Remote команда: eliminateplayer:Иван Петров
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:21998/ (только localhost)
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:22000/ (только localhost)
+[09:58:37] Web Remote команда: votestart
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:22002/ (только localhost)
+[09:58:37] Web Remote голос: Иван -> Ольга
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:22004/ (только localhost)
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:22006/ (только localhost)
+[09:58:37] Web Remote остановлен.
+[09:58:37] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[09:58:37] Web Remote запущен: http://localhost:22008/ (только localhost)
+[09:58:37] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60485/ (только localhost)
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60487/ (только localhost)
+[10:08:55] Web Remote команда: eliminateplayer:Иван Петров
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60489/ (только localhost)
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60492/ (только localhost)
+[10:08:55] Web Remote команда: votestart
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60494/ (только localhost)
+[10:08:55] Web Remote голос: Иван -> Ольга
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60496/ (только localhost)
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60498/ (только localhost)
+[10:08:55] Web Remote остановлен.
+[10:08:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:08:55] Web Remote запущен: http://localhost:60500/ (только localhost)
+[10:08:55] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40037/ (только localhost)
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40039/ (только localhost)
+[10:34:20] Web Remote команда: eliminateplayer:Иван Петров
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40041/ (только localhost)
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40043/ (только localhost)
+[10:34:20] Web Remote команда: votestart
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40045/ (только localhost)
+[10:34:20] Web Remote голос: Иван -> Ольга
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40047/ (только localhost)
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40049/ (только localhost)
+[10:34:20] Web Remote остановлен.
+[10:34:20] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:34:20] Web Remote запущен: http://localhost:40051/ (только localhost)
+[10:34:20] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44609/ (только localhost)
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44611/ (только localhost)
+[10:35:00] Web Remote команда: eliminateplayer:Иван Петров
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44613/ (только localhost)
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44615/ (только localhost)
+[10:35:00] Web Remote команда: votestart
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44617/ (только localhost)
+[10:35:00] Web Remote голос: Иван -> Ольга
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:00] Web Remote запущен: http://localhost:44619/ (только localhost)
+[10:35:00] Web Remote остановлен.
+[10:35:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:01] Web Remote запущен: http://localhost:44621/ (только localhost)
+[10:35:01] Web Remote остановлен.
+[10:35:01] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:01] Web Remote запущен: http://localhost:44623/ (только localhost)
+[10:35:01] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25676/ (только localhost)
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25678/ (только localhost)
+[10:35:29] Web Remote команда: eliminateplayer:Иван Петров
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25680/ (только localhost)
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25682/ (только localhost)
+[10:35:29] Web Remote команда: votestart
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25684/ (только localhost)
+[10:35:29] Web Remote голос: Иван -> Ольга
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25686/ (только localhost)
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25688/ (только localhost)
+[10:35:29] Web Remote остановлен.
+[10:35:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:35:29] Web Remote запущен: http://localhost:25691/ (только localhost)
+[10:35:29] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8689/ (только localhost)
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8692/ (только localhost)
+[10:36:35] Web Remote команда: eliminateplayer:Иван Петров
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8694/ (только localhost)
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8696/ (только localhost)
+[10:36:35] Web Remote команда: votestart
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8698/ (только localhost)
+[10:36:35] Web Remote голос: Иван -> Ольга
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8700/ (только localhost)
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8702/ (только localhost)
+[10:36:35] Web Remote остановлен.
+[10:36:35] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:36:35] Web Remote запущен: http://localhost:8704/ (только localhost)
+[10:36:35] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9368/ (только localhost)
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9370/ (только localhost)
+[10:37:16] Web Remote команда: eliminateplayer:Иван Петров
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9372/ (только localhost)
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9374/ (только localhost)
+[10:37:16] Web Remote команда: votestart
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9376/ (только localhost)
+[10:37:16] Web Remote голос: Иван -> Ольга
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9378/ (только localhost)
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9380/ (только localhost)
+[10:37:16] Web Remote остановлен.
+[10:37:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:16] Web Remote запущен: http://localhost:9382/ (только localhost)
+[10:37:16] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40661/ (только localhost)
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40663/ (только localhost)
+[10:37:32] Web Remote команда: eliminateplayer:Иван Петров
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40665/ (только localhost)
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40667/ (только localhost)
+[10:37:32] Web Remote команда: votestart
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40669/ (только localhost)
+[10:37:32] Web Remote голос: Иван -> Ольга
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:32] Web Remote запущен: http://localhost:40671/ (только localhost)
+[10:37:32] Web Remote остановлен.
+[10:37:32] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:33] Web Remote запущен: http://localhost:40673/ (только localhost)
+[10:37:33] Web Remote остановлен.
+[10:37:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[10:37:33] Web Remote запущен: http://localhost:40675/ (только localhost)
+[10:37:33] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6483/ (только localhost)
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6485/ (только localhost)
+[14:26:46] Web Remote команда: eliminateplayer:Иван Петров
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6487/ (только localhost)
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6489/ (только localhost)
+[14:26:46] Web Remote команда: votestart
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6491/ (только localhost)
+[14:26:46] Web Remote голос: Иван -> Ольга
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6493/ (только localhost)
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6495/ (только localhost)
+[14:26:46] Web Remote остановлен.
+[14:26:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:26:46] Web Remote запущен: http://localhost:6497/ (только localhost)
+[14:26:46] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60750/ (только localhost)
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60752/ (только localhost)
+[14:27:27] Web Remote команда: eliminateplayer:Иван Петров
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60754/ (только localhost)
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60756/ (только localhost)
+[14:27:27] Web Remote команда: votestart
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60758/ (только localhost)
+[14:27:27] Web Remote голос: Иван -> Ольга
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60760/ (только localhost)
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60762/ (только localhost)
+[14:27:27] Web Remote остановлен.
+[14:27:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[14:27:27] Web Remote запущен: http://localhost:60764/ (только localhost)
+[14:27:27] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32032/ (только localhost)
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32035/ (только localhost)
+[16:08:23] Web Remote команда: eliminateplayer:Иван Петров
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32037/ (только localhost)
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32039/ (только localhost)
+[16:08:23] Web Remote команда: votestart
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32041/ (только localhost)
+[16:08:23] Web Remote голос: Иван -> Ольга
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32043/ (только localhost)
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32045/ (только localhost)
+[16:08:23] Web Remote остановлен.
+[16:08:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:08:23] Web Remote запущен: http://localhost:32047/ (только localhost)
+[16:08:23] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42608/ (только localhost)
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42610/ (только localhost)
+[16:39:42] Web Remote команда: eliminateplayer:Иван Петров
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42612/ (только localhost)
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42614/ (только localhost)
+[16:39:42] Web Remote команда: votestart
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42616/ (только localhost)
+[16:39:42] Web Remote голос: Иван -> Ольга
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42618/ (только localhost)
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42620/ (только localhost)
+[16:39:42] Web Remote остановлен.
+[16:39:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:39:42] Web Remote запущен: http://localhost:42622/ (только localhost)
+[16:39:42] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43877/ (только localhost)
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43879/ (только localhost)
+[16:50:24] Web Remote команда: eliminateplayer:Иван Петров
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43881/ (только localhost)
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43883/ (только localhost)
+[16:50:24] Web Remote команда: votestart
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43885/ (только localhost)
+[16:50:24] Web Remote голос: Иван -> Ольга
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43887/ (только localhost)
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43889/ (только localhost)
+[16:50:24] Web Remote остановлен.
+[16:50:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[16:50:24] Web Remote запущен: http://localhost:43891/ (только localhost)
+[16:50:24] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39524/ (только localhost)
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39526/ (только localhost)
+[17:31:16] Web Remote команда: eliminateplayer:Иван Петров
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39528/ (только localhost)
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39530/ (только localhost)
+[17:31:16] Web Remote команда: votestart
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39532/ (только localhost)
+[17:31:16] Web Remote голос: Иван -> Ольга
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39534/ (только localhost)
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39537/ (только localhost)
+[17:31:16] Web Remote остановлен.
+[17:31:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:31:16] Web Remote запущен: http://localhost:39539/ (только localhost)
+[17:31:16] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40159/ (только localhost)
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40161/ (только localhost)
+[17:56:27] Web Remote команда: eliminateplayer:Иван Петров
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40163/ (только localhost)
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40165/ (только localhost)
+[17:56:27] Web Remote команда: votestart
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40167/ (только localhost)
+[17:56:27] Web Remote голос: Иван -> Ольга
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40169/ (только localhost)
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40171/ (только localhost)
+[17:56:27] Web Remote остановлен.
+[17:56:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[17:56:27] Web Remote запущен: http://localhost:40173/ (только localhost)
+[17:56:27] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30339/ (только localhost)
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30341/ (только localhost)
+[18:18:15] Web Remote команда: eliminateplayer:Иван Петров
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30343/ (только localhost)
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30345/ (только localhost)
+[18:18:15] Web Remote команда: votestart
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30347/ (только localhost)
+[18:18:15] Web Remote голос: Иван -> Ольга
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30349/ (только localhost)
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30351/ (только localhost)
+[18:18:15] Web Remote остановлен.
+[18:18:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:18:15] Web Remote запущен: http://localhost:30353/ (только localhost)
+[18:18:15] Web Remote остановлен.
+[18:27:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:15] Web Remote запущен: http://localhost:39314/ (только localhost)
+[18:27:15] Web Remote остановлен.
+[18:27:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:15] Web Remote запущен: http://localhost:39316/ (только localhost)
+[18:27:15] Web Remote команда: eliminateplayer:Иван Петров
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39318/ (только localhost)
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39320/ (только localhost)
+[18:27:16] Web Remote команда: votestart
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39322/ (только localhost)
+[18:27:16] Web Remote голос: Иван -> Ольга
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39324/ (только localhost)
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39326/ (только localhost)
+[18:27:16] Web Remote остановлен.
+[18:27:16] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:27:16] Web Remote запущен: http://localhost:39328/ (только localhost)
+[18:27:16] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23509/ (только localhost)
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23511/ (только localhost)
+[19:03:53] Web Remote команда: eliminateplayer:Иван Петров
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23513/ (только localhost)
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23515/ (только localhost)
+[19:03:53] Web Remote команда: votestart
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23517/ (только localhost)
+[19:03:53] Web Remote голос: Иван -> Ольга
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23520/ (только localhost)
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23522/ (только localhost)
+[19:03:53] Web Remote остановлен.
+[19:03:53] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:03:53] Web Remote запущен: http://localhost:23524/ (только localhost)
+[19:03:53] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28785/ (только localhost)
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28787/ (только localhost)
+[19:42:26] Web Remote команда: eliminateplayer:Иван Петров
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28789/ (только localhost)
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28791/ (только localhost)
+[19:42:26] Web Remote команда: votestart
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28793/ (только localhost)
+[19:42:26] Web Remote голос: Иван -> Ольга
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28795/ (только localhost)
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28797/ (только localhost)
+[19:42:26] Web Remote остановлен.
+[19:42:26] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:42:26] Web Remote запущен: http://localhost:28799/ (только localhost)
+[19:42:26] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16440/ (только localhost)
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16442/ (только localhost)
+[20:05:55] Web Remote команда: eliminateplayer:Иван Петров
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16444/ (только localhost)
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16446/ (только localhost)
+[20:05:55] Web Remote команда: votestart
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16448/ (только localhost)
+[20:05:55] Web Remote голос: Иван -> Ольга
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16450/ (только localhost)
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16452/ (только localhost)
+[20:05:55] Web Remote остановлен.
+[20:05:55] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:05:55] Web Remote запущен: http://localhost:16454/ (только localhost)
+[20:05:55] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14136/ (только localhost)
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14138/ (только localhost)
+[20:11:50] Web Remote команда: eliminateplayer:Иван Петров
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14140/ (только localhost)
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14142/ (только localhost)
+[20:11:50] Web Remote команда: votestart
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14144/ (только localhost)
+[20:11:50] Web Remote голос: Иван -> Ольга
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14146/ (только localhost)
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14148/ (только localhost)
+[20:11:50] Web Remote остановлен.
+[20:11:50] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:11:50] Web Remote запущен: http://localhost:14150/ (только localhost)
+[20:11:50] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27821/ (только localhost)
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27823/ (только localhost)
+[20:23:44] Web Remote команда: eliminateplayer:Иван Петров
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27825/ (только localhost)
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27827/ (только localhost)
+[20:23:44] Web Remote команда: votestart
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27829/ (только localhost)
+[20:23:44] Web Remote голос: Иван -> Ольга
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27831/ (только localhost)
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27833/ (только localhost)
+[20:23:44] Web Remote остановлен.
+[20:23:44] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:23:44] Web Remote запущен: http://localhost:27835/ (только localhost)
+[20:23:44] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9415/ (только localhost)
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9417/ (только localhost)
+[20:32:23] Web Remote команда: eliminateplayer:Иван Петров
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9419/ (только localhost)
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9421/ (только localhost)
+[20:32:23] Web Remote команда: votestart
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9423/ (только localhost)
+[20:32:23] Web Remote голос: Иван -> Ольга
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9425/ (только localhost)
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9427/ (только localhost)
+[20:32:23] Web Remote остановлен.
+[20:32:23] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:32:23] Web Remote запущен: http://localhost:9429/ (только localhost)
+[20:32:23] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8321/ (только localhost)
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8323/ (только localhost)
+[20:45:27] Web Remote команда: eliminateplayer:Иван Петров
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8325/ (только localhost)
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8327/ (только localhost)
+[20:45:27] Web Remote команда: votestart
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8329/ (только localhost)
+[20:45:27] Web Remote голос: Иван -> Ольга
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8331/ (только localhost)
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8333/ (только localhost)
+[20:45:27] Web Remote остановлен.
+[20:45:27] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:45:27] Web Remote запущен: http://localhost:8335/ (только localhost)
+[20:45:27] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25861/ (только localhost)
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25863/ (только localhost)
+[20:56:14] Web Remote команда: eliminateplayer:Иван Петров
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25865/ (только localhost)
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25867/ (только localhost)
+[20:56:14] Web Remote команда: votestart
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25869/ (только localhost)
+[20:56:14] Web Remote голос: Иван -> Ольга
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25871/ (только localhost)
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25873/ (только localhost)
+[20:56:14] Web Remote остановлен.
+[20:56:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[20:56:14] Web Remote запущен: http://localhost:25875/ (только localhost)
+[20:56:14] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4239/ (только localhost)
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4241/ (только localhost)
+[21:26:00] Web Remote команда: eliminateplayer:Иван Петров
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4243/ (только localhost)
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4245/ (только localhost)
+[21:26:00] Web Remote команда: votestart
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4247/ (только localhost)
+[21:26:00] Web Remote голос: Иван -> Ольга
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4249/ (только localhost)
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4251/ (только localhost)
+[21:26:00] Web Remote остановлен.
+[21:26:00] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:26:00] Web Remote запущен: http://localhost:4253/ (только localhost)
+[21:26:00] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52535/ (только localhost)
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52537/ (только localhost)
+[21:50:14] Web Remote команда: eliminateplayer:Иван Петров
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52539/ (только localhost)
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52541/ (только localhost)
+[21:50:14] Web Remote команда: votestart
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52543/ (только localhost)
+[21:50:14] Web Remote голос: Иван -> Ольга
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52545/ (только localhost)
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52547/ (только localhost)
+[21:50:14] Web Remote остановлен.
+[21:50:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[21:50:14] Web Remote запущен: http://localhost:52549/ (только localhost)
+[21:50:14] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41982/ (только localhost)
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41984/ (только localhost)
+[22:22:25] Web Remote команда: eliminateplayer:Иван Петров
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41986/ (только localhost)
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41988/ (только localhost)
+[22:22:25] Web Remote команда: votestart
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41990/ (только localhost)
+[22:22:25] Web Remote голос: Иван -> Ольга
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41992/ (только localhost)
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41994/ (только localhost)
+[22:22:25] Web Remote остановлен.
+[22:22:25] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:22:25] Web Remote запущен: http://localhost:41996/ (только localhost)
+[22:22:25] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:7411/ (только localhost)
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:62314/ (только localhost)
+[22:32:51] Web Remote команда: eliminateplayer:Иван Петров
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25854/ (только localhost)
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25856/ (только localhost)
+[22:32:51] Web Remote команда: votestart
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25858/ (только localhost)
+[22:32:51] Web Remote голос: Иван -> Ольга
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25860/ (только localhost)
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25862/ (только localhost)
+[22:32:51] Web Remote остановлен.
+[22:32:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:32:51] Web Remote запущен: http://localhost:25864/ (только localhost)
+[22:32:51] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62600/ (только localhost)
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62602/ (только localhost)
+[22:33:49] Web Remote команда: eliminateplayer:Иван Петров
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62604/ (только localhost)
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62607/ (только localhost)
+[22:33:49] Web Remote команда: votestart
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62609/ (только localhost)
+[22:33:49] Web Remote голос: Иван -> Ольга
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62611/ (только localhost)
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62613/ (только localhost)
+[22:33:49] Web Remote остановлен.
+[22:33:49] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:33:49] Web Remote запущен: http://localhost:62615/ (только localhost)
+[22:33:49] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10279/ (только localhost)
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10281/ (только localhost)
+[22:40:29] Web Remote команда: eliminateplayer:Иван Петров
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10283/ (только localhost)
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10285/ (только localhost)
+[22:40:29] Web Remote команда: votestart
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10287/ (только localhost)
+[22:40:29] Web Remote голос: Иван -> Ольга
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10289/ (только localhost)
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10291/ (только localhost)
+[22:40:29] Web Remote остановлен.
+[22:40:29] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[22:40:29] Web Remote запущен: http://localhost:10293/ (только localhost)
+[22:40:29] Web Remote остановлен.
+[23:03:58] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:58] Web Remote запущен: http://localhost:8559/ (только localhost)
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8561/ (только localhost)
+[23:03:59] Web Remote команда: eliminateplayer:Иван Петров
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8563/ (только localhost)
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8565/ (только localhost)
+[23:03:59] Web Remote команда: votestart
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8567/ (только localhost)
+[23:03:59] Web Remote голос: Иван -> Ольга
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8569/ (только localhost)
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8571/ (только localhost)
+[23:03:59] Web Remote остановлен.
+[23:03:59] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:03:59] Web Remote запущен: http://localhost:8573/ (только localhost)
+[23:03:59] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5550/ (только localhost)
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5552/ (только localhost)
+[23:11:33] Web Remote команда: eliminateplayer:Иван Петров
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5554/ (только localhost)
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5556/ (только localhost)
+[23:11:33] Web Remote команда: votestart
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5559/ (только localhost)
+[23:11:33] Web Remote голос: Иван -> Ольга
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5561/ (только localhost)
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5563/ (только localhost)
+[23:11:33] Web Remote остановлен.
+[23:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:11:33] Web Remote запущен: http://localhost:5565/ (только localhost)
+[23:11:33] Web Remote остановлен.
+[23:41:45] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:45] Web Remote запущен: http://localhost:57932/ (только localhost)
+[23:41:45] Web Remote остановлен.
+[23:41:45] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:45] Web Remote запущен: http://localhost:57934/ (только localhost)
+[23:41:45] Web Remote команда: eliminateplayer:Иван Петров
+[23:41:45] Web Remote остановлен.
+[23:41:45] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:45] Web Remote запущен: http://localhost:57936/ (только localhost)
+[23:41:45] Web Remote остановлен.
+[23:41:45] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:45] Web Remote запущен: http://localhost:57938/ (только localhost)
+[23:41:45] Web Remote команда: votestart
+[23:41:45] Web Remote остановлен.
+[23:41:45] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:45] Web Remote запущен: http://localhost:57940/ (только localhost)
+[23:41:45] Web Remote голос: Иван -> Ольга
+[23:41:46] Web Remote остановлен.
+[23:41:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:46] Web Remote запущен: http://localhost:57942/ (только localhost)
+[23:41:46] Web Remote остановлен.
+[23:41:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:46] Web Remote запущен: http://localhost:57944/ (только localhost)
+[23:41:46] Web Remote остановлен.
+[23:41:46] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[23:41:46] Web Remote запущен: http://localhost:57946/ (только localhost)
+[23:41:46] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4370/ (только localhost)
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4372/ (только localhost)
+[01:50:17] Web Remote команда: eliminateplayer:Иван Петров
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4374/ (только localhost)
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4376/ (только localhost)
+[01:50:17] Web Remote команда: votestart
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4378/ (только localhost)
+[01:50:17] Web Remote голос: Иван -> Ольга
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4380/ (только localhost)
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4382/ (только localhost)
+[01:50:17] Web Remote остановлен.
+[01:50:17] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:50:17] Web Remote запущен: http://localhost:4384/ (только localhost)
+[01:50:17] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6717/ (только localhost)
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6719/ (только localhost)
+[01:53:07] Web Remote команда: eliminateplayer:Иван Петров
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6721/ (только localhost)
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6723/ (только localhost)
+[01:53:07] Web Remote команда: votestart
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6725/ (только localhost)
+[01:53:07] Web Remote голос: Иван -> Ольга
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6728/ (только localhost)
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6730/ (только localhost)
+[01:53:07] Web Remote остановлен.
+[01:53:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[01:53:07] Web Remote запущен: http://localhost:6732/ (только localhost)
+[01:53:07] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8786/ (только localhost)
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8788/ (только localhost)
+[02:05:42] Web Remote команда: eliminateplayer:Иван Петров
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8790/ (только localhost)
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8792/ (только localhost)
+[02:05:42] Web Remote команда: votestart
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8794/ (только localhost)
+[02:05:42] Web Remote голос: Иван -> Ольга
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8796/ (только localhost)
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8798/ (только localhost)
+[02:05:42] Web Remote остановлен.
+[02:05:42] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[02:05:42] Web Remote запущен: http://localhost:8800/ (только localhost)
+[02:05:42] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17252/ (только localhost)
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17254/ (только localhost)
+[18:58:15] Web Remote команда: eliminateplayer:Иван Петров
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17256/ (только localhost)
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17258/ (только localhost)
+[18:58:15] Web Remote команда: votestart
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17260/ (только localhost)
+[18:58:15] Web Remote голос: Иван -> Ольга
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17262/ (только localhost)
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17264/ (только localhost)
+[18:58:15] Web Remote остановлен.
+[18:58:15] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[18:58:15] Web Remote запущен: http://localhost:17266/ (только localhost)
+[18:58:15] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43371/ (только localhost)
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43373/ (только localhost)
+[19:08:04] Web Remote команда: eliminateplayer:Иван Петров
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43375/ (только localhost)
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43377/ (только localhost)
+[19:08:04] Web Remote команда: votestart
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43379/ (только localhost)
+[19:08:04] Web Remote голос: Иван -> Ольга
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43381/ (только localhost)
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43383/ (только localhost)
+[19:08:04] Web Remote остановлен.
+[19:08:04] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:08:04] Web Remote запущен: http://localhost:43385/ (только localhost)
+[19:08:04] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10055/ (только localhost)
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10057/ (только localhost)
+[19:11:33] Web Remote команда: eliminateplayer:Иван Петров
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10059/ (только localhost)
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10061/ (только localhost)
+[19:11:33] Web Remote команда: votestart
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10063/ (только localhost)
+[19:11:33] Web Remote голос: Иван -> Ольга
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10065/ (только localhost)
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10067/ (только localhost)
+[19:11:33] Web Remote остановлен.
+[19:11:33] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:11:33] Web Remote запущен: http://localhost:10069/ (только localhost)
+[19:11:33] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1354/ (только localhost)
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1356/ (только localhost)
+[19:15:48] Web Remote команда: eliminateplayer:Иван Петров
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1358/ (только localhost)
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1360/ (только localhost)
+[19:15:48] Web Remote команда: votestart
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1362/ (только localhost)
+[19:15:48] Web Remote голос: Иван -> Ольга
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1364/ (только localhost)
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1366/ (только localhost)
+[19:15:48] Web Remote остановлен.
+[19:15:48] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:15:48] Web Remote запущен: http://localhost:1368/ (только localhost)
+[19:15:48] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43071/ (только localhost)
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43073/ (только localhost)
+[19:16:24] Web Remote команда: eliminateplayer:Иван Петров
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43075/ (только localhost)
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43077/ (только localhost)
+[19:16:24] Web Remote команда: votestart
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43079/ (только localhost)
+[19:16:24] Web Remote голос: Иван -> Ольга
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43081/ (только localhost)
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43083/ (только localhost)
+[19:16:24] Web Remote остановлен.
+[19:16:24] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[19:16:24] Web Remote запущен: http://localhost:43085/ (только localhost)
+[19:16:24] Web Remote остановлен.
+[19:43:38] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:40] Web Remote остановлен.
+[19:43:40] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:42] Web Remote остановлен.
+[19:43:42] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:44] Web Remote остановлен.
+[19:43:44] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:46] Web Remote остановлен.
+[19:43:46] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:48] Web Remote остановлен.
+[19:43:48] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:50] Web Remote остановлен.
+[19:43:50] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:52] Web Remote остановлен.
+[19:43:52] Ошибка запуска Web Remote: Неверный дескриптор.
+[19:43:52] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32324/ (только localhost)
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32326/ (только localhost)
+[13:23:38] Web Remote команда: eliminateplayer:Иван Петров
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32328/ (только localhost)
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32330/ (только localhost)
+[13:23:38] Web Remote команда: votestart
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32332/ (только localhost)
+[13:23:38] Web Remote голос: Иван -> Ольга
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32334/ (только localhost)
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32336/ (только localhost)
+[13:23:38] Web Remote остановлен.
+[13:23:38] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:23:38] Web Remote запущен: http://localhost:32338/ (только localhost)
+[13:23:38] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17526/ (только localhost)
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17528/ (только localhost)
+[13:31:51] Web Remote команда: eliminateplayer:Иван Петров
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17530/ (только localhost)
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17532/ (только localhost)
+[13:31:51] Web Remote команда: votestart
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17534/ (только localhost)
+[13:31:51] Web Remote голос: Иван -> Ольга
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17536/ (только localhost)
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17538/ (только localhost)
+[13:31:51] Web Remote остановлен.
+[13:31:51] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[13:31:51] Web Remote запущен: http://localhost:17540/ (только localhost)
+[13:31:51] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49972/ (только localhost)
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49974/ (только localhost)
+[04:34:52] Web Remote команда: eliminateplayer:Иван Петров
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49976/ (только localhost)
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49978/ (только localhost)
+[04:34:52] Web Remote команда: votestart
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49980/ (только localhost)
+[04:34:52] Web Remote голос: Иван -> Ольга
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49982/ (только localhost)
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49984/ (только localhost)
+[04:34:52] Web Remote остановлен.
+[04:34:52] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[04:34:52] Web Remote запущен: http://localhost:49986/ (только localhost)
+[04:34:52] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60614/ (только localhost)
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60616/ (только localhost)
+[12:04:14] Web Remote команда: eliminateplayer:Иван Петров
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60618/ (только localhost)
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60620/ (только localhost)
+[12:04:14] Web Remote команда: votestart
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60622/ (только localhost)
+[12:04:14] Web Remote голос: Иван -> Ольга
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60624/ (только localhost)
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60626/ (только localhost)
+[12:04:14] Web Remote остановлен.
+[12:04:14] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:04:14] Web Remote запущен: http://localhost:60628/ (только localhost)
+[12:04:14] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11098/ (только localhost)
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11100/ (только localhost)
+[12:05:07] Web Remote команда: eliminateplayer:Иван Петров
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11102/ (только localhost)
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11104/ (только localhost)
+[12:05:07] Web Remote команда: votestart
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11106/ (только localhost)
+[12:05:07] Web Remote голос: Иван -> Ольга
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11108/ (только localhost)
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11110/ (только localhost)
+[12:05:07] Web Remote остановлен.
+[12:05:07] Web Remote: нет прав на сетевой префикс, запускаю режим localhost-only.
+[12:05:07] Web Remote запущен: http://localhost:11112/ (только localhost)
+[12:05:07] Web Remote остановлен.

@@ -1,8 +1,11 @@
+using WeakestLink.Core.Models;
+
 namespace WeakestLink.Core;
 
 public sealed class GameEngine
 {
     private readonly List<string> _activePlayers = [];
+    private readonly List<int> _bankChain = [];
     private readonly Dictionary<string, Dictionary<int, PlayerStats>> _playerStatistics =
         new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, List<bool?>> _finalDuelResults =
@@ -14,7 +17,9 @@ public sealed class GameEngine
 
     public GameEngine()
     {
-        BankChain = [1000, 2000, 5000, 10000, 20000, 30000, 40000, 50000];
+        _bankChain.AddRange(Constants.FallbackBankChain);
+        BaseRoundSeconds = 150;
+        FinalMultiplier = 2;
         CurrentState = GameState.Idle;
         UpdateStatusTexts();
     }
@@ -27,9 +32,15 @@ public sealed class GameEngine
 
     public event EventHandler<FinalDuelEndedEventArgs>? FinalDuelEnded;
 
-    public IReadOnlyList<int> BankChain { get; }
+    public IReadOnlyList<int> BankChain => _bankChain;
 
-    public int MaxRoundBank => 50000;
+    public IReadOnlyList<int> BankChainDisplay => [0, .. _bankChain];
+
+    public int BaseRoundSeconds { get; private set; }
+
+    public int FinalMultiplier { get; private set; }
+
+    public int MaxRoundBank => _bankChain.Count == 0 ? 0 : _bankChain[^1];
 
     public GameState CurrentState { get; private set; }
 
@@ -66,6 +77,20 @@ public sealed class GameEngine
     public bool IsSuddenDeath { get; private set; }
 
     public string? FinalDuelCurrentPlayer { get; private set; }
+
+    public void ApplyPreset(GamePreset preset)
+    {
+        ArgumentNullException.ThrowIfNull(preset);
+
+        _bankChain.Clear();
+        _bankChain.AddRange(preset.BankChain);
+        BaseRoundSeconds = preset.RoundSeconds;
+        FinalMultiplier = Math.Max(1, preset.FinalMultiplier);
+        CurrentChainIndex = Math.Min(CurrentChainIndex, _bankChain.Count);
+        RoundBank = Math.Min(RoundBank, MaxRoundBank);
+        SavedRoundBank = Math.Min(SavedRoundBank, MaxRoundBank);
+        RaiseBankChanged();
+    }
 
     public void InitializeSession(IEnumerable<string> players)
     {
@@ -106,6 +131,50 @@ public sealed class GameEngine
         LastActionText = "Состав зафиксирован.";
 
         TransitionTo(GameState.Idle);
+        RaiseBankChanged();
+    }
+
+    public void SeedDebugSession(
+        IEnumerable<string> players,
+        int completedRounds,
+        int totalBank,
+        IReadOnlyDictionary<string, PlayerStats> previousRoundStats,
+        string? lastStrongestLinkName = null)
+    {
+        ArgumentNullException.ThrowIfNull(previousRoundStats);
+
+        if (completedRounds < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(completedRounds));
+        }
+
+        if (totalBank < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(totalBank));
+        }
+
+        InitializeSession(players);
+
+        CurrentRound = completedRounds;
+        TotalBank = totalBank;
+        RoundBank = 0;
+        SavedRoundBank = 0;
+        RoundBurned = 0;
+        LastRoundDurationSeconds = 0;
+
+        if (completedRounds > 0)
+        {
+            foreach (var player in _activePlayers)
+            {
+                _playerStatistics[player][completedRounds] =
+                    previousRoundStats.TryGetValue(player, out var seededStats)
+                        ? ClonePlayerStats(seededStats)
+                        : new PlayerStats();
+            }
+        }
+
+        LastStrongestLinkName = ResolveSeedStrongestLinkName(previousRoundStats, lastStrongestLinkName);
+        LastActionText = $"DEBUG: подготовлено состояние перед раундом {completedRounds + 1}.";
         RaiseBankChanged();
     }
 
@@ -160,23 +229,13 @@ public sealed class GameEngine
             _currentPlayerIndex = 0;
         }
 
-        LastActionText = $"Раунд {CurrentRound} подготовлен.";
+        LastActionText = "—";
         TransitionTo(GameState.RoundReady);
         RaiseBankChanged();
     }
 
     public int GetRoundDuration() =>
-        CurrentRound switch
-        {
-            1 => 150,
-            2 => 140,
-            3 => 130,
-            4 => 120,
-            5 => 110,
-            6 => 100,
-            _ when _activePlayers.Count == 2 => 90,
-            _ => 150
-        };
+        Math.Max(60, BaseRoundSeconds - (Math.Max(CurrentRound, 1) - 1) * 10);
 
     public string GetStartingPlayerForRound(int round)
     {
@@ -227,7 +286,7 @@ public sealed class GameEngine
 
         if (CurrentChainIndex >= BankChain.Count)
         {
-            RoundBank += BankChain[^1];
+            RoundBank += MaxRoundBank;
             SavedRoundBank = RoundBank;
             CurrentChainIndex = 0;
             LastActionText = $"{currentPlayer} замыкает цепочку.";
@@ -299,9 +358,9 @@ public sealed class GameEngine
     public int ApplyRoundBankToTotal()
     {
         var amount = RoundBank;
-        if (_activePlayers.Count == 2)
+        if (_activePlayers.Count == 2 && FinalMultiplier > 1)
         {
-            amount *= 2;
+            amount *= FinalMultiplier;
         }
 
         TotalBank += amount;
@@ -336,7 +395,7 @@ public sealed class GameEngine
         RaiseBankChanged();
     }
 
-    public void StartFinalDuel()
+    public void StartFinalDuel(string? startingPlayer = null)
     {
         if (_activePlayers.Count != 2)
         {
@@ -352,7 +411,7 @@ public sealed class GameEngine
         _regularFinalTurnsTaken = 0;
         _suddenDeathTurnsInPair = 0;
         IsSuddenDeath = false;
-        FinalDuelCurrentPlayer = ResolveInitialFinalist();
+        FinalDuelCurrentPlayer = ResolveInitialFinalist(startingPlayer);
         LastActionText = $"Финальную дуэль начинает {FinalDuelCurrentPlayer}.";
         TransitionTo(GameState.FinalDuel);
     }
@@ -474,8 +533,20 @@ public sealed class GameEngine
     private int CountAnswered(string playerName) =>
         _finalDuelResults[playerName].Count(result => result.HasValue);
 
-    private string ResolveInitialFinalist()
+    private string ResolveInitialFinalist(string? startingPlayer)
     {
+        if (!string.IsNullOrWhiteSpace(startingPlayer))
+        {
+            var selectedFinalist = _activePlayers.FirstOrDefault(player =>
+                player.Equals(startingPlayer, StringComparison.OrdinalIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(selectedFinalist))
+            {
+                return selectedFinalist;
+            }
+
+            throw new InvalidOperationException("Выбранный первый финалист отсутствует среди активных игроков.");
+        }
+
         if (!string.IsNullOrWhiteSpace(LastStrongestLinkName) &&
             _activePlayers.Any(player => player.Equals(LastStrongestLinkName, StringComparison.OrdinalIgnoreCase)))
         {
@@ -496,6 +567,53 @@ public sealed class GameEngine
 
     private int GetCurrentChainValue() =>
         CurrentChainIndex <= 0 ? 0 : BankChain[CurrentChainIndex - 1];
+
+    private string ResolveSeedStrongestLinkName(
+        IReadOnlyDictionary<string, PlayerStats> previousRoundStats,
+        string? providedStrongestLinkName)
+    {
+        if (!string.IsNullOrWhiteSpace(providedStrongestLinkName))
+        {
+            var matchedPlayer = _activePlayers.FirstOrDefault(player =>
+                player.Equals(providedStrongestLinkName, StringComparison.OrdinalIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(matchedPlayer))
+            {
+                return matchedPlayer;
+            }
+        }
+
+        if (_activePlayers.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        return _activePlayers
+            .Select(player => new
+            {
+                Name = player,
+                Stats = previousRoundStats.TryGetValue(player, out var stats)
+                    ? stats
+                    : new PlayerStats()
+            })
+            .OrderByDescending(player => player.Stats.CorrectAnswers)
+            .ThenByDescending(player => player.Stats.BankedMoney)
+            .ThenByDescending(player => player.Stats.SuccessPercentage)
+            .ThenBy(player => player.Name, StringComparer.OrdinalIgnoreCase)
+            .First()
+            .Name;
+    }
+
+    private static PlayerStats ClonePlayerStats(PlayerStats source) =>
+        new()
+        {
+            CorrectAnswers = source.CorrectAnswers,
+            IncorrectAnswers = source.IncorrectAnswers,
+            Passes = source.Passes,
+            BankedMoney = source.BankedMoney,
+            BankPressCount = source.BankPressCount,
+            BurnedByWrongAnswers = source.BurnedByWrongAnswers,
+            ExactDroppedMoney = source.ExactDroppedMoney
+        };
 
     private PlayerStats GetMutableCurrentPlayerStats()
     {

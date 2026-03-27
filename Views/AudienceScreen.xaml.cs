@@ -18,17 +18,18 @@ namespace WeakestLink.Views;
 /// </summary>
 public partial class AudienceScreen : Window
 {
-    private static readonly int[] ChainAmountsAscending = [1000, 2000, 5000, 10000, 20000, 30000, 40000, 50000];
-    private static readonly int[] ChainAmountsDescendingWithZero = [50000, 40000, 30000, 20000, 10000, 5000, 2000, 1000, 0];
-
     private readonly Dictionary<int, TextBlock> _chainLabels = [];
     private readonly Dictionary<string, BitmapImage?> _imageCache = new(StringComparer.OrdinalIgnoreCase);
     private readonly GameClient _client = new();
     private readonly GameEngine _engine;
+    private int[] _chainAmountsAscending = Constants.FallbackBankChain.ToArray();
+    private int[] _chainAmountsDescendingWithZero = [50000, 40000, 30000, 20000, 10000, 5000, 2000, 1000, 0];
 
+    private VotingBroadcastPayload? _votingPayload;
     private Rect _restoreBounds;
     private bool _hasRestoreBounds;
     private bool _isFullscreen;
+    public bool StartFullscreen { get; set; } = true;
     private string _finalistOneName = "ФИНАЛИСТ 1";
     private string _finalistTwoName = "ФИНАЛИСТ 2";
 
@@ -98,6 +99,15 @@ public partial class AudienceScreen : Window
 
                 break;
 
+            case GameCommands.BankChain:
+                var parsedChain = ParseBankChain(parts.ElementAtOrDefault(1));
+                if (parsedChain.Length > 0)
+                {
+                    UpdateBankChain(parsedChain);
+                }
+
+                break;
+
             case "TIMER":
                 var timerText = parts.ElementAtOrDefault(1) ?? "0:00";
                 var parsedSeconds = parts.Length > 2 && int.TryParse(parts[2], out var timerSeconds)
@@ -126,6 +136,48 @@ public partial class AudienceScreen : Window
                     ApplyState(state);
                 }
 
+                break;
+
+            case GameCommands.VotingTimer:
+                if (parts.Length > 1 &&
+                    int.TryParse(parts[1], out var voteSeconds) &&
+                    _votingPayload is not null)
+                {
+                    _votingPayload.SecondsRemaining = voteSeconds;
+                    RefreshVotingOverlay();
+                }
+
+                break;
+
+            case GameCommands.Vote:
+                if (parts.Length > 1 &&
+                    parts[1].Equals("CLEAR", StringComparison.OrdinalIgnoreCase))
+                {
+                    ClearVotingPayload();
+                    break;
+                }
+
+                if (VotingBroadcastPayload.TryDeserialize(parts.ElementAtOrDefault(1), out var payload) &&
+                    payload is not null)
+                {
+                    ApplyVotingPayload(payload);
+                }
+
+                break;
+
+            case GameCommands.Eliminate:
+                ShowElimination(parts.ElementAtOrDefault(1));
+                if (_votingPayload is not null)
+                {
+                    _votingPayload.State = nameof(GameState.Elimination);
+                    _votingPayload.SelectedPlayer = parts.ElementAtOrDefault(1) ?? string.Empty;
+                    RefreshVotingOverlay();
+                }
+
+                break;
+
+            case GameCommands.ClearElimination:
+                HideElimination();
                 break;
 
             case GameCommands.DuelUpdate:
@@ -159,6 +211,8 @@ public partial class AudienceScreen : Window
             case GameCommands.ResetGame:
                 HideLogo();
                 HideFinalDuel();
+                HideElimination();
+                ClearVotingPayload();
                 UpdateRound(0);
                 UpdateCurrentPlayer(null);
                 UpdateBank(0, 0);
@@ -178,9 +232,7 @@ public partial class AudienceScreen : Window
 
         TxtBank.Text = FormatAmount(roundBank);
 
-        var activeAmount = chainIndex <= 0
-            ? 0
-            : ChainAmountsAscending[Math.Min(chainIndex, ChainAmountsAscending.Length) - 1];
+        var activeAmount = BankChainProgress.GetNextTargetAmount(_chainAmountsAscending, chainIndex);
 
         var activeBrush = CreateFrozenBrush(Color.FromRgb(255, 34, 34));
 
@@ -190,6 +242,20 @@ public partial class AudienceScreen : Window
                 ? activeBrush
                 : Brushes.White;
         }
+    }
+
+    public void UpdateBankChain(IReadOnlyList<int> ascendingChain)
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.Invoke(() => UpdateBankChain(ascendingChain));
+            return;
+        }
+
+        _chainAmountsAscending = ascendingChain.ToArray();
+        _chainAmountsDescendingWithZero = [.. _chainAmountsAscending.Reverse(), 0];
+        BuildChain();
+        UpdateBank(_engine.CurrentChainIndex, _engine.RoundBank);
     }
 
     public void UpdateRound(int roundNumber)
@@ -253,6 +319,12 @@ public partial class AudienceScreen : Window
         }
 
         ShowPhase(FormatStateLabel(state));
+
+        if (state is not (GameState.Voting or GameState.Reveal or GameState.Discussion or GameState.Elimination))
+        {
+            ClearVotingPayload();
+            HideElimination();
+        }
 
         if (state == GameState.FinalDuel)
         {
@@ -368,6 +440,95 @@ public partial class AudienceScreen : Window
         }
     }
 
+    private void ApplyVotingPayload(VotingBroadcastPayload payload)
+    {
+        _votingPayload = payload;
+        RefreshVotingOverlay();
+    }
+
+    private void ClearVotingPayload()
+    {
+        _votingPayload = null;
+        VotingOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void RefreshVotingOverlay()
+    {
+        if (_votingPayload is null || !IsVotingState(_votingPayload.State))
+        {
+            VotingOverlay.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        var accentColor = ResolveVotingAccent(_votingPayload);
+        var accentBrush = CreateFrozenBrush(accentColor);
+        var timerBrush = Math.Max(_votingPayload.SecondsRemaining, 0) switch
+        {
+            <= 10 => CreateFrozenBrush(Color.FromRgb(255, 84, 84)),
+            <= 20 => CreateFrozenBrush(Color.FromRgb(244, 194, 76)),
+            _ => accentBrush
+        };
+
+        VotingOverlay.Visibility = Visibility.Visible;
+        VotingCardBorder.BorderBrush = accentBrush;
+        VoteStageBadge.BorderBrush = accentBrush;
+        VoteStageBadge.Background = CreateFrozenBrush(Color.FromArgb(76, accentColor.R, accentColor.G, accentColor.B));
+        TxtVoteStageBadge.Text = _votingPayload.State == nameof(GameState.Elimination)
+            ? "РЕШЕНИЕ"
+            : $"ШАГ {Math.Clamp(_votingPayload.Stage, 1, 5)}/5";
+        TxtVoteHeader.Text = ResolveVotingTitle(_votingPayload);
+        TxtVoteSubheader.Text = ResolveVotingSubtitle(_votingPayload);
+        TxtVoteTimer.Text = $"{Math.Max(_votingPayload.SecondsRemaining, 0) / 60}:{Math.Max(_votingPayload.SecondsRemaining, 0) % 60:00}";
+        TxtVoteTimer.Foreground = timerBrush;
+        TxtVoteStrongest.Text = string.IsNullOrWhiteSpace(_votingPayload.StrongestLink)
+            ? "—"
+            : _votingPayload.StrongestLink.ToUpperInvariant();
+        TxtVotePrediction.Text = string.IsNullOrWhiteSpace(_votingPayload.Prediction)
+            ? "—"
+            : _votingPayload.Prediction.ToUpperInvariant();
+        TxtVoteTally.Text = string.IsNullOrWhiteSpace(_votingPayload.TallyText)
+            ? "После принятия голосов здесь появится вердикт."
+            : _votingPayload.TallyText;
+        TxtVoteResults.Text = string.IsNullOrWhiteSpace(_votingPayload.ResultsText)
+            ? "Итоги появятся после принятия голосов."
+            : _votingPayload.ResultsText;
+        VoteTiePanel.Visibility = string.IsNullOrWhiteSpace(_votingPayload.TieMessage)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+        TxtVoteTie.Text = _votingPayload.TieMessage;
+
+        if (_votingPayload.State == nameof(GameState.Elimination) &&
+            !string.IsNullOrWhiteSpace(_votingPayload.SelectedPlayer))
+        {
+            ShowElimination(_votingPayload.SelectedPlayer);
+        }
+    }
+
+    private void ShowElimination(string? playerName)
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.Invoke(() => ShowElimination(playerName));
+            return;
+        }
+
+        TxtVoteEliminationName.Text = string.IsNullOrWhiteSpace(playerName)
+            ? "—"
+            : playerName.Trim().ToUpperInvariant();
+        VoteEliminationOverlay.Visibility = Visibility.Visible;
+    }
+
+    private void HideElimination()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            Dispatcher.Invoke(HideElimination);
+            return;
+        }
+
+        VoteEliminationOverlay.Visibility = Visibility.Collapsed;
+    }
+
     private void AudienceScreen_Loaded(object sender, RoutedEventArgs e)
     {
         if (!_hasRestoreBounds)
@@ -380,7 +541,18 @@ public partial class AudienceScreen : Window
             _hasRestoreBounds = true;
         }
 
-        SetFullscreen(true, preserveCurrentBounds: false);
+        if (StartFullscreen)
+        {
+            SetFullscreen(true, preserveCurrentBounds: false);
+        }
+        else
+        {
+            WindowState = WindowState.Normal;
+            WindowStyle = WindowStyle.SingleBorderWindow;
+            ResizeMode = ResizeMode.CanResize;
+            _isFullscreen = false;
+        }
+
         Focus();
     }
 
@@ -452,7 +624,7 @@ public partial class AudienceScreen : Window
         ChainPanel.Children.Clear();
         _chainLabels.Clear();
 
-        foreach (var amount in ChainAmountsDescendingWithZero)
+        foreach (var amount in _chainAmountsDescendingWithZero)
         {
             var label = new TextBlock
             {
@@ -540,6 +712,17 @@ public partial class AudienceScreen : Window
                 }
             });
         }
+    }
+
+    private static int[] ParseBankChain(string? rawChain)
+    {
+        return string.IsNullOrWhiteSpace(rawChain)
+            ? []
+            : rawChain
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(value => int.TryParse(value, out var parsed) ? parsed : 0)
+                .Where(value => value > 0)
+                .ToArray();
     }
 
     private BitmapImage? TryGetBadgeImage(bool? value) =>
@@ -706,6 +889,59 @@ public partial class AudienceScreen : Window
             GameState.RulesExplanation => "Правила",
             _ => "Ожидание"
         };
+
+    private static bool IsVotingState(string rawState) =>
+        rawState is nameof(GameState.Voting) or
+            nameof(GameState.Reveal) or
+            nameof(GameState.Discussion) or
+            nameof(GameState.Elimination);
+
+    private static string ResolveVotingTitle(VotingBroadcastPayload payload) =>
+        payload.State switch
+        {
+            nameof(GameState.Reveal) => "ВСКРЫТИЕ ТАБЛИЧЕК",
+            nameof(GameState.Discussion) => "ВЕРДИКТ",
+            nameof(GameState.Elimination) => "СЛАБОЕ ЗВЕНО",
+            _ when payload.Stage >= 3 => "МОТОР ИДЁТ",
+            _ when payload.VotesAccepted => "ГОЛОСА ЗАФИКСИРОВАНЫ",
+            _ => "ИДЁТ ГОЛОСОВАНИЕ"
+        };
+
+    private static string ResolveVotingSubtitle(VotingBroadcastPayload payload)
+    {
+        if (!string.IsNullOrWhiteSpace(payload.Reason))
+        {
+            return payload.Reason;
+        }
+
+        return payload.State switch
+        {
+            nameof(GameState.Elimination) => "Студия приняла решение по выбыванию.",
+            nameof(GameState.Discussion) => "Сильное звено озвучивает вердикт.",
+            nameof(GameState.Reveal) => "Таблички раскрыты, результаты объявлены.",
+            _ when payload.Stage >= 3 => "Съёмка возобновлена. Ведущая ведёт сцену к поднятию табличек.",
+            _ when payload.Stage == 2 && payload.VotesAccepted => "Голоса собраны и зафиксированы вне эфира.",
+            _ when payload.Stage == 2 => "Идёт служебный сбор голосов при остановленном моторе.",
+            _ => "Студия готовится к сцене голосования."
+        };
+    }
+
+    private static Color ResolveVotingAccent(VotingBroadcastPayload payload)
+    {
+        if (!string.IsNullOrWhiteSpace(payload.TieMessage))
+        {
+            return Color.FromRgb(197, 149, 67);
+        }
+
+        return payload.State switch
+        {
+            nameof(GameState.Elimination) => Color.FromRgb(193, 70, 74),
+            nameof(GameState.Discussion) => Color.FromRgb(193, 70, 74),
+            nameof(GameState.Reveal) => Color.FromRgb(197, 149, 67),
+            _ when payload.Stage >= 2 => Color.FromRgb(63, 176, 179),
+            _ => Color.FromRgb(78, 116, 184)
+        };
+    }
 
     private static SolidColorBrush CreateFrozenBrush(Color color)
     {

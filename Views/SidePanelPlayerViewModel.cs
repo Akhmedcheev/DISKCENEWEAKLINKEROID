@@ -73,8 +73,42 @@ public sealed class SidePanelPlayerViewModel
                 ? new SolidColorBrush(Color.FromRgb(229, 194, 58))
                 : new SolidColorBrush(Color.FromRgb(166, 174, 192));
 
+    public Brush NameBrush => IsCurrent
+        ? new SolidColorBrush(Color.FromRgb(112, 143, 255))
+        : IsStrongest
+            ? new SolidColorBrush(Color.FromRgb(88, 221, 198))
+            : IsWeakest
+                ? new SolidColorBrush(Color.FromRgb(255, 99, 99))
+                : IsPredicted
+                    ? new SolidColorBrush(Color.FromRgb(229, 194, 58))
+                    : new SolidColorBrush(Color.FromRgb(233, 238, 250));
+
+    public Brush RowBorderBrush => IsCurrent
+        ? new SolidColorBrush(Color.FromRgb(73, 105, 214))
+        : IsStrongest
+            ? new SolidColorBrush(Color.FromRgb(38, 100, 76))
+            : IsWeakest
+                ? new SolidColorBrush(Color.FromRgb(122, 50, 58))
+                : IsPredicted
+                    ? new SolidColorBrush(Color.FromRgb(112, 90, 38))
+                    : new SolidColorBrush(Color.FromRgb(30, 40, 52));
+
+    public Brush RowAccentBrush => IsCurrent
+        ? new SolidColorBrush(Color.FromRgb(112, 143, 255))
+        : IsStrongest
+            ? new SolidColorBrush(Color.FromRgb(88, 221, 198))
+            : IsWeakest
+                ? new SolidColorBrush(Color.FromRgb(255, 99, 99))
+                : IsPredicted
+                    ? new SolidColorBrush(Color.FromRgb(229, 194, 58))
+                    : new SolidColorBrush(Color.FromRgb(47, 60, 77));
+
+    public double RowAccentOpacity => IsCurrent || IsStrongest || IsWeakest || IsPredicted
+        ? 1
+        : 0.32;
+
     public Brush RowBackground => IsCurrent
-        ? new SolidColorBrush(Color.FromRgb(28, 62, 66))
+        ? new SolidColorBrush(Color.FromRgb(24, 33, 60))
         : IsStrongest
             ? new SolidColorBrush(Color.FromRgb(28, 56, 34))
             : IsWeakest

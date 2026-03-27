@@ -11,11 +11,13 @@
         WindowStyle="None"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
-        Background="#1B1D22"
-        Foreground="{DynamicResource PrimaryTextBrush}">
+        Background="{StaticResource WindowGradientBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
     <Window.Resources>
         <DataTemplate x:Key="RoundStatsRowTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
-            <Border Margin="0,0,0,1" Padding="10,8" Background="{Binding RowBackground}" CornerRadius="4">
+            <Border Margin="0,0,0,4" Padding="12,8" Background="#111721" CornerRadius="10" BorderBrush="#1E2834" BorderThickness="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -34,66 +36,387 @@
                 </Grid>
             </Border>
         </DataTemplate>
-        <DataTemplate x:Key="PlayerCardTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
-            <Border Margin="0,0,0,12" Padding="16" Background="{Binding RowBackground}" CornerRadius="18">
+        <DataTemplate x:Key="CompactRoundStatsRowTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
+            <Border Margin="0,0,0,3" Padding="10,6" Background="#111721" CornerRadius="8" BorderBrush="#1E2834" BorderThickness="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="54" />
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="96" />
+                        <ColumnDefinition Width="52" />
+                        <ColumnDefinition Width="52" />
+                        <ColumnDefinition Width="64" />
+                        <ColumnDefinition Width="64" />
+                        <ColumnDefinition Width="112" />
                     </Grid.ColumnDefinitions>
-                    <Border Width="54" Height="54" Background="#102740" CornerRadius="18">
-                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Text="{Binding Initials}" />
-                    </Border>
-                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                        <TextBlock FontSize="18" FontWeight="Bold" Text="{Binding Name}" />
-                        <TextBlock Margin="0,4,0,0" Foreground="{Binding StatusBrush}" FontWeight="Bold" Text="{Binding StatusText}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2" HorizontalAlignment="Right">
-                        <TextBlock HorizontalAlignment="Right" Foreground="{DynamicResource AccentTealBrush}" Text="{Binding CorrectCount, StringFormat=✓ {0}}" />
-                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Right" Foreground="{DynamicResource AccentRedBrush}" Text="{Binding WrongCount, StringFormat=✗ {0}}" />
-                        <TextBlock Margin="0,4,0,0" HorizontalAlignment="Right" Foreground="{DynamicResource AccentGoldBrush}" Text="{Binding BankTotal, StringFormat=Банк {0}}" />
-                    </StackPanel>
+                    <TextBlock FontSize="13.5" FontWeight="SemiBold" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource AccentTealBrush}" Text="{Binding CorrectCount}" />
+                    <TextBlock Grid.Column="2" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource AccentRedBrush}" Text="{Binding WrongCount}" />
+                    <TextBlock Grid.Column="3" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource AccentGoldBrush}" Text="{Binding BankTotal}" />
+                    <TextBlock Grid.Column="4" HorizontalAlignment="Center" FontSize="13" Foreground="{DynamicResource AccentBlueBrush}" Text="{Binding SuccessRateText}" />
+                    <TextBlock Grid.Column="5" HorizontalAlignment="Right" FontSize="13" Foreground="{Binding HighlightBrush}" FontWeight="Bold" Text="{Binding HighlightText}" TextTrimming="CharacterEllipsis" />
                 </Grid>
             </Border>
         </DataTemplate>
+        <DataTemplate x:Key="LiveRoundStatsRowTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
+            <Border Margin="0,0,0,1"
+                    Padding="0"
+                    Background="{Binding RowBackground}"
+                    CornerRadius="6"
+                    BorderBrush="{Binding RowBorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="48" />
+                        <ColumnDefinition Width="48" />
+                        <ColumnDefinition Width="54" />
+                        <ColumnDefinition Width="48" />
+                    </Grid.ColumnDefinitions>
+                    <Border Background="{Binding RowAccentBrush}"
+                            CornerRadius="6,0,0,6"
+                            Opacity="{Binding RowAccentOpacity}" />
+                    <TextBlock Grid.Column="1"
+                               Margin="8,3,7,3"
+                               FontSize="12.1"
+                               FontWeight="SemiBold"
+                               Foreground="{Binding NameBrush}"
+                               Text="{Binding Name}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="11.8"
+                               Foreground="{DynamicResource AccentTealBrush}"
+                               Text="{Binding CorrectCount}" />
+                    <TextBlock Grid.Column="3"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="11.8"
+                               Foreground="{DynamicResource AccentRedBrush}"
+                               Text="{Binding WrongCount}" />
+                    <TextBlock Grid.Column="4"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="11.8"
+                               Foreground="{DynamicResource AccentGoldBrush}"
+                               Text="{Binding BankTotal}" />
+                    <TextBlock Grid.Column="5"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="11.8"
+                               Foreground="{Binding HighlightBrush}"
+                               Text="{Binding TotalAnswers}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:Key="PlayerCardTemplate" DataType="{x:Type local:SidePanelPlayerViewModel}">
+            <Border Margin="0,0,0,5"
+                    Padding="16,8"
+                    Background="#1A2030"
+                    CornerRadius="12"
+                    BorderBrush="{Binding RowBorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="56" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="132" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.ColumnSpan="3"
+                            Margin="0"
+                            Background="#1A2030"
+                            CornerRadius="12" />
+                    <Border Grid.Column="2"
+                            Margin="18,-8,-16,-8"
+                            CornerRadius="0,12,12,0"
+                            Opacity="0.34">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                <GradientStop Color="#001AC8D2" Offset="0" />
+                                <GradientStop Color="#331AC8D2" Offset="0.45" />
+                                <GradientStop Color="#661AC8D2" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="52"
+                            Height="52"
+                            Background="#0D1624"
+                            BorderBrush="{Binding RowBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="14">
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{Binding NameBrush}"
+                                   Text="{Binding Initials}" />
+                    </Border>
+                    <StackPanel Grid.Column="1"
+                                Margin="14,0,0,0"
+                                VerticalAlignment="Center">
+                        <TextBlock FontSize="15.5"
+                                   FontWeight="Bold"
+                                   Foreground="{Binding NameBrush}"
+                                   Text="{Binding Name}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Margin="0,2,0,0"
+                                   FontSize="12.5"
+                                   Foreground="{Binding StatusBrush}"
+                                   FontWeight="Bold"
+                                   Text="{Binding StatusText}" />
+                        <TextBlock Margin="0,2,0,0"
+                                   FontSize="11.5"
+                                   Foreground="{Binding HighlightBrush}"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding HighlightText}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Grid Grid.Column="2"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTealBrush}"
+                                   FontSize="13"
+                                   FontWeight="Bold"
+                                   Text="✓" />
+                        <TextBlock Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   Foreground="{DynamicResource AccentTealBrush}"
+                                   FontSize="13"
+                                   FontWeight="Bold"
+                                   Text="{Binding CorrectCount}" />
+                        <TextBlock Grid.Row="1"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentRedBrush}"
+                                   FontSize="13"
+                                   FontWeight="Bold"
+                                   Text="X" />
+                        <TextBlock Grid.Row="1"
+                                   Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   Foreground="{DynamicResource AccentRedBrush}"
+                                   FontSize="13"
+                                   FontWeight="Bold"
+                                   Text="{Binding WrongCount}" />
+                        <TextBlock Grid.Row="2"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource AccentGoldBrush}"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   Text="Банк" />
+                        <TextBlock Grid.Row="2"
+                                   Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   Foreground="{DynamicResource AccentGoldBrush}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding BankTotal}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        <Style x:Key="MonitorCardStyle" TargetType="Border" BasedOn="{StaticResource GlassCardBorderStyle}">
+            <Setter Property="Background" Value="#1A2230" />
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#3A465A" Offset="0" />
+                        <GradientStop Color="#313C4E" Offset="0.1" />
+                        <GradientStop Color="#283243" Offset="0.22" />
+                        <GradientStop Color="#283243" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10"
+                                      Color="#20000000"
+                                      Direction="270"
+                                      Opacity="0.12"
+                                      ShadowDepth="1" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="MonitorAccentCardStyle"
+               TargetType="Border"
+               BasedOn="{StaticResource MonitorCardStyle}">
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#4F79C0" Offset="0" />
+                        <GradientStop Color="#39537E" Offset="0.08" />
+                        <GradientStop Color="#293345" Offset="0.2" />
+                        <GradientStop Color="#293345" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderThickness" Value="1,2,1,1" />
+        </Style>
+        <Style x:Key="MonitorInsetCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
+            <Setter Property="Background" Value="#18202D" />
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#364154" Offset="0" />
+                        <GradientStop Color="#2E3748" Offset="0.1" />
+                        <GradientStop Color="#253243" Offset="0.22" />
+                        <GradientStop Color="#253243" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style x:Key="MonitorMetricCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
+            <Setter Property="Background" Value="#1B2230" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+        <Style x:Key="MonitorRailCardStyle" TargetType="Border" BasedOn="{StaticResource MonitorCardStyle}">
+            <Setter Property="Background" Value="#171D2A" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="16" />
+        </Style>
+        <Style x:Key="MonitorChromeBadgeStyle" TargetType="Border">
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="#121A26" />
+            <Setter Property="BorderBrush" Value="#263446" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+        <Style x:Key="MonitorChromeAccentBadgeStyle"
+               TargetType="Border"
+               BasedOn="{StaticResource MonitorChromeBadgeStyle}">
+            <Setter Property="Background" Value="#13231E" />
+            <Setter Property="BorderBrush" Value="#29584C" />
+        </Style>
+        <Style x:Key="MonitorChromeWarningBadgeStyle"
+               TargetType="Border"
+               BasedOn="{StaticResource MonitorChromeBadgeStyle}">
+            <Setter Property="Background" Value="#3D2813" />
+            <Setter Property="BorderBrush" Value="#B9863E" />
+        </Style>
     </Window.Resources>
 
-    <Grid Background="#1B1D22">
+    <Grid Background="{StaticResource WindowGradientBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="36" />
+            <RowDefinition Height="34" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="#202328" BorderBrush="#2E3138" BorderThickness="0,0,0,1">
-            <Grid Margin="10,0">
+        <Border Grid.Row="0"
+                Background="{StaticResource TopChromeGradientBrush}"
+                BorderBrush="#1B2635"
+                BorderThickness="0,0,0,1"
+                MouseLeftButtonDown="TopChrome_MouseLeftButtonDown">
+            <Grid Margin="12,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#18A3FF" Text="&#xE774;" />
-                    <TextBlock Margin="8,0,0,0" FontSize="17" FontWeight="Bold" Text="СЛАБОЕ ЗВЕНО" />
-                    <TextBlock FontSize="17" Foreground="{DynamicResource SecondaryTextBrush}" Text=" — Монитор 2" />
-                    <TextBlock x:Name="TxtChromeScreenLabel" Margin="18,0,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentGreenBrush}" Text="Экран 2" />
-                    <TextBlock Margin="18,0,0,0" Foreground="{DynamicResource AccentTealBrush}" Text="●" />
-                    <TextBlock x:Name="TxtSessionStatus" Margin="8,0,0,0" FontWeight="SemiBold" Text="СЕССИЯ НЕАКТИВНА" />
-                    <Border x:Name="PreviewBadge" Margin="14,0,0,0" Padding="8,2" Background="#5B3A18" BorderBrush="#B9863E" BorderThickness="1" CornerRadius="10" Visibility="Collapsed">
-                        <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFE2A8" Text="PREVIEW" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock VerticalAlignment="Center"
+                                   FontFamily="Segoe MDL2 Assets"
+                                   FontSize="12"
+                                   Foreground="#18A3FF"
+                                   Text="&#xE774;" />
+                        <TextBlock Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Text="СЛАБОЕ ЗВЕНО" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="17"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Text=" — Монитор 2" />
+                    </StackPanel>
+
+                    <Border Width="1"
+                            Height="16"
+                            Margin="16,0,12,0"
+                            VerticalAlignment="Center"
+                            Background="#2A384A"
+                            Opacity="0.9" />
+
+                    <Border Style="{StaticResource MonitorChromeAccentBadgeStyle}">
+                        <TextBlock x:Name="TxtChromeScreenLabel"
+                                   VerticalAlignment="Center"
+                                   FontSize="12.5"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentGreenBrush}"
+                                   Text="Экран 2" />
+                    </Border>
+
+                    <Border Margin="8,0,0,0"
+                            Style="{StaticResource MonitorChromeBadgeStyle}">
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <TextBlock Margin="0,0,8,0"
+                                       VerticalAlignment="Center"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource AccentTealBrush}"
+                                       Text="●" />
+                            <TextBlock x:Name="TxtSessionStatus"
+                                       VerticalAlignment="Center"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       Text="СЕССИЯ НЕАКТИВНА" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="PreviewBadge"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource MonitorChromeWarningBadgeStyle}"
+                            Visibility="Collapsed">
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="#FFE2A8"
+                                   Text="PREVIEW" />
                     </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock x:Name="TxtPhaseStatus" Margin="0,0,14,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="Ожидание" />
-                    <Button Width="34"
-                            Height="24"
+                    <Border Margin="0,0,14,0"
+                            Style="{StaticResource MonitorChromeBadgeStyle}">
+                        <TextBlock x:Name="TxtPhaseStatus"
+                                   VerticalAlignment="Center"
+                                   FontSize="12.5"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Text="Ожидание" />
+                    </Border>
+                    <Button Width="28"
+                            Height="28"
                             Margin="0,0,8,0"
-                            Style="{StaticResource NavButtonStyle}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TopChromeIconButtonStyle}"
                             ToolTip="Сделать скриншот"
                             Click="BtnTakeScreenshot_Click">
-                        <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE722;" />
+                        <TextBlock FontFamily="Segoe MDL2 Assets"
+                                   FontSize="11"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="&#xE114;" />
                     </Button>
-                    <Button Width="34" Height="24" Style="{StaticResource NavButtonStyle}" Click="BtnClose_Click">
-                        <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE8BB;" />
+                    <Button Width="34"
+                            Height="30"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource WindowControlCloseButtonStyle}"
+                            Click="BtnClose_Click">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="11" Text="&#xE8BB;" />
                     </Button>
                 </StackPanel>
             </Grid>
@@ -101,22 +424,22 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="186" />
+                <ColumnDefinition Width="168" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Background="#262523" BorderBrush="#2E3138" BorderThickness="0,0,1,0">
-                <Grid Margin="12">
+            <Border Grid.Column="0" Background="{StaticResource ShellRailGradientBrush}" BorderBrush="#1B2635" BorderThickness="0,0,1,0">
+                <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <Border Padding="12" Background="#1E2025" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14">
+                    <Border Style="{StaticResource MonitorRailCardStyle}">
                         <StackPanel>
                             <TextBlock Text="ТЕКУЩИЙ БАНК" Style="{StaticResource LabelTextStyle}" />
-                            <TextBlock x:Name="TxtSidebarCurrentBank" Margin="0,8,0,0" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" />
+                            <TextBlock x:Name="TxtSidebarCurrentBank" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" />
                         </StackPanel>
                     </Border>
                     <TextBlock Grid.Row="1" Margin="4,16,0,10" FontSize="11" FontWeight="SemiBold" Foreground="#676C79" Text="МОНИТОР 2" />
@@ -133,10 +456,22 @@
                                 <TextBlock Margin="10,0,0,0" Text="Эфир" />
                             </StackPanel>
                         </Button>
+                        <Button x:Name="BtnTabBroadcast" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabBroadcast_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource SecondaryTextBrush}" Text="&#xE7F4;" />
+                                <TextBlock Margin="10,0,0,0" Text="Экраны" />
+                            </StackPanel>
+                        </Button>
                         <Button x:Name="BtnTabAnalytics" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabAnalytics_Click">
                             <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe UI Symbol" Foreground="{DynamicResource SecondaryTextBrush}" Text="⚖" />
+                                <TextBlock Margin="10,0,0,0" Text="Голосование" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="BtnTabStudioStats" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabStudioStats_Click" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource SecondaryTextBrush}" Text="&#xE9D2;" />
-                                <TextBlock Margin="10,0,0,0" Text="Аналитика" />
+                                <TextBlock Margin="10,0,0,0" Text="Студ. статистика" />
                             </StackPanel>
                         </Button>
                         <Button x:Name="BtnTabPlayers" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabPlayers_Click">
@@ -151,6 +486,12 @@
                                 <TextBlock Margin="10,0,0,0" Text="Подготовка" />
                             </StackPanel>
                         </Button>
+                        <Button x:Name="BtnTabHost" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabHost_Click" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource SecondaryTextBrush}" Text="&#xE77B;" />
+                                <TextBlock Margin="10,0,0,0" Text="Ведущий" />
+                            </StackPanel>
+                        </Button>
                         <Button x:Name="BtnTabSettings" Margin="0,0,0,8" HorizontalContentAlignment="Left" Style="{StaticResource NavButtonStyle}" Click="BtnTabSettings_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource SecondaryTextBrush}" Text="&#xE713;" />
@@ -158,19 +499,19 @@
                             </StackPanel>
                         </Button>
                     </StackPanel>
-                    <Border Grid.Row="3" Padding="10,8" Background="#1E2025" BorderBrush="#31353D" BorderThickness="1" CornerRadius="12">
-                        <TextBlock x:Name="TxtFooterHint" Foreground="{DynamicResource SecondaryTextBrush}" Text="Read-only окно сценарной сводки" />
+                    <Border Grid.Row="3" Style="{StaticResource MonitorInsetCardStyle}" Padding="10,8">
+                        <TextBlock x:Name="TxtFooterHint" Foreground="{DynamicResource SecondaryTextBrush}" Text="Read-only окно голосования" />
                     </Border>
                 </Grid>
             </Border>
 
-            <Grid Grid.Column="1" Margin="18,16,18,16">
+            <Grid Grid.Column="1" Margin="16,14,16,14">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <Border Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16" Padding="18,12">
+                <Border x:Name="ContentHeaderCard" Style="{StaticResource MonitorAccentCardStyle}" Padding="16,11">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -178,7 +519,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock x:Name="TxtSectionTitle" FontSize="18" FontWeight="Bold" Text="Обзор" />
-                            <TextBlock x:Name="TxtSectionSubtitle" Margin="0,4,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="Сводка раунда, состава и вопроса" />
+                            <TextBlock x:Name="TxtSectionSubtitle" Margin="0,4,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="Матрица голосов, прогноз и выбывание текущего раунда" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Style="{StaticResource LabelTextStyle}" Text="РАУНД" />
@@ -189,7 +530,7 @@
                     </Grid>
                 </Border>
 
-                <Grid Grid.Row="1" Margin="0,16,0,0" x:Name="ContentHost">
+                <Grid Grid.Row="1" Margin="0,14,0,0" x:Name="ContentHost">
                     <Grid x:Name="OverviewView">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
@@ -201,32 +542,32 @@
                             <ColumnDefinition Width="182" />
                         </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0" Margin="0,0,14,0" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="12">
+                        <Border Grid.Column="0" Margin="0,0,12,0" Style="{StaticResource MonitorCardStyle}" Padding="12">
                             <StackPanel>
                                 <TextBlock HorizontalAlignment="Center" Text="ЦЕПОЧКА" Style="{StaticResource LabelTextStyle}" />
                                 <StackPanel x:Name="OverviewChainPanel" Margin="0,12,0,0" />
-                                <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center" Text="ТАЙМЕР" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Margin="0,14,0,0" HorizontalAlignment="Center" Text="ТАЙМЕР" Style="{StaticResource LabelTextStyle}" />
                                 <TextBlock x:Name="TxtOverviewTimer" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0:00" />
-                                <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center" Text="БАНК РАУНДА" Style="{StaticResource LabelTextStyle}" />
+                                <TextBlock Margin="0,14,0,0" HorizontalAlignment="Center" Text="БАНК РАУНДА" Style="{StaticResource LabelTextStyle}" />
                                 <TextBlock x:Name="TxtOverviewRoundBankValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" />
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Column="1" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="12">
+                        <Border Grid.Column="1" Style="{StaticResource MonitorCardStyle}" Padding="12">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <Border Padding="16" Background="#171B26" BorderBrush="#2E323B" BorderThickness="1" CornerRadius="18">
+                                <Border Style="{StaticResource MonitorInsetCardStyle}" Padding="14">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="ВОПРОС К" Style="{StaticResource LabelTextStyle}" />
                                             <TextBlock x:Name="TxtOverviewCurrentPlayer" Margin="10,0,0,0" FontSize="20" FontWeight="Bold" Text="—" />
                                         </StackPanel>
                                         <TextBlock x:Name="TxtOverviewQuestion" Margin="0,16,0,0" FontSize="19" TextWrapping="Wrap" Text="Вопрос появится здесь" />
-                                        <Border Margin="0,14,0,0" Padding="12,8" HorizontalAlignment="Left" Background="#184638" BorderBrush="#2C8B6B" BorderThickness="1" CornerRadius="10">
+                                        <Border Margin="0,14,0,0" Padding="12,8" HorizontalAlignment="Left" Background="#12352E" BorderBrush="#2C8B6B" BorderThickness="1" CornerRadius="12">
                                             <TextBlock x:Name="TxtOverviewAnswer" FontWeight="Bold" Foreground="#D6FFF3" Text="ОТВЕТ: —" />
                                         </Border>
                                     </StackPanel>
@@ -247,7 +588,7 @@
                                     <TextBlock Grid.Column="4" HorizontalAlignment="Center" Text="%" Style="{StaticResource LabelTextStyle}" />
                                     <TextBlock Grid.Column="5" HorizontalAlignment="Right" Text="ПРОГНОЗ" Style="{StaticResource LabelTextStyle}" />
                                 </Grid>
-                                <Border Grid.Row="2" Margin="0,10,0,0" Background="#151820" BorderBrush="#2E323B" BorderThickness="1" CornerRadius="14">
+                                <Border Grid.Row="2" Margin="0,10,0,0" Style="{StaticResource MonitorInsetCardStyle}" Padding="0">
                                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                                         <ItemsControl x:Name="OverviewStatsItemsControl" ItemTemplate="{StaticResource RoundStatsRowTemplate}" />
                                     </ScrollViewer>
@@ -255,120 +596,407 @@
                             </Grid>
                         </Border>
 
-                        <Border Grid.Column="2" Margin="14,0,0,0" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="12">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock x:Name="TxtOverviewRoundIndicator" Foreground="{DynamicResource AccentBlueBrush}" FontWeight="Bold" Text="R0" />
-                                    <TextBlock x:Name="TxtOverviewQuestionProgress" Margin="10,0,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="0/0" />
-                                </StackPanel>
-                                <TextBlock Margin="0,8,0,0" HorizontalAlignment="Right" Text="РАУНДЫ" Style="{StaticResource LabelTextStyle}" />
-                                <StackPanel x:Name="OverviewRoundsPanel" Margin="0,12,0,0" />
-                                <Border Margin="0,16,0,0" Padding="12" Background="#171A20" BorderBrush="#2E323B" BorderThickness="1" CornerRadius="14">
-                                    <StackPanel>
-                                        <TextBlock HorizontalAlignment="Center" Text="СИЛЬНОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock x:Name="TxtOverviewStrongestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="—" />
-                                    </StackPanel>
-                                </Border>
-                                <Border Margin="0,12,0,0" Padding="12" Background="#171A20" BorderBrush="#2E323B" BorderThickness="1" CornerRadius="14">
-                                    <StackPanel>
-                                        <TextBlock HorizontalAlignment="Center" Text="СЛАБОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock x:Name="TxtOverviewWeakestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="—" />
-                                    </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </Border>
+                        <Grid Grid.Column="2" Margin="12,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
-                        <UniformGrid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,16,0,0" Columns="5">
-                            <Border Margin="0,0,12,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="ВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewCorrectTotal" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
-                            <Border Margin="0,0,12,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="НЕВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewWrongTotal" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0" /></StackPanel></Border>
-                            <Border Margin="0,0,12,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="ЦБ РАУНДА" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewSavedRoundValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
-                            <Border Margin="0,0,12,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="ОБЩИЙ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewTotalBankMetricValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
-                            <Border Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="В ЦЕПИ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewChainMetricValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
-                        </UniformGrid>
-                    </Grid>
-
-                    <ScrollViewer x:Name="LiveView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                        <StackPanel>
-                            <Border Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="16">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="ХОД ИГРОКА" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock x:Name="TxtLiveCurrentPlayer" Margin="12,0,0,0" FontSize="22" FontWeight="Bold" Text="—" />
-                                    </StackPanel>
-                                    <TextBlock x:Name="TxtLiveRoundInfo" Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="Раунд 0" />
-                                </Grid>
-                            </Border>
-                            <UniformGrid Margin="0,14,0,0" Columns="4">
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveCorrectValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="НЕВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveWrongValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0" /></StackPanel></Border>
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ЦБ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveSavedBankValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
-                                <Border Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="В ЦЕПИ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveCurrentChainValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
-                            </UniformGrid>
-                            <Border Margin="0,14,0,0" Padding="10" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel><TextBlock Text="ИГРАЕМ ЗА" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLivePlayForValue" Margin="0,4,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel>
-                                    <StackPanel Grid.Column="1" HorizontalAlignment="Center"><TextBlock Text="ПРОШЛО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLivePassedValue" Margin="0,4,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel>
-                                    <StackPanel Grid.Column="2" HorizontalAlignment="Right"><TextBlock Text="ИТОГО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveTotalValue" Margin="0,4,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel>
-                                </Grid>
-                            </Border>
-                            <Border Margin="0,14,0,0" Padding="10" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14">
-                                <WrapPanel x:Name="LiveChainPanel" />
-                            </Border>
-                            <Border Margin="0,14,0,0" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="12">
+                            <Border Style="{StaticResource MonitorCardStyle}" Padding="12">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="58" />
-                                            <ColumnDefinition Width="58" />
-                                            <ColumnDefinition Width="72" />
-                                            <ColumnDefinition Width="72" />
-                                            <ColumnDefinition Width="140" />
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Text="СТАТИСТИКА РАУНДА" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock Grid.Column="1" HorizontalAlignment="Center" Text="✓" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock Grid.Column="2" HorizontalAlignment="Center" Text="✗" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock Grid.Column="3" HorizontalAlignment="Center" Text="₽" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock Grid.Column="4" HorizontalAlignment="Center" Text="%" Style="{StaticResource LabelTextStyle}" />
-                                        <TextBlock Grid.Column="5" HorizontalAlignment="Right" Text="Σ" Style="{StaticResource LabelTextStyle}" />
-                                    </Grid>
-                                    <ItemsControl Grid.Row="1" Margin="0,10,0,0" x:Name="LiveStatsItemsControl" ItemTemplate="{StaticResource RoundStatsRowTemplate}" />
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock x:Name="TxtOverviewRoundIndicator" Foreground="{DynamicResource AccentBlueBrush}" FontWeight="Bold" Text="R0" />
+                                            <TextBlock x:Name="TxtOverviewQuestionProgress" Margin="10,0,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="0/0" />
+                                        </StackPanel>
+                                        <TextBlock Margin="0,8,0,0" HorizontalAlignment="Right" Text="РАУНДЫ" Style="{StaticResource LabelTextStyle}" />
+                                    </StackPanel>
+                                    <UniformGrid x:Name="OverviewRoundsPanel" Grid.Row="1" Margin="0,12,0,0" Rows="7" />
                                 </Grid>
                             </Border>
-                            <Border Margin="0,14,0,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18">
+                            <Border Grid.Row="1" Margin="0,12,0,0" Style="{StaticResource MonitorInsetCardStyle}">
                                 <StackPanel>
-                                    <TextBlock Text="СУФЛЁР" Style="{StaticResource LabelTextStyle}" />
-                                    <TextBlock x:Name="TxtTeleprompterStatus" Margin="0,10,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="СУФЛЁР — ВЫКЛ" />
-                                    <Button Margin="0,12,0,0" IsEnabled="False" Style="{StaticResource AccentButton}" Content="▶ ОТПРАВИТЬ ТЕКСТ" />
+                                    <TextBlock HorizontalAlignment="Center" Text="СИЛЬНОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock x:Name="TxtOverviewStrongestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="—" />
                                 </StackPanel>
                             </Border>
-                        </StackPanel>
-                    </ScrollViewer>
+                            <Border Grid.Row="2" Margin="0,10,0,0" Style="{StaticResource MonitorInsetCardStyle}">
+                                <StackPanel>
+                                    <TextBlock HorizontalAlignment="Center" Text="СЛАБОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock x:Name="TxtOverviewWeakestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="—" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <UniformGrid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,16,0,0" Columns="5">
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock Text="ВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewCorrectTotal" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock Text="НЕВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewWrongTotal" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock Text="ЦБ РАУНДА" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewSavedRoundValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock Text="ОБЩИЙ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewTotalBankMetricValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
+                            <Border Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock Text="В ЦЕПИ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtOverviewChainMetricValue" Margin="0,8,0,0" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
+                        </UniformGrid>
+                    </Grid>
+
+                    <Grid x:Name="LiveView" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Style="{StaticResource MonitorCardStyle}" Padding="13,10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="ХОД ИГРОКА" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock x:Name="TxtLiveCurrentPlayer" Margin="10,0,0,0" FontSize="19" FontWeight="Bold" Text="—" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtLiveRoundInfo"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   Text="Раунд 0" />
+                                        <Border Margin="10,0,0,0"
+                                                Padding="9,4"
+                                                VerticalAlignment="Center"
+                                                Background="#151D2A"
+                                                BorderBrush="#202C3C"
+                                                BorderThickness="1"
+                                                CornerRadius="11">
+                                            <TextBlock x:Name="TxtTeleprompterStatus"
+                                                       HorizontalAlignment="Center"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                       Text="СУФЛЁР — ВЫКЛ" />
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Grid.Row="1" Margin="0,7,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="224" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="ВОПРОС" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock x:Name="TxtLiveQuestion"
+                                                   Margin="0,4,0,0"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   Text="Вопрос появится здесь"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1"
+                                            Padding="10,8"
+                                            Background="#131B27"
+                                            BorderBrush="#202C3C"
+                                            BorderThickness="1"
+                                            CornerRadius="12">
+                                        <StackPanel>
+                                            <TextBlock Text="ОТВЕТ" Style="{StaticResource LabelTextStyle}" />
+                                            <TextBlock x:Name="TxtLiveAnswer"
+                                                       Margin="0,4,0,0"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource AccentGoldBrush}"
+                                                       Text="—"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <UniformGrid Grid.Row="1" Margin="0,8,0,0" Columns="4">
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveCorrectValue" Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="НЕВЕРНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveWrongValue" Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ЦБ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveSavedBankValue" Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
+                            <Border Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="В ЦЕПИ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveCurrentChainValue" Margin="0,6,0,0" HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel></Border>
+                        </UniformGrid>
+
+                        <Border Grid.Row="2" Margin="0,8,0,0" Style="{StaticResource MonitorCardStyle}" Padding="10,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="ИГРАЕМ ЗА" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLivePlayForValue" Margin="0,3,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center"><TextBlock Text="ПРОШЛО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLivePassedValue" Margin="0,3,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" /></StackPanel>
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Right"><TextBlock Text="ИТОГО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtLiveTotalValue" Margin="0,3,0,0" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" /></StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="3" Margin="0,6,0,0" Style="{StaticResource MonitorCardStyle}" Padding="9,6">
+                            <StackPanel>
+                                <TextBlock Text="ЦЕПОЧКА" Style="{StaticResource LabelTextStyle}" />
+                                <WrapPanel x:Name="LiveChainPanel" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="LiveStatsSection" Grid.Row="4" Margin="0,6,0,0" Style="{StaticResource MonitorCardStyle}" Padding="8" MinHeight="364">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="52" />
+                                        <ColumnDefinition Width="52" />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="52" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="СТАТИСТИКА РАУНДА" Style="{StaticResource LabelTextStyle}" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1"
+                                            Margin="12,0,8,0"
+                                            Padding="7,3"
+                                            VerticalAlignment="Center"
+                                            Background="#14251F"
+                                            BorderBrush="#24483D"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource AccentTealBrush}" />
+                                            <TextBlock x:Name="TxtLiveStrongestValue"
+                                                       Margin="7,0,0,0"
+                                                       MaxWidth="124"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource AccentTealBrush}"
+                                                       Text="—"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2"
+                                            Margin="0,0,12,0"
+                                            Padding="7,3"
+                                            VerticalAlignment="Center"
+                                            Background="#2B171B"
+                                            BorderBrush="#6A3037"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource AccentRedBrush}" />
+                                            <TextBlock x:Name="TxtLiveWeakestValue"
+                                                       Margin="7,0,0,0"
+                                                       MaxWidth="124"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource AccentRedBrush}"
+                                                       Text="—"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" HorizontalAlignment="Center" Text="✓" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="4" HorizontalAlignment="Center" Text="✗" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="5" HorizontalAlignment="Center" Text="₽" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="6" HorizontalAlignment="Center" Text="Σ" Style="{StaticResource LabelTextStyle}" />
+                                </Grid>
+                                <ItemsControl Grid.Row="1"
+                                              Margin="0,4,0,0"
+                                              VerticalAlignment="Top"
+                                              x:Name="LiveStatsItemsControl"
+                                              ItemTemplate="{StaticResource LiveRoundStatsRowTemplate}" />
+                            </Grid>
+                        </Border>
+
+                        <Grid x:Name="LiveDuelPanel" Grid.Row="4" Margin="0,10,0,0" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock HorizontalAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="ФИНАЛЬНАЯ ДУЭЛЬ" />
+                            <Grid Grid.Row="1" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="250" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="LiveFinalistOneBorder" Margin="0,0,14,0" Style="{StaticResource MonitorCardStyle}" Padding="18,16">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtLiveFinalistOne" FontSize="20" FontWeight="Bold" Text="ФИНАЛИСТ 1" />
+                                        <TextBlock x:Name="TxtLiveFinalScoreOne" Margin="0,14,0,0" FontSize="42" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="0" />
+                                        <TextBlock x:Name="TxtLiveFinalAnsweredOne" Margin="0,6,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="0 ответов" />
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="0,14,0,0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TxtLiveDuelSeries"
+                                               HorizontalAlignment="Center"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                               Text="Серия 1" />
+                                    <Border x:Name="LiveSuddenDeathBadge"
+                                            Margin="0,12,0,0"
+                                            Padding="10,6"
+                                            Background="#3F2B1717"
+                                            BorderBrush="#7A383D"
+                                            BorderThickness="1"
+                                            CornerRadius="12"
+                                            Visibility="Collapsed">
+                                        <TextBlock HorizontalAlignment="Center"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource AccentRedBrush}"
+                                                   Text="ВНЕЗАПНАЯ СМЕРТЬ" />
+                                    </Border>
+                                    <TextBlock x:Name="TxtLiveDuelCurrentPlayer"
+                                               Margin="0,14,0,0"
+                                               HorizontalAlignment="Center"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Text="Ход: —"
+                                               TextAlignment="Center" />
+                                </StackPanel>
+                                <Border x:Name="LiveFinalistTwoBorder" Grid.Column="2" Margin="14,0,0,0" Style="{StaticResource MonitorCardStyle}" Padding="18,16">
+                                    <StackPanel HorizontalAlignment="Right">
+                                        <TextBlock x:Name="TxtLiveFinalistTwo" HorizontalAlignment="Right" FontSize="20" FontWeight="Bold" Text="ФИНАЛИСТ 2" />
+                                        <TextBlock x:Name="TxtLiveFinalScoreTwo" Margin="0,14,0,0" HorizontalAlignment="Right" FontSize="42" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="0" />
+                                        <TextBlock x:Name="TxtLiveFinalAnsweredTwo" Margin="0,6,0,0" HorizontalAlignment="Right" Foreground="{DynamicResource SecondaryTextBrush}" Text="0 ответов" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <Border x:Name="LiveStateOverlay"
+                                Grid.RowSpan="5"
+                                Panel.ZIndex="20"
+                                Background="#C10B1119"
+                                BorderBrush="#223043"
+                                BorderThickness="1"
+                                CornerRadius="24"
+                                Visibility="Collapsed">
+                            <Grid>
+                                <Border Width="420"
+                                        Padding="24,22"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#E5111824"
+                                        BorderBrush="#2C3C55"
+                                        BorderThickness="1"
+                                        CornerRadius="20">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtLiveStateEmoji"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="38"
+                                                   Text="⏸" />
+                                        <TextBlock x:Name="TxtLiveStateName"
+                                                   Margin="0,10,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="24"
+                                                   FontWeight="Bold"
+                                                   Text="Пауза" />
+                                        <TextBlock x:Name="TxtLiveStateDetails"
+                                                   Margin="0,10,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   Text="Игра временно вне активной фазы."
+                                                   TextAlignment="Center"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Grid x:Name="BroadcastView" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Style="{StaticResource MonitorCardStyle}"
+                                Padding="10"
+                                Margin="0,0,0,12">
+                            <WrapPanel>
+                                <Button x:Name="BtnScreenLayoutHost"
+                                        Margin="0,0,8,0"
+                                        Padding="16,8"
+                                        Style="{StaticResource SmallPillButton}"
+                                        Click="BtnScreenLayoutHost_Click"
+                                        Content="Ведущий" />
+                                <Button x:Name="BtnScreenLayoutStudio"
+                                        Margin="0,0,8,0"
+                                        Padding="16,8"
+                                        Style="{StaticResource SmallPillButton}"
+                                        Click="BtnScreenLayoutStudio_Click"
+                                        Content="Статистика" />
+                                <Button x:Name="BtnScreenLayoutDouble"
+                                        Margin="12,0,0,0"
+                                        Padding="16,8"
+                                        Style="{StaticResource SmallPillButton}"
+                                        Click="BtnScreenLayoutDouble_Click"
+                                        Content="2 в кадре" />
+                            </WrapPanel>
+                        </Border>
+
+                        <Grid Grid.Row="1">
+                            <Border x:Name="SingleHostPanel"
+                                    Style="{StaticResource MonitorCardStyle}"
+                                    Padding="0"
+                                    Visibility="Collapsed">
+                                <local:HostMirrorView x:Name="HostMirrorSingle" />
+                            </Border>
+
+                            <Border x:Name="SingleStudioPanel"
+                                    Style="{StaticResource MonitorCardStyle}"
+                                    Padding="0"
+                                    Visibility="Collapsed">
+                                <local:StudioStatsMirrorView x:Name="StudioMirrorSingle" />
+                            </Border>
+
+                            <Grid x:Name="DoubleScreenPanel" Visibility="Collapsed">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border x:Name="DoubleSlot1"
+                                        Grid.Column="0"
+                                        Margin="0,0,8,0"
+                                        Style="{StaticResource MonitorCardStyle}"
+                                        Padding="0">
+                                    <local:HostMirrorView x:Name="HostMirrorDouble" />
+                                </Border>
+
+                                <Border x:Name="DoubleSlot2"
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Style="{StaticResource MonitorCardStyle}"
+                                        Padding="0">
+                                    <local:StudioStatsMirrorView x:Name="StudioMirrorDouble" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
 
                     <ScrollViewer x:Name="AnalyticsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <UniformGrid Columns="4">
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="РАУНД" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsRoundValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" Text="R0" /></StackPanel></Border>
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ЦБ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsGoalBankValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="50 000" /></StackPanel></Border>
-                                <Border Margin="0,0,12,0" Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="СИЛЬНОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsStrongestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="—" /></StackPanel></Border>
-                                <Border Padding="12" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="14"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ВРЕМЯ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsTimerValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0:00" /></StackPanel></Border>
+                                <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="РАУНД" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsRoundValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" Text="R0" /></StackPanel></Border>
+                                <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ЦБ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsGoalBankValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="50 000" /></StackPanel></Border>
+                                <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="СИЛЬНОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsStrongestValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="—" /></StackPanel></Border>
+                                <Border Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ВРЕМЯ" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtAnalyticsTimerValue" Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="0:00" /></StackPanel></Border>
                             </UniformGrid>
                             <WrapPanel x:Name="AnalyticsRoundChipsPanel" Margin="0,14,0,0" />
                             <TextBlock x:Name="TxtAnalyticsPredictionReason" Margin="0,14,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="Прогноз появится после завершения раунда." />
-                            <Border Margin="0,14,0,0" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="12">
+                            <Border Margin="0,12,0,0" Style="{StaticResource MonitorCardStyle}" Padding="12">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
@@ -396,12 +1024,61 @@
                         </StackPanel>
                     </ScrollViewer>
 
+                    <Grid x:Name="StudioStatsView" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <UniformGrid Columns="4">
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="РАУНД" Style="{StaticResource LabelTextStyle}" /><TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentBlueBrush}" Text="{Binding Text, ElementName=TxtAnalyticsRoundValue}" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ЦБ БАНК" Style="{StaticResource LabelTextStyle}" /><TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Text="{Binding Text, ElementName=TxtAnalyticsGoalBankValue}" /></StackPanel></Border>
+                            <Border Margin="0,0,10,0" Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="СИЛЬНОЕ ЗВЕНО" Style="{StaticResource LabelTextStyle}" /><TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="{Binding Text, ElementName=TxtAnalyticsStrongestValue}" /></StackPanel></Border>
+                            <Border Style="{StaticResource MonitorMetricCardStyle}"><StackPanel><TextBlock HorizontalAlignment="Center" Text="ВРЕМЯ" Style="{StaticResource LabelTextStyle}" /><TextBlock Margin="0,8,0,0" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentRedBrush}" Text="{Binding Text, ElementName=TxtAnalyticsTimerValue}" /></StackPanel></Border>
+                        </UniformGrid>
+                        <Border Grid.Row="1" Margin="0,14,0,0" Style="{StaticResource MonitorCardStyle}" Padding="16,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Text="{Binding Text, ElementName=TxtAnalyticsPredictionReason}" />
+                                <TextBlock Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource AccentTealBrush}" Text="{Binding Text, ElementName=TxtPlayersSummary}" />
+                            </Grid>
+                        </Border>
+                        <Border Grid.Row="2" Margin="0,14,0,0" Style="{StaticResource MonitorCardStyle}" Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="58" />
+                                        <ColumnDefinition Width="58" />
+                                        <ColumnDefinition Width="72" />
+                                        <ColumnDefinition Width="72" />
+                                        <ColumnDefinition Width="140" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="СТУДИЙНАЯ ТАБЛИЦА" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Center" Text="ВЕРНО" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="2" HorizontalAlignment="Center" Text="НЕВЕРНО" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="3" HorizontalAlignment="Center" Text="БАНК" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="4" HorizontalAlignment="Center" Text="% ВЕРНЫХ" Style="{StaticResource LabelTextStyle}" />
+                                    <TextBlock Grid.Column="5" HorizontalAlignment="Right" Text="ПРОГНОЗ" Style="{StaticResource LabelTextStyle}" />
+                                </Grid>
+                                <ItemsControl Grid.Row="1" Margin="0,10,0,0" ItemsSource="{Binding ItemsSource, ElementName=AnalyticsItemsControl}" ItemTemplate="{StaticResource RoundStatsRowTemplate}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
                     <Grid x:Name="PlayersView" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        <Border Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="16">
+                        <Border Style="{StaticResource MonitorCardStyle}" Padding="16,14">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -411,14 +1088,21 @@
                                 <TextBlock x:Name="TxtPlayersSummary" Grid.Column="1" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="Активных: 0  Выбыло: 0" />
                             </Grid>
                         </Border>
-                        <ScrollViewer Grid.Row="1" Margin="0,14,0,0" VerticalScrollBarVisibility="Auto">
-                            <ItemsControl x:Name="PlayersItemsControl" ItemTemplate="{StaticResource PlayerCardTemplate}" />
-                        </ScrollViewer>
+                        <ItemsControl Grid.Row="1"
+                                      Margin="0,14,0,0"
+                                      x:Name="PlayersItemsControl"
+                                      ItemTemplate="{StaticResource PlayerCardTemplate}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
                     </Grid>
 
                     <ScrollViewer x:Name="PreGameView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
-                            <Border Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="18" Padding="16">
+                            <Border Style="{StaticResource MonitorCardStyle}" Padding="16,14">
                                 <TextBlock Text="СТУДИЙНОЕ ВСТУПЛЕНИЕ" Style="{StaticResource SectionTitleTextStyle}" />
                             </Border>
                             <StackPanel x:Name="PreGameStepsPanel" Margin="0,14,0,0" />
@@ -426,39 +1110,113 @@
                         </StackPanel>
                     </ScrollViewer>
 
-                    <ScrollViewer x:Name="SettingsView" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-                        <StackPanel Width="520" HorizontalAlignment="Center">
-                            <TextBlock HorizontalAlignment="Center" FontSize="18" FontWeight="Bold" Text="НАСТРОЙКИ" />
-                            <TextBlock Margin="0,18,0,0" Text="ПРЕСЕТ ИГРЫ" Style="{StaticResource LabelTextStyle}" />
-                            <Border Margin="0,8,0,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16">
-                                <TextBlock x:Name="TxtSettingsPresetSummary" Foreground="{DynamicResource SecondaryTextBrush}" Text="Раундов: 7   Игроков: 8   Таймер: 2:30&#10;1k – 2k – 5k – 10k – 20k – 30k – 40k – 50k" />
-                            </Border>
-                            <TextBlock Margin="0,18,0,0" Text="ЯЗЫК" Style="{StaticResource LabelTextStyle}" />
-                            <UniformGrid Margin="0,8,0,0" Columns="2">
-                                <Button Margin="0,0,10,0" Style="{StaticResource SmallPillButtonActive}" IsEnabled="False" Content="RU" />
-                                <Button Style="{StaticResource SmallPillButton}" IsEnabled="False" Content="EN" />
-                            </UniformGrid>
-                            <TextBlock Margin="0,18,0,0" Text="РЕЖИМ ГОЛОСОВАНИЯ" Style="{StaticResource LabelTextStyle}" />
-                            <UniformGrid Margin="0,8,0,0" Columns="2">
-                                <Button Margin="0,0,10,0" Style="{StaticResource SmallPillButtonActive}" IsEnabled="False" Content="Экспресс" />
-                                <Button Style="{StaticResource SmallPillButton}" IsEnabled="False" Content="Полный" />
-                            </UniformGrid>
-                            <TextBlock Margin="0,18,0,0" Text="WEB-ПУЛЬТ" Style="{StaticResource LabelTextStyle}" />
-                            <Border Margin="0,8,0,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16">
-                                <StackPanel>
-                                    <TextBlock x:Name="TxtSettingsRemoteStatus" FontSize="18" FontWeight="SemiBold" Text="Не запущен" />
-                                    <TextBlock x:Name="TxtSettingsRemoteUrl" Margin="0,10,0,0" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Text="Не запущен" />
-                                    <TextBlock x:Name="TxtSettingsRemoteHint" Margin="0,10,0,0" Visibility="Collapsed" Foreground="{DynamicResource AccentRedBrush}" TextWrapping="Wrap" Text="С планшета: сервер открыт только на localhost." />
-                                </StackPanel>
-                            </Border>
-                            <UniformGrid Margin="0,18,0,0" Columns="2">
-                                <Border Margin="0,0,10,0" Padding="14" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><StackPanel><TextBlock Text="РЕЖИМ ОКНА" Style="{StaticResource LabelTextStyle}" /><TextBlock x:Name="TxtSettingsMonitorMode" Margin="0,8,0,0" FontSize="18" FontWeight="Bold" Text="Экран 2" /></StackPanel></Border>
-                                <Border Padding="10" Background="#23262C" BorderBrush="#31353D" BorderThickness="1" CornerRadius="16"><Image x:Name="SidePanelQrImage" Width="180" Height="180" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="NearestNeighbor" /></Border>
-                            </UniformGrid>
-                            <Button x:Name="BtnSettingsOpenRemoteAccess" Margin="0,18,0,0" IsEnabled="False" Style="{StaticResource AccentButton}" Content="ОТКРЫТЬ ДОСТУП ПО СЕТИ" />
-                            <TextBlock Margin="0,8,0,0" Foreground="{DynamicResource SecondaryTextBrush}" Text="Сетевые и real settings управляются из OperatorPanel." />
+                    <Grid x:Name="HostView" Visibility="Collapsed">
+                        <local:HostMirrorView x:Name="HostMirror" />
+                    </Grid>
+
+                    <Grid x:Name="SettingsView" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock FontSize="17" FontWeight="Bold" Text="НАСТРОЙКИ" />
+
+                        <Grid Grid.Row="1" Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.1*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Text="ПРЕСЕТ ИГРЫ" Style="{StaticResource LabelTextStyle}" />
+                                <Border Margin="0,8,0,0" Style="{StaticResource MonitorCardStyle}" Padding="14,12">
+                                    <TextBlock x:Name="TxtSettingsPresetSummary" Foreground="{DynamicResource SecondaryTextBrush}" Text="Раундов: 7   Игроков: 8   Таймер: 2:30&#10;1k – 2k – 5k – 10k – 20k – 30k – 40k – 50k" />
+                                </Border>
+                                <ComboBox x:Name="CmbPresets"
+                                          Margin="0,12,0,0"
+                                          DisplayMemberPath="Name"
+                                          SelectedValuePath="Id"
+                                          Style="{StaticResource CompactDarkComboBoxStyle}"
+                                          Tag="выбрать пресет"
+                                          MinHeight="38"
+                                          SelectionChanged="CmbPresets_SelectionChanged" />
+                                <Button x:Name="BtnApplyPreset"
+                                        Margin="0,12,0,0"
+                                        MinHeight="40"
+                                        Style="{StaticResource TealAccentButton}"
+                                        Content="ПРИМЕНИТЬ ПРЕСЕТ"
+                                        Click="BtnApplyPreset_Click" />
+
+                                <TextBlock Margin="0,18,0,0" Text="ЯЗЫК" Style="{StaticResource LabelTextStyle}" />
+                                <UniformGrid Margin="0,8,0,0" Columns="2">
+                                    <Button Margin="0,0,10,0" Style="{StaticResource SmallPillButtonActive}" IsEnabled="False" Content="RU" />
+                                    <Button Style="{StaticResource SmallPillButton}" IsEnabled="False" Content="EN" />
+                                </UniformGrid>
+
+                                <TextBlock Margin="0,18,0,0" Text="PIN-КОД ПУЛЬТА" Style="{StaticResource LabelTextStyle}" />
+                                <DockPanel Margin="0,8,0,0" LastChildFill="False">
+                                    <TextBox x:Name="TxtSettingsPin"
+                                             Width="128"
+                                             Height="40"
+                                             MaxLength="8"
+                                             FontSize="20"
+                                             FontWeight="Bold"
+                                             Text="0000"
+                                             Style="{StaticResource ObsidianTextBoxStyle}"
+                                             TextAlignment="Center"
+                                             Padding="12,8" />
+                                    <Button x:Name="BtnApplyPin"
+                                            Width="40"
+                                            Height="40"
+                                            Margin="8,0,0,0"
+                                            Style="{StaticResource TealAccentButton}"
+                                            Content="✓"
+                                            Click="BtnApplyPin_Click" />
+                                </DockPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="WEB-ПУЛЬТ" Style="{StaticResource LabelTextStyle}" />
+                                <Border Margin="0,8,0,0" Style="{StaticResource MonitorCardStyle}" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtSettingsRemoteStatus" FontSize="18" FontWeight="SemiBold" Text="Не запущен" />
+                                        <TextBlock x:Name="TxtSettingsRemoteUrl" Margin="0,8,0,0" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Text="Не запущен" />
+                                        <TextBlock x:Name="TxtSettingsRemoteHint" Margin="0,8,0,0" Visibility="Collapsed" Foreground="{DynamicResource AccentRedBrush}" TextWrapping="Wrap" Text="Только localhost. Для планшета — кнопка ниже." />
+                                    </StackPanel>
+                                </Border>
+
+                                <UniformGrid Margin="0,18,0,0" Columns="2">
+                                    <Border Margin="0,0,10,0" Style="{StaticResource MonitorCardStyle}" Padding="14,12">
+                                        <StackPanel>
+                                            <TextBlock Text="РЕЖИМ ОКНА" Style="{StaticResource LabelTextStyle}" />
+                                            <TextBlock x:Name="TxtSettingsMonitorMode" Margin="0,8,0,0" FontSize="18" FontWeight="Bold" Text="Экран 2" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource MonitorCardStyle}" Padding="10">
+                                        <Image x:Name="SidePanelQrImage" Width="180" Height="180" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    </Border>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Grid.Row="2" Margin="0,18,0,0">
+                            <TextBlock Text="СЕТЕВОЙ ДОСТУП" Style="{StaticResource LabelTextStyle}" />
+                            <Button x:Name="BtnNetworkAccess"
+                                    Margin="0,8,0,0"
+                                    MinHeight="40"
+                                    Style="{StaticResource TealAccentButton}"
+                                    Content="ОТКРЫТЬ ДОСТУП ПО СЕТИ"
+                                    Click="BtnNetworkAccess_Click" />
+                            <TextBlock x:Name="TxtNetworkAccessHint"
+                                       Margin="0,8,0,0"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"
+                                       Text="Выполнит netsh urlacl от имени администратора — один раз, навсегда." />
                         </StackPanel>
-                    </ScrollViewer>
+                    </Grid>
+
                 </Grid>
             </Grid>
         </Grid>

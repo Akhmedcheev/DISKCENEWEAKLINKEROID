@@ -1,0 +1,136 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="StudioBg">#0C0E12</Color>
+    <Color x:Key="ShellBg">#11161D</Color>
+    <Color x:Key="Panel">#171D25</Color>
+    <Color x:Key="PanelRaised">#202733</Color>
+    <Color x:Key="PanelMuted">#10151C</Color>
+    <Color x:Key="Card">#141922</Color>
+    <Color x:Key="CardBlue">#162334</Color>
+    <Color x:Key="Border">#334153</Color>
+    <Color x:Key="BorderStrong">#4D6482</Color>
+    <Color x:Key="TextPrimary">#F5F7FB</Color>
+    <Color x:Key="TextSecondary">#AEB9C9</Color>
+    <Color x:Key="TextMuted">#7E8B9E</Color>
+    <Color x:Key="AccentBlue">#35A2FF</Color>
+    <Color x:Key="AccentBlueSoft">#2172C5</Color>
+    <Color x:Key="AccentTeal">#3398AF</Color>
+    <Color x:Key="AccentOrange">#D39143</Color>
+    <Color x:Key="AccentGold">#E0AD59</Color>
+    <Color x:Key="AccentRed">#C8585C</Color>
+    <Color x:Key="AccentGreen">#5D8D6F</Color>
+
+    <SolidColorBrush x:Key="StudioBgBrush" Color="{StaticResource StudioBg}" />
+    <SolidColorBrush x:Key="ShellBgBrush" Color="{StaticResource ShellBg}" />
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource Panel}" />
+    <SolidColorBrush x:Key="PanelRaisedBrush" Color="{StaticResource PanelRaised}" />
+    <SolidColorBrush x:Key="PanelMutedBrush" Color="{StaticResource PanelMuted}" />
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource Card}" />
+    <SolidColorBrush x:Key="CardBlueBrush" Color="{StaticResource CardBlue}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource Border}" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrong}" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource TextMuted}" />
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlue}" />
+    <SolidColorBrush x:Key="AccentBlueSoftBrush" Color="{StaticResource AccentBlueSoft}" />
+    <SolidColorBrush x:Key="AccentTealBrush" Color="{StaticResource AccentTeal}" />
+    <SolidColorBrush x:Key="AccentOrangeBrush" Color="{StaticResource AccentOrange}" />
+    <SolidColorBrush x:Key="AccentGoldBrush" Color="{StaticResource AccentGold}" />
+    <SolidColorBrush x:Key="AccentRedBrush" Color="{StaticResource AccentRed}" />
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}" />
+    <SolidColorBrush x:Key="GlassStrokeBrush" Color="#405268" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#223041" />
+    <SolidColorBrush x:Key="GlassHighlightBrush" Color="#2A3747" />
+    <SolidColorBrush x:Key="WindowOverlayBrush" Color="#0B1017" />
+
+    <LinearGradientBrush x:Key="WindowGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#121821" />
+        <GradientStop Offset="0.36" Color="#0E1319" />
+        <GradientStop Offset="0.72" Color="#111722" />
+        <GradientStop Offset="1" Color="#182331" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1F2733" />
+        <GradientStop Offset="0.52" Color="#181E28" />
+        <GradientStop Offset="1" Color="#131821" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PlayBoardGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#16263D" />
+        <GradientStop Offset="0.4" Color="#111722" />
+        <GradientStop Offset="1" Color="#0D1219" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ShellRailGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#121821" />
+        <GradientStop Offset="0.42" Color="#0E131A" />
+        <GradientStop Offset="1" Color="#090D13" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TopChromeGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#1D2733" />
+        <GradientStop Offset="1" Color="#151C25" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPanelBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1F2732" />
+        <GradientStop Offset="1" Color="#171E28" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TealPillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#1F5967" />
+        <GradientStop Offset="1" Color="#2E8AA2" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BluePillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#1C6FCA" />
+        <GradientStop Offset="1" Color="#35A2FF" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GreenPillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#244836" />
+        <GradientStop Offset="1" Color="#376853" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GoldPillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#584220" />
+        <GradientStop Offset="1" Color="#A8732A" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="WarningPillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#5E3E1C" />
+        <GradientStop Offset="1" Color="#C5812C" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerPillBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#652630" />
+        <GradientStop Offset="1" Color="#BE4D59" />
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="SoftShadowEffect"
+                      BlurRadius="28"
+                      ShadowDepth="0"
+                      Opacity="0.24"
+                      Color="#000000" />
+
+    <DropShadowEffect x:Key="FloatingShadowEffect"
+                      BlurRadius="42"
+                      ShadowDepth="10"
+                      Direction="270"
+                      Opacity="0.28"
+                      Color="#000000" />
+
+    <DropShadowEffect x:Key="TealGlowEffect"
+                      BlurRadius="14"
+                      ShadowDepth="0"
+                      Opacity="0.12"
+                      Color="#45B0C9" />
+
+    <DropShadowEffect x:Key="BlueGlowEffect"
+                      BlurRadius="14"
+                      ShadowDepth="0"
+                      Opacity="0.12"
+                      Color="#52B1FF" />
+</ResourceDictionary>

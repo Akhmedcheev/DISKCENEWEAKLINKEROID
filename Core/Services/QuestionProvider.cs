@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 using WeakestLink.Core.Models;
 
 namespace WeakestLink.Core.Services;
@@ -18,14 +19,18 @@ public sealed class QuestionProvider
 
     private readonly HashSet<int> _usedQuestionIds = [];
     private readonly HashSet<int> _usedFinalQuestionIds = [];
+    private readonly string _databasePath;
 
     private List<QuestionData> _questions = [];
     private List<QuestionData> _finalQuestions = [];
+    private string _currentLanguage = "RU";
 
     public QuestionProvider(string? rootPath = null, Random? random = null)
     {
         RootPath = rootPath ?? AppContext.BaseDirectory;
         _random = random ?? Random.Shared;
+        _databasePath = Path.Combine(RootPath, Constants.DatabaseFile);
+        DatabaseService.Initialize(_databasePath);
         Reload();
     }
 
@@ -37,14 +42,10 @@ public sealed class QuestionProvider
 
     public void Reload()
     {
-        _questions = LoadQuestionsFromFile(
-            Path.Combine(RootPath, "questions.json"),
-            BuildDemoRoundQuestions());
-
-        _finalQuestions = LoadQuestionsFromFile(
-            Path.Combine(RootPath, "final_questions.json"),
-            BuildDemoFinalQuestions());
-
+        DatabaseService.Initialize(_databasePath);
+        EnsureQuestionStorage();
+        _questions = LoadQuestions(isFinal: false);
+        _finalQuestions = LoadQuestions(isFinal: true);
         ResetSession();
     }
 
@@ -67,17 +68,18 @@ public sealed class QuestionProvider
             .OrderBy(question => question.Id)
             .ToList();
 
-        Directory.CreateDirectory(RootPath);
-        File.WriteAllText(
-            Path.Combine(RootPath, "questions.json"),
-            JsonSerializer.Serialize(roundQuestions, _writeJsonOptions));
-        File.WriteAllText(
-            Path.Combine(RootPath, "final_questions.json"),
-            JsonSerializer.Serialize(duelQuestions, _writeJsonOptions));
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var transaction = connection.BeginTransaction();
 
-        _questions = roundQuestions;
-        _finalQuestions = duelQuestions;
-        ResetSession();
+        var regularPackId = ResolvePackId(connection, $"Основная {_currentLanguage}", _currentLanguage);
+        var finalPackId = ResolvePackId(connection, $"Финал {_currentLanguage}", _currentLanguage);
+
+        RewritePack(connection, transaction, regularPackId, roundQuestions, isFinal: false);
+        RewritePack(connection, transaction, finalPackId, duelQuestions, isFinal: true);
+
+        transaction.Commit();
+        Reload();
+        ExportJsonSnapshot(_questions, _finalQuestions);
     }
 
     public IReadOnlyList<string> ValidateDatabase()
@@ -101,6 +103,107 @@ public sealed class QuestionProvider
         return warnings;
     }
 
+    public void SetLanguage(string language)
+    {
+        var normalized = string.IsNullOrWhiteSpace(language)
+            ? "RU"
+            : language.Trim().ToUpperInvariant();
+
+        if (_currentLanguage == normalized)
+        {
+            return;
+        }
+
+        _currentLanguage = normalized;
+        Reload();
+    }
+
+    public List<QuestionData> GetAllQuestions() =>
+        _questions
+            .Concat(_finalQuestions)
+            .OrderBy(question => question.Round ?? 8)
+            .ThenBy(question => question.Id)
+            .ToList();
+
+    public int InsertQuestion(QuestionData question)
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        var isFinal = IsFinalQuestion(question);
+        var packId = ResolvePackId(connection, isFinal ? $"Финал {_currentLanguage}" : $"Основная {_currentLanguage}", _currentLanguage);
+
+        using var command = connection.CreateCommand();
+        if (question.Id > 0)
+        {
+            command.CommandText = """
+                INSERT INTO Questions (
+                    Id, PackId, Round, QuestionText, AnswerText, AcceptableAnswers,
+                    Category, Language, UsageCount, LastUsedAt, IsActive)
+                VALUES (
+                    @id, @packId, @round, @questionText, @answerText, @acceptableAnswers,
+                    @category, @language, 0, NULL, 1);
+                SELECT @id;
+                """;
+            command.Parameters.AddWithValue("@id", question.Id);
+        }
+        else
+        {
+            command.CommandText = """
+                INSERT INTO Questions (
+                    PackId, Round, QuestionText, AnswerText, AcceptableAnswers,
+                    Category, Language, UsageCount, LastUsedAt, IsActive)
+                VALUES (
+                    @packId, @round, @questionText, @answerText, @acceptableAnswers,
+                    @category, @language, 0, NULL, 1);
+                SELECT last_insert_rowid();
+                """;
+        }
+
+        BindQuestion(command, question, packId, isFinal, _currentLanguage);
+        var insertedId = Convert.ToInt32((long)command.ExecuteScalar()!);
+        Reload();
+        ExportJsonSnapshot(_questions, _finalQuestions);
+        return insertedId;
+    }
+
+    public void UpdateQuestion(QuestionData question)
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        var isFinal = IsFinalQuestion(question);
+        var packId = ResolvePackId(connection, isFinal ? $"Финал {_currentLanguage}" : $"Основная {_currentLanguage}", _currentLanguage);
+
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            UPDATE Questions
+            SET PackId = @packId,
+                Round = @round,
+                QuestionText = @questionText,
+                AnswerText = @answerText,
+                AcceptableAnswers = @acceptableAnswers,
+                Category = @category,
+                Language = @language,
+                IsActive = 1
+            WHERE Id = @id;
+            """;
+        command.Parameters.AddWithValue("@id", question.Id);
+        BindQuestion(command, question, packId, isFinal, _currentLanguage);
+        command.ExecuteNonQuery();
+
+        Reload();
+        ExportJsonSnapshot(_questions, _finalQuestions);
+    }
+
+    public void DeleteQuestion(int id)
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE Questions SET IsActive = 0 WHERE Id = @id;";
+        command.Parameters.AddWithValue("@id", id);
+        command.ExecuteNonQuery();
+
+        Reload();
+        ExportJsonSnapshot(_questions, _finalQuestions);
+    }
+
     public QuestionData GetRandomQuestion(int currentRound)
     {
         var question = GetRandomUnusedQuestion(
@@ -119,6 +222,7 @@ public sealed class QuestionProvider
         }
 
         _usedQuestionIds.Add(question.Id);
+        MarkQuestionUsed(question);
         return question;
     }
 
@@ -137,6 +241,7 @@ public sealed class QuestionProvider
         }
 
         _usedFinalQuestionIds.Add(question.Id);
+        MarkQuestionUsed(question);
         return question;
     }
 
@@ -148,6 +253,9 @@ public sealed class QuestionProvider
         var candidates = source
             .Where(predicate)
             .Where(question => !usedIds.Contains(question.Id))
+            .OrderBy(question => question.UsageCount)
+            .ThenBy(question => question.Id)
+            .Take(200)
             .ToList();
 
         if (candidates.Count == 0)
@@ -156,6 +264,97 @@ public sealed class QuestionProvider
         }
 
         return candidates[_random.Next(candidates.Count)];
+    }
+
+    private void EnsureQuestionStorage()
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(1) FROM Questions WHERE IsActive = 1;";
+        var count = Convert.ToInt32((long)command.ExecuteScalar()!);
+
+        if (count == 0)
+        {
+            MigrateFromJson();
+        }
+    }
+
+    private void MigrateFromJson()
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var transaction = connection.BeginTransaction();
+
+        foreach (var import in BuildImportDefinitions())
+        {
+            var packId = ResolvePackId(connection, import.PackName, import.Language);
+            var source = LoadQuestionsFromFile(import.Path, import.FallbackFactory());
+            foreach (var question in source)
+            {
+                using var command = connection.CreateCommand();
+                command.Transaction = transaction;
+                command.CommandText = """
+                    INSERT OR REPLACE INTO Questions (
+                        Id, PackId, Round, QuestionText, AnswerText, AcceptableAnswers,
+                        Category, Language, UsageCount, LastUsedAt, IsActive)
+                    VALUES (
+                        @id, @packId, @round, @questionText, @answerText, @acceptableAnswers,
+                        NULL, @language, 0, NULL, 1);
+                    """;
+                command.Parameters.AddWithValue("@id", question.Id);
+                command.Parameters.AddWithValue("@packId", packId);
+                command.Parameters.AddWithValue("@round", import.IsFinal ? 8 : (object?)question.Round ?? DBNull.Value);
+                command.Parameters.AddWithValue("@questionText", question.Text);
+                command.Parameters.AddWithValue("@answerText", question.Answer);
+                command.Parameters.AddWithValue("@acceptableAnswers", string.IsNullOrWhiteSpace(question.AcceptableAnswers) ? question.Answer : question.AcceptableAnswers);
+                command.Parameters.AddWithValue("@language", import.Language);
+                command.ExecuteNonQuery();
+            }
+        }
+
+        transaction.Commit();
+    }
+
+    private List<QuestionData> LoadQuestions(bool isFinal)
+    {
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var command = connection.CreateCommand();
+        command.CommandText = isFinal
+            ? """
+                SELECT q.Id, q.Round, q.QuestionText, q.AnswerText, q.AcceptableAnswers, q.UsageCount
+                FROM Questions q
+                INNER JOIN QuestionPacks p ON p.Id = q.PackId
+                WHERE q.IsActive = 1
+                  AND p.Language = @language
+                  AND p.Name LIKE 'Финал%'
+                ORDER BY q.Id;
+                """
+            : """
+                SELECT q.Id, q.Round, q.QuestionText, q.AnswerText, q.AcceptableAnswers, q.UsageCount
+                FROM Questions q
+                INNER JOIN QuestionPacks p ON p.Id = q.PackId
+                WHERE q.IsActive = 1
+                  AND p.Language = @language
+                  AND p.Name NOT LIKE 'Финал%'
+                ORDER BY COALESCE(q.Round, 99), q.Id;
+                """;
+        command.Parameters.AddWithValue("@language", _currentLanguage);
+
+        using var reader = command.ExecuteReader();
+        var questions = new List<QuestionData>();
+        while (reader.Read())
+        {
+            questions.Add(new QuestionData
+            {
+                Id = reader.GetInt32(0),
+                Round = reader.IsDBNull(1) ? null : reader.GetInt32(1),
+                Text = reader.GetString(2),
+                Answer = reader.GetString(3),
+                AcceptableAnswers = reader.GetString(4),
+                UsageCount = reader.GetInt32(5)
+            });
+        }
+
+        return questions;
     }
 
     private List<QuestionData> LoadQuestionsFromFile(string path, List<QuestionData> fallback)
@@ -180,6 +379,109 @@ public sealed class QuestionProvider
         {
             return fallback;
         }
+    }
+
+    private void MarkQuestionUsed(QuestionData question)
+    {
+        question.UsageCount++;
+
+        using var connection = DatabaseService.CreateOpenConnection(_databasePath);
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            UPDATE Questions
+            SET UsageCount = UsageCount + 1,
+                LastUsedAt = @lastUsedAt
+            WHERE Id = @id;
+            """;
+        command.Parameters.AddWithValue("@id", question.Id);
+        command.Parameters.AddWithValue("@lastUsedAt", DateTime.UtcNow.ToString("O"));
+        command.ExecuteNonQuery();
+    }
+
+    private static bool IsFinalQuestion(QuestionData question) =>
+        question.Round is null or 8;
+
+    private static void BindQuestion(SqliteCommand command, QuestionData question, int packId, bool isFinal, string language)
+    {
+        command.Parameters.AddWithValue("@packId", packId);
+        command.Parameters.AddWithValue("@round", isFinal ? 8 : (object?)question.Round ?? DBNull.Value);
+        command.Parameters.AddWithValue("@questionText", question.Text.Trim());
+        command.Parameters.AddWithValue("@answerText", question.Answer.Trim());
+        command.Parameters.AddWithValue("@acceptableAnswers", string.IsNullOrWhiteSpace(question.AcceptableAnswers)
+            ? question.Answer.Trim()
+            : question.AcceptableAnswers.Trim());
+        command.Parameters.AddWithValue("@category", DBNull.Value);
+        command.Parameters.AddWithValue("@language", language);
+    }
+
+    private static int ResolvePackId(SqliteConnection connection, string packName, string language)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT Id
+            FROM QuestionPacks
+            WHERE Name = @name AND Language = @language
+            LIMIT 1;
+            """;
+        command.Parameters.AddWithValue("@name", packName);
+        command.Parameters.AddWithValue("@language", language);
+        var result = command.ExecuteScalar();
+        return result is long value
+            ? Convert.ToInt32(value)
+            : throw new InvalidOperationException($"Не найден пакет вопросов '{packName}'.");
+    }
+
+    private static void RewritePack(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        int packId,
+        IEnumerable<QuestionData> questions,
+        bool isFinal)
+    {
+        using (var deleteCommand = connection.CreateCommand())
+        {
+            deleteCommand.Transaction = transaction;
+            deleteCommand.CommandText = "DELETE FROM Questions WHERE PackId = @packId;";
+            deleteCommand.Parameters.AddWithValue("@packId", packId);
+            deleteCommand.ExecuteNonQuery();
+        }
+
+        foreach (var question in questions)
+        {
+            using var insertCommand = connection.CreateCommand();
+            insertCommand.Transaction = transaction;
+            insertCommand.CommandText = """
+                INSERT INTO Questions (
+                    Id, PackId, Round, QuestionText, AnswerText, AcceptableAnswers,
+                    Category, Language, UsageCount, LastUsedAt, IsActive)
+                VALUES (
+                    @id, @packId, @round, @questionText, @answerText, @acceptableAnswers,
+                    NULL, @language, 0, NULL, 1);
+                """;
+            insertCommand.Parameters.AddWithValue("@id", question.Id);
+            BindQuestion(insertCommand, question, packId, isFinal, "RU");
+            insertCommand.ExecuteNonQuery();
+        }
+    }
+
+    private void ExportJsonSnapshot(
+        IReadOnlyList<QuestionData> roundQuestions,
+        IReadOnlyList<QuestionData> finalQuestions)
+    {
+        Directory.CreateDirectory(RootPath);
+        File.WriteAllText(
+            Path.Combine(RootPath, Constants.QuestionsFile),
+            JsonSerializer.Serialize(roundQuestions, _writeJsonOptions));
+        File.WriteAllText(
+            Path.Combine(RootPath, Constants.FinalQuestionsFile),
+            JsonSerializer.Serialize(finalQuestions, _writeJsonOptions));
+    }
+
+    private IEnumerable<(string Path, string PackName, string Language, bool IsFinal, Func<List<QuestionData>> FallbackFactory)>
+        BuildImportDefinitions()
+    {
+        yield return (Path.Combine(RootPath, Constants.QuestionsFile), "Основная RU", "RU", false, BuildDemoRoundQuestions);
+        yield return (Path.Combine(RootPath, Constants.FinalQuestionsFile), "Финал RU", "RU", true, BuildDemoFinalQuestions);
     }
 
     private static List<QuestionData> BuildDemoRoundQuestions() =>

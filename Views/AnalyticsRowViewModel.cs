@@ -1,3 +1,5 @@
+using System.Windows;
+
 namespace WeakestLink.Views;
 
 public sealed class AnalyticsRowViewModel : ObservableObject
@@ -14,7 +16,13 @@ public sealed class AnalyticsRowViewModel : ObservableObject
 
     public string SuccessText { get; init; } = "---";
 
-    public string AgainstVotesText { get; init; } = "0";
+    public string AgainstVotesText { get; init; } = string.Empty;
+
+    public FrameworkElement? AgainstVoteEditor { get; init; }
+
+    public Visibility AgainstVoteEditorVisibility { get; init; } = Visibility.Collapsed;
+
+    public Visibility AgainstVoteTextVisibility { get; init; } = Visibility.Visible;
 
     public bool IsStrongest { get; init; }
 

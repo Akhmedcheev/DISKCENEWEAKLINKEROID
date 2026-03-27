@@ -1,5 +1,6 @@
 using System.Windows;
 using WeakestLink.Core;
+using WeakestLink.Network;
 
 namespace WeakestLink.Views;
 
@@ -7,56 +8,88 @@ public partial class OperatorPanel
 {
     private void BtnOpenAudience_Click(object sender, RoutedEventArgs e)
     {
-        if (_audienceScreen is null)
+        if (_audienceScreen is not null)
         {
-            _audienceScreen = new AudienceScreen(_engine);
-            _audienceScreen.Closed += (_, _) =>
-            {
-                _audienceScreen = null;
-                RefreshSettingsState();
-                AppendLog("Экран зрителей закрыт.");
-            };
-
-            _audienceScreen.Show();
-            SyncAudienceScreen();
-            RefreshSettingsState();
-            AppendLog("Экран зрителей открыт.");
+            _audienceScreen.Close();
             return;
         }
 
-        _audienceScreen.Close();
+        _audienceScreen = new AudienceScreen(_engine);
+        _audienceScreen.Closed += (_, _) =>
+        {
+            _audienceScreen = null;
+            RefreshSettingsState();
+            AppendLog("Студийный экран статистики закрыт.");
+        };
+
+        var openedOnSecondMonitor = PositionStudioWindow(_audienceScreen, 960, 540);
+        _audienceScreen.Show();
+        SyncAudienceScreen();
+        RefreshSettingsState();
+        AppendLog(openedOnSecondMonitor
+            ? "Студийный экран статистики открыт на отдельном мониторе."
+            : "Свободный монитор не найден. Студийная статистика открыта в preview.");
+    }
+
+    private void OpenAdditionalAudienceScreen()
+    {
+        var screen = new AudienceScreen(_engine);
+        screen.Closed += (_, _) =>
+        {
+            _audienceMirrors.Remove(screen);
+            RefreshSettingsState();
+            AppendLog("Дополнительный студийный экран статистики закрыт.");
+        };
+
+        var openedOnSecondMonitor = PositionStudioWindow(screen, 960, 540);
+        _audienceMirrors.Add(screen);
+        screen.Show();
+        SyncAudienceScreen();
+        RefreshSettingsState();
+        AppendLog(openedOnSecondMonitor
+            ? "Дополнительный студийный экран статистики открыт на отдельном мониторе."
+            : "Свободный монитор не найден. Дополнительная студийная статистика открыта в preview.");
     }
 
     private void SyncAudienceScreen()
     {
-        if (_audienceScreen is null)
+        var audienceScreens = EnumerateAudienceScreens().ToArray();
+        if (audienceScreens.Length == 0)
         {
             return;
         }
 
-        if (!_sessionStarted)
+        foreach (var screen in audienceScreens)
         {
-            _audienceScreen.UpdateRound(0);
-            _audienceScreen.UpdateBank(0, 0);
-            _audienceScreen.UpdateTimer("0:00", -1);
-            _audienceScreen.UpdateCurrentPlayer(null);
-            _audienceScreen.ApplyState(GameState.Idle);
-            return;
-        }
+            screen.UpdateBankChain(_engine.BankChain);
 
-        _audienceScreen.UpdateRound(_engine.CurrentRound);
-        _audienceScreen.UpdateBank(_engine.CurrentChainIndex, _engine.RoundBank);
-        _audienceScreen.UpdateTimer(FormatAudienceTimer(), _roundSecondsRemaining);
-        _audienceScreen.UpdateCurrentPlayer(GetAudienceCurrentPlayer());
-        _audienceScreen.ApplyState(_engine.CurrentState);
-
-        if (_engine.CurrentState == GameState.FinalDuel)
-        {
-            var finalists = _engine.Finalists.ToArray();
-            if (finalists.Length == 2)
+            if (!_sessionStarted)
             {
-                _audienceScreen.ShowFinalDuel(finalists[0], finalists[1]);
-                _audienceScreen.UpdateFinalDuel();
+                screen.UpdateRound(0);
+                screen.UpdateBank(0, 0);
+                screen.UpdateTimer("0:00", -1);
+                screen.UpdateCurrentPlayer(null);
+                screen.ApplyState(GameState.Idle);
+                screen.HandleCommand($"{GameCommands.Vote}|CLEAR");
+                screen.HandleCommand($"{GameCommands.ClearElimination}");
+                continue;
+            }
+
+            screen.UpdateRound(_engine.CurrentRound);
+            screen.UpdateBank(_engine.CurrentChainIndex, _engine.RoundBank);
+            screen.UpdateTimer(FormatAudienceTimer(), _roundSecondsRemaining);
+            screen.UpdateCurrentPlayer(GetAudienceCurrentPlayer());
+            screen.ApplyState(_engine.CurrentState);
+            screen.HandleCommand(BuildVotingBroadcastMessage());
+
+            if (_engine.CurrentState == GameState.FinalDuel)
+            {
+                var finalists = _engine.Finalists.ToArray();
+                if (finalists.Length == 2)
+                {
+                    screen.ShowFinalDuel(finalists[0], finalists[1]);
+                    screen.UpdateFinalDuel();
+                }
             }
         }
     }

@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Theme.CarbonMinimal.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="StudioBgBrush" Color="#0A090C" />
+    <SolidColorBrush x:Key="ShellBgBrush" Color="#0E0D10" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#151418" />
+    <SolidColorBrush x:Key="PanelRaisedBrush" Color="#1A191E" />
+    <SolidColorBrush x:Key="PanelMutedBrush" Color="#111015" />
+    <SolidColorBrush x:Key="CardBrush" Color="#101014" />
+    <SolidColorBrush x:Key="CardBlueBrush" Color="#101014" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#27252C" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#3A353D" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F6F1EB" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#9A9298" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#69636C" />
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="#F1EADF" />
+    <SolidColorBrush x:Key="AccentBlueSoftBrush" Color="#D7D0C7" />
+    <SolidColorBrush x:Key="AccentTealBrush" Color="#4F8A67" />
+    <SolidColorBrush x:Key="AccentOrangeBrush" Color="#BA8A58" />
+    <SolidColorBrush x:Key="AccentGoldBrush" Color="#D2AF7A" />
+    <SolidColorBrush x:Key="AccentRedBrush" Color="#B25A66" />
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="#4F8A67" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#232127" />
+    <SolidColorBrush x:Key="GlassStrokeBrush" Color="#2B2830" />
+    <SolidColorBrush x:Key="GlassHighlightBrush" Color="#211F25" />
+    <SolidColorBrush x:Key="WindowOverlayBrush" Color="#0D0C10" />
+
+    <LinearGradientBrush x:Key="WindowGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#0D0C10" />
+        <GradientStop Offset="0.45" Color="#121116" />
+        <GradientStop Offset="1" Color="#0B0A0E" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1A181D" />
+        <GradientStop Offset="0.6" Color="#151418" />
+        <GradientStop Offset="1" Color="#111015" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PlayBoardGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#161519" />
+        <GradientStop Offset="0.42" Color="#111015" />
+        <GradientStop Offset="1" Color="#0D0C10" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ShellRailGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#131217" />
+        <GradientStop Offset="0.38" Color="#0F0E12" />
+        <GradientStop Offset="1" Color="#0A090D" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TopChromeGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#121115" />
+        <GradientStop Offset="1" Color="#100F13" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassPanelBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#18171C" />
+        <GradientStop Offset="1" Color="#121116" />
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="SoftShadowEffect"
+                      BlurRadius="24"
+                      ShadowDepth="0"
+                      Opacity="0.16"
+                      Color="#000000" />
+
+    <DropShadowEffect x:Key="FloatingShadowEffect"
+                      BlurRadius="32"
+                      ShadowDepth="10"
+                      Direction="270"
+                      Opacity="0.18"
+                      Color="#000000" />
+
+    <DropShadowEffect x:Key="TealGlowEffect"
+                      BlurRadius="14"
+                      ShadowDepth="0"
+                      Opacity="0.02"
+                      Color="#B25A66" />
+
+    <DropShadowEffect x:Key="BlueGlowEffect"
+                      BlurRadius="14"
+                      ShadowDepth="0"
+                      Opacity="0.01"
+                      Color="#F1EADF" />
+</ResourceDictionary>

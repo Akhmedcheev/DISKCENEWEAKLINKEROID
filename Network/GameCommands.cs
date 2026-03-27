@@ -3,6 +3,7 @@ namespace WeakestLink.Network;
 public static class GameCommands
 {
     public const string State = "STATE";
+    public const string BankChain = "BANK_CHAIN";
     public const string SetState = "SET_STATE";
     public const string UpdateBank = "UPDATE_BANK";
     public const string UpdateTimer = "UPDATE_TIMER";
@@ -14,6 +15,9 @@ public static class GameCommands
     public const string ClearElimination = "CLEAR_ELIMINATION";
     public const string DuelUpdate = "DUEL_UPDATE";
     public const string DuelStatus = "DUEL_STATUS";
+    public const string FinalShow = "FINAL_SHOW";
+    public const string FinalHide = "FINAL_HIDE";
+    public const string FinalUpdate = "FINAL_UPDATE";
     public const string Winner = "WINNER";
     public const string VotingTimer = "VOTING_TIMER";
     public const string Vote = "VOTE";

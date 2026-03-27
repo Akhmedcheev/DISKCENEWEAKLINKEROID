@@ -1,86 +1,359 @@
 <Window x:Class="WeakestLink.Views.PlayerEditorWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Карточка игрока"
-        Width="420"
-        Height="320"
+        Title="Досье участника"
+        Width="640"
+        Height="580"
         WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
         ResizeMode="NoResize"
-        Background="{DynamicResource StudioBgBrush}"
-        Foreground="{DynamicResource PrimaryTextBrush}">
-    <Border Margin="16"
-            Padding="20"
-            Background="{DynamicResource PanelBrush}"
-            BorderBrush="{DynamicResource BorderBrush}"
-            BorderThickness="1"
-            CornerRadius="18">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        Loaded="Window_Loaded">
 
-            <TextBlock Text="Профиль игрока"
-                       FontSize="26"
-                       FontWeight="Bold" />
+    <Window.Resources>
+        <Style x:Key="PlayerEditorTextBoxStyle"
+               TargetType="TextBox"
+               BasedOn="{StaticResource ObsidianTextBoxStyle}">
+            <Setter Property="Background" Value="{DynamicResource OperatorCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource OperatorCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource OperatorCardTextBrush}" />
+            <Setter Property="SelectionBrush" Value="#4A4540" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource SetupCardHoverBorderBrush}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource SetupCardHoverBorderBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
-            <StackPanel Grid.Row="1"
-                        Margin="0,18,0,0">
-                <TextBlock Text="Имя"
-                           Style="{StaticResource LabelTextStyle}" />
-                <TextBox x:Name="TxtName"
-                         Margin="0,6,0,0"
-                         Style="{StaticResource ObsidianTextBoxStyle}" />
-            </StackPanel>
+    <!-- Outer glow + card -->
+    <Border Margin="20"
+            CornerRadius="24"
+            Background="{DynamicResource OperatorPanelBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="#000814" BlurRadius="40" ShadowDepth="0" Opacity="0.7" />
+        </Border.Effect>
 
-            <StackPanel Grid.Row="2"
-                        Margin="0,14,0,0">
-                <TextBlock Text="Город"
-                           Style="{StaticResource LabelTextStyle}" />
-                <TextBox x:Name="TxtCity"
-                         Margin="0,6,0,0"
-                         Style="{StaticResource ObsidianTextBoxStyle}" />
-            </StackPanel>
+        <!-- Gradient border effect -->
+        <Border CornerRadius="24"
+                BorderThickness="1"
+                Padding="0">
+            <Border.BorderBrush>
+                <SolidColorBrush Color="#2A282F" />
+            </Border.BorderBrush>
 
-            <StackPanel Grid.Row="3"
-                        Margin="0,14,0,0">
-                <TextBlock Text="Профессия / описание"
-                           Style="{StaticResource LabelTextStyle}" />
-                <TextBox x:Name="TxtOccupation"
-                         Margin="0,6,0,0"
-                         Style="{StaticResource ObsidianTextBoxStyle}" />
-            </StackPanel>
+            <Grid>
+                <!-- Background gradient -->
+                <Border CornerRadius="23">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#121116" Offset="0" />
+                            <GradientStop Color="#0F0E12" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
 
-            <Grid Grid.Row="4"
-                  Margin="0,22,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                <!-- Content -->
+                <Grid Margin="32,26,32,22">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                <Button x:Name="BtnDelete"
-                        Grid.Column="0"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource RedButton}"
-                        Content="Удалить"
-                        Click="BtnDelete_Click" />
+                    <!-- ═══ HEADER ═══ -->
+                    <Grid Grid.Row="0"
+                          MouseLeftButtonDown="Window_MouseLeftButtonDown">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE77B;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="18"
+                                       Foreground="{DynamicResource OperatorCardTextMutedBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,10,0" />
+                            <TextBlock Text="Досье участника"
+                                       FontSize="21"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource OperatorCardTextBrush}" />
+                        </StackPanel>
+                        <Button x:Name="BtnClose"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Width="32" Height="32"
+                                FontFamily="Segoe MDL2 Assets"
+                                Content="&#xE8BB;"
+                                FontSize="13"
+                                Background="Transparent"
+                                Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="BtnCancel_Click" />
+                    </Grid>
 
-                <Button Grid.Column="1"
-                        Margin="12,0,0,0"
-                        Style="{StaticResource GhostButton}"
-                        Content="Отмена"
-                        Click="BtnCancel_Click" />
+                    <!-- Accent line under header -->
+                    <Border Grid.Row="1" Height="1" Margin="0,14,0,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#5B544C" Offset="0" />
+                                <GradientStop Color="Transparent" Offset="0.7" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
 
-                <Button Grid.Column="2"
-                        Margin="12,0,0,0"
-                        Style="{StaticResource AccentButton}"
-                        Content="Сохранить"
-                        Click="BtnSave_Click" />
+                    <!-- ═══ PHOTO + NAMES ═══ -->
+                    <Grid Grid.Row="2" Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Photo card -->
+                        <Border Grid.Column="0"
+                                Width="118" Height="136"
+                                CornerRadius="14"
+                                Background="{DynamicResource OperatorCardBrush}"
+                                Cursor="Hand"
+                                MouseLeftButtonUp="PhotoArea_Click">
+                            <Border.BorderBrush>
+                                <SolidColorBrush Color="#2B2930" />
+                            </Border.BorderBrush>
+                            <Border.BorderThickness>
+                                <Thickness>1.5</Thickness>
+                            </Border.BorderThickness>
+                            <Grid>
+                                <Border CornerRadius="12" ClipToBounds="True">
+                                    <Image x:Name="ImgPhoto"
+                                           Stretch="UniformToFill"
+                                           RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+                                <StackPanel x:Name="PhotoPlaceholder"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center">
+                                    <Border Width="44" Height="44"
+                                            CornerRadius="22"
+                                            Background="{DynamicResource OperatorCardRaisedBrush}"
+                                            HorizontalAlignment="Center">
+                                        <TextBlock Text="&#xE722;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="20"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource OperatorTextSecondaryBrush}" />
+                                    </Border>
+                                    <TextBlock Text="Фото"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,6,0,0" />
+                                </StackPanel>
+                                <!-- Subtle overlay button at bottom -->
+                                <Border VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Stretch"
+                                        Height="28"
+                                        Background="#CC131217"
+                                        CornerRadius="0,0,12,12"
+                                        Cursor="Hand"
+                                        MouseLeftButtonUp="BtnChangePhoto_MouseClick">
+                                    <StackPanel Orientation="Horizontal"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE722;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource OperatorCardTextMutedBrush}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,5,0" />
+                                        <TextBlock Text="Изменить"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource OperatorCardTextMutedBrush}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Name fields -->
+                        <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                            <TextBlock Text="ИГРОВОЕ ИМЯ"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+ />
+                            <TextBox x:Name="TxtName"
+                                      Margin="0,6,0,0"
+                                      Height="40"
+                                      FontSize="17"
+                                      FontWeight="SemiBold"
+                                      Style="{StaticResource PlayerEditorTextBoxStyle}" />
+                            <TextBlock x:Name="TxtNameError"
+                                       Text="Введите игровое имя"
+                                       Foreground="#E85555"
+                                       FontSize="11"
+                                       Margin="2,3,0,0"
+                                       Visibility="Collapsed" />
+
+                            <TextBlock Text="ФИО"
+                                       Margin="0,14,0,0"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+ />
+                            <TextBox x:Name="TxtFullName"
+                                      Margin="0,6,0,0"
+                                      Height="40"
+                                      Style="{StaticResource PlayerEditorTextBoxStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ═══ DETAILS ROW ═══ -->
+                    <Grid Grid.Row="3" Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="14" />
+                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="88" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="ГОРОД / ПРОФЕССИЯ"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+ />
+                            <TextBox x:Name="TxtCityOccupation"
+                                      Margin="0,6,0,0"
+                                      Height="40"
+                                      Style="{StaticResource PlayerEditorTextBoxStyle}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="ВОЗРАСТ"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+ />
+                            <TextBox x:Name="TxtAge"
+                                      Margin="0,6,0,0"
+                                      Height="40"
+                                      Style="{StaticResource PlayerEditorTextBoxStyle}"
+                                      TextAlignment="Center"
+                                      FontSize="15"
+                                     FontWeight="Bold" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="ПУЛЬТ №"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource OperatorCardTextMutedBrush}"
+ />
+                            <TextBox x:Name="TxtRemoteNumber"
+                                      Margin="0,6,0,0"
+                                      Height="40"
+                                      Style="{StaticResource PlayerEditorTextBoxStyle}"
+                                      TextAlignment="Center"
+                                      FontSize="15"
+                                     FontWeight="Bold"
+                                     Foreground="{DynamicResource OperatorCardTextBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ═══ BIO ═══ -->
+                    <StackPanel Grid.Row="4" Margin="0,18,0,0">
+                        <TextBlock Text="БИО / ИНТЕРЕСНЫЙ ФАКТ"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource OperatorTextSecondaryBrush}"
+ />
+                        <TextBox x:Name="TxtBio"
+                                 Margin="0,6,0,0"
+                                  Height="78"
+                                 Padding="14,12"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto"
+                                 Style="{StaticResource PlayerEditorTextBoxStyle}" />
+                    </StackPanel>
+
+                    <!-- Spacer -->
+                    <Border Grid.Row="5" />
+
+                    <!-- ═══ FOOTER ═══ -->
+                    <Grid Grid.Row="6" Margin="0,18,0,0">
+                        <!-- Accent line above buttons -->
+                        <Border VerticalAlignment="Top" Height="1" Margin="0,-10,0,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="Transparent" Offset="0" />
+                                    <GradientStop Color="#5A544D" Offset="0.3" />
+                                    <GradientStop Color="Transparent" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:Name="BtnDelete"
+                                    Grid.Column="0"
+                                    Style="{StaticResource RedButton}"
+                                    Content="Удалить"
+                                    Visibility="Collapsed"
+                                    Click="BtnDelete_Click" />
+
+                            <Button Grid.Column="1"
+                                    Margin="6,0,0,0"
+                                    Padding="18,10"
+                                    Style="{StaticResource GhostButton}"
+                                    Click="BtnCancel_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE72B;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="11"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,7,0" />
+                                    <TextBlock Text="Назад" FontSize="13" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button Grid.Column="3"
+                                    MinWidth="150"
+                                    Padding="20,11"
+                                    Style="{StaticResource AccentButton}"
+                                    Click="BtnSave_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE73E;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,8,0" />
+                                    <TextBlock Text="Сохранить"
+                                               FontSize="14"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Grid>
             </Grid>
-        </Grid>
+        </Border>
     </Border>
 </Window>

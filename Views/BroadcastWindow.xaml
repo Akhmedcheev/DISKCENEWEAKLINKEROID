@@ -1,0 +1,640 @@
+<Window x:Class="WeakestLink.Views.BroadcastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Слабое звено — Трансляция"
+        Width="1600"
+        Height="900"
+        MinWidth="1100"
+        MinHeight="700"
+        Background="#00B140"
+        Foreground="White"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <Grid x:Name="RootGrid"
+          Background="#00B140">
+        <Canvas x:Name="ChainCanvas"
+                Width="430"
+                Margin="72,88,0,72"
+                HorizontalAlignment="Left"
+                IsHitTestVisible="False" />
+
+        <Border x:Name="InfoPanel"
+                Margin="0,48,0,0"
+                Padding="24,18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#D90B1016"
+                BorderBrush="#3C4C68"
+                BorderThickness="2"
+                CornerRadius="24"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="240" />
+                    <ColumnDefinition Width="320" />
+                    <ColumnDefinition Width="220" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Foreground="#95A5C4"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Text="РАУНД" />
+                    <TextBlock x:Name="TxtRound"
+                               Margin="0,8,0,0"
+                               FontFamily="Arial Black"
+                               FontSize="34"
+                               FontWeight="Black"
+                               Text="R0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Margin="28,0,0,0">
+                    <TextBlock Foreground="#95A5C4"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Text="ФАЗА" />
+                    <TextBlock x:Name="TxtPhase"
+                               Margin="0,8,0,0"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Text="Ожидание" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Margin="28,0,0,0">
+                    <TextBlock Foreground="#95A5C4"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Text="ТЕКУЩИЙ ИГРОК" />
+                    <TextBlock x:Name="TxtPlayerName"
+                               Margin="0,8,0,0"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Text="—" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3"
+                            Margin="28,0,0,0">
+                    <TextBlock Foreground="#95A5C4"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Text="БАНК РАУНДА" />
+                    <TextBlock x:Name="TxtInfoBank"
+                               Margin="0,8,0,0"
+                               FontFamily="Arial Black"
+                               FontSize="34"
+                               FontWeight="Black"
+                               Foreground="#F6D45F"
+                               Text="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="StatusOverlay"
+                Margin="0,164,0,0"
+                Padding="28,16"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#E60C1016"
+                BorderBrush="#4A5874"
+                BorderThickness="2"
+                CornerRadius="22"
+                Visibility="Collapsed">
+            <TextBlock x:Name="TxtStatus"
+                       FontFamily="Arial Black"
+                       FontSize="40"
+                       FontWeight="Black"
+                       TextAlignment="Center"
+                       Text="СТАТУС" />
+        </Border>
+
+        <Border x:Name="BankOverlay"
+                Margin="0,0,0,86"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                Visibility="Collapsed">
+            <Grid Width="620"
+                  Height="176"
+                  ClipToBounds="False"
+                  IsHitTestVisible="False">
+                <Image x:Name="ImgBankOverlay"
+                       Stretch="Uniform"
+                       SnapsToDevicePixels="True" />
+                <Grid Width="236"
+                      Height="64"
+                      Margin="0,8,0,-8"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      ClipToBounds="True">
+                    <Viewbox Stretch="Uniform"
+                             StretchDirection="DownOnly">
+                        <TextBlock x:Name="TxtBankOverlayValue"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="Arial Black"
+                                   FontSize="56"
+                                   FontWeight="Black"
+                                   Foreground="White"
+                                   Text="0"
+                                   TextAlignment="Center">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="3"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.68"
+                                                  Color="Black" />
+                            </TextBlock.Effect>
+                        </TextBlock>
+                    </Viewbox>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Grid x:Name="FinalDuelOverlay"
+              Margin="220,0,220,54"
+              Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel HorizontalAlignment="Center"
+                        Visibility="Collapsed">
+                <TextBlock x:Name="TxtFinalDuelStage"
+                           HorizontalAlignment="Center"
+                           Foreground="#E2C671"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Text="ВОПРОСЫ 1-5" />
+                <TextBlock Margin="0,8,0,0"
+                           HorizontalAlignment="Center"
+                           FontFamily="Arial Black"
+                           FontSize="56"
+                           FontWeight="Black"
+                           Text="ФИНАЛЬНАЯ ДУЭЛЬ" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1"
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Bottom">
+                <Border x:Name="FinalistOneCard"
+                        Margin="0,0,0,52"
+                        Padding="0"
+                        HorizontalAlignment="Center"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="198" />
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="TxtFinalistOneStatus"
+                                   Visibility="Collapsed"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#98A9C5"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Text="ГОТОВ К ДУЭЛИ" />
+                        <Grid Width="198"
+                              Height="80"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center">
+                            <Border x:Name="FinalistOneNameplateFallback"
+                                    Background="#D90B1016"
+                                    BorderBrush="#40506C"
+                                    BorderThickness="2"
+                                    CornerRadius="28" />
+                            <Image x:Name="FinalistOneNameplateImage"
+                                   Stretch="Fill"
+                                   Visibility="Collapsed" />
+                            <TextBlock x:Name="TxtFinalistOneName"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="Arial Black"
+                                       FontSize="18"
+                                       FontWeight="Black"
+                                       Text="ФИНАЛИСТ 1" />
+                        </Grid>
+
+                        <StackPanel x:Name="FinalistOneBadgePanel"
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal" />
+                    </Grid>
+                </Border>
+
+                <Border x:Name="FinalistTwoCard"
+                        Padding="0"
+                        HorizontalAlignment="Center"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="198" />
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="TxtFinalistTwoStatus"
+                                   Visibility="Collapsed"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#98A9C5"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Text="ГОТОВ К ДУЭЛИ" />
+                        <Grid Width="198"
+                              Height="80"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center">
+                            <Border x:Name="FinalistTwoNameplateFallback"
+                                    Background="#D90B1016"
+                                    BorderBrush="#40506C"
+                                    BorderThickness="2"
+                                    CornerRadius="28" />
+                            <Image x:Name="FinalistTwoNameplateImage"
+                                   Stretch="Fill"
+                                   Visibility="Collapsed" />
+                            <TextBlock x:Name="TxtFinalistTwoName"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="Arial Black"
+                                       FontSize="18"
+                                       FontWeight="Black"
+                                       Text="ФИНАЛИСТ 2" />
+                        </Grid>
+
+                        <StackPanel x:Name="FinalistTwoBadgePanel"
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <Border x:Name="FinalDuelFooter"
+                    Grid.Row="2"
+                    Margin="0,30,0,0"
+                    Padding="22,14"
+                    HorizontalAlignment="Center"
+                    Background="#D90B1016"
+                    BorderBrush="#46597A"
+                    BorderThickness="2"
+                    CornerRadius="18"
+                    Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="TxtFinalDuelCurrentPlayer"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Text="Ход: —" />
+                    <Border Grid.Column="1"
+                            Width="1"
+                            Margin="0,2"
+                            Background="#4E668D" />
+                    <TextBlock x:Name="TxtFinalDuelProgress"
+                               Grid.Column="2"
+                               FontSize="22"
+                               FontWeight="SemiBold"
+                               Foreground="#AFC2E7"
+                               Text="ВОПРОСЫ 1-5" />
+                </Grid>
+            </Border>
+
+            <TextBlock x:Name="TxtFinalDuelRange"
+                       Visibility="Collapsed"
+                       Text="1-5" />
+        </Grid>
+
+        <Border x:Name="QuestionBorder"
+                Width="920"
+                Margin="0,0,0,84"
+                Padding="28,18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Background="#E60B1016"
+                BorderBrush="#3B4760"
+                BorderThickness="2"
+                CornerRadius="26"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="TxtQuestion"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           Text="Вопрос появится здесь" />
+                <TextBlock x:Name="TxtAnswer"
+                           Margin="0,12,0,0"
+                           Foreground="#C2D0E6"
+                           FontSize="22"
+                           Text="Ответ: —" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="QuestionPlaque"
+                Width="680"
+                Margin="0,0,0,30"
+                Padding="18,10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Background="#D90B1016"
+                BorderBrush="#32405A"
+                BorderThickness="2"
+                CornerRadius="18"
+                Visibility="Collapsed">
+            <TextBlock x:Name="TxtQuestionPlaque"
+                       HorizontalAlignment="Center"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Text="Вопрос" />
+        </Border>
+
+        <Border x:Name="TimerBorder"
+                Width="228"
+                Height="165"
+                Margin="0,0,86,40"
+                Padding="0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Background="#E60B1016"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                CornerRadius="0">
+            <Grid>
+                <TextBlock x:Name="TxtTimer"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontFamily="Arial Black"
+                           FontSize="44"
+                           FontWeight="Black"
+                           Text="0:00" />
+                <TextBlock x:Name="TxtTimerState"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Bottom"
+                           Foreground="#94A0B5"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Visibility="Collapsed"
+                           Text="Ожидание" />
+            </Grid>
+        </Border>
+
+        <Border x:Name="LogoOverlay"
+                Width="740"
+                Height="280"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                Visibility="Collapsed">
+            <Grid>
+                <Image x:Name="LogoImage"
+                       Stretch="Uniform"
+                       Visibility="Collapsed" />
+                <Border x:Name="LogoFallback"
+                        Background="#E60B1016"
+                        BorderBrush="#4B5B76"
+                        BorderThickness="2"
+                        CornerRadius="28">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontFamily="Arial Black"
+                                   FontSize="58"
+                                   FontWeight="Black"
+                                   Text="СЛАБОЕ ЗВЕНО" />
+                        <TextBlock Margin="0,12,0,0"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#C8D3E6"
+                                   FontSize="26"
+                                   FontWeight="SemiBold"
+                                   Text="ЭФИРНАЯ ГРАФИКА" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border x:Name="EliminationOverlay"
+                Margin="0,0,0,78"
+                Padding="30,18"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Background="#E60C1016"
+                BorderBrush="#9D4549"
+                BorderThickness="3"
+                CornerRadius="28"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock HorizontalAlignment="Center"
+                           Foreground="#F3A8AA"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Text="СЛАБОЕ ЗВЕНО" />
+                <TextBlock x:Name="TxtEliminationName"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Center"
+                           FontFamily="Arial Black"
+                           FontSize="44"
+                           FontWeight="Black"
+                           Text="—" />
+            </StackPanel>
+        </Border>
+
+        <Grid x:Name="VotingOverlay"
+              Background="Transparent"
+              IsHitTestVisible="False"
+              Visibility="Collapsed">
+            <Border x:Name="VotingCardBorder"
+                    Width="1160"
+                    Padding="36"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#EA0D131A"
+                    BorderBrush="#4E74B8"
+                    BorderThickness="3"
+                    CornerRadius="30">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <Border x:Name="VoteStageBadge"
+                                    Padding="16,8"
+                                    HorizontalAlignment="Left"
+                                    Background="#1D2D4A"
+                                    BorderBrush="#4E74B8"
+                                    BorderThickness="2"
+                                    CornerRadius="14">
+                                <TextBlock x:Name="TxtVoteStageBadge"
+                                           FontFamily="Arial Black"
+                                           FontSize="24"
+                                           FontWeight="Black"
+                                           Text="ШАГ 1/4" />
+                            </Border>
+
+                            <TextBlock x:Name="TxtVoteHeader"
+                                       Margin="0,18,0,0"
+                                       FontFamily="Arial Black"
+                                       FontSize="58"
+                                       FontWeight="Black"
+                                       Text="ИДЁТ ГОЛОСОВАНИЕ" />
+                            <TextBlock x:Name="TxtVoteSubheader"
+                                       Margin="0,12,0,0"
+                                       Foreground="#C6CEDB"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Text="Игроки заполняют таблички голосования." />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Margin="28,0,0,0"
+                                    HorizontalAlignment="Right"
+                                    Visibility="Collapsed">
+                            <TextBlock HorizontalAlignment="Right"
+                                       Foreground="#95A5C4"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Text="ТАЙМЕР" />
+                            <TextBlock x:Name="TxtVoteTimer"
+                                       Margin="0,8,0,0"
+                                       HorizontalAlignment="Right"
+                                       FontFamily="Consolas"
+                                       FontSize="54"
+                                       FontWeight="Bold"
+                                       Text="0:45" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1"
+                          Margin="0,24,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="24" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Padding="22"
+                                Background="#101927"
+                                BorderBrush="#293751"
+                                BorderThickness="1"
+                                CornerRadius="22">
+                            <StackPanel>
+                                <TextBlock Foreground="#95A5C4"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Text="СИЛЬНОЕ ЗВЕНО" />
+                                <TextBlock x:Name="TxtVoteStrongest"
+                                           Margin="0,14,0,0"
+                                           FontSize="34"
+                                           FontWeight="Bold"
+                                           Text="—" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                Padding="22"
+                                Background="#101927"
+                                BorderBrush="#293751"
+                                BorderThickness="1"
+                                CornerRadius="22">
+                            <StackPanel>
+                                <TextBlock Foreground="#95A5C4"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Text="ПРОГНОЗ" />
+                                <TextBlock x:Name="TxtVotePrediction"
+                                           Margin="0,14,0,0"
+                                           FontSize="34"
+                                           FontWeight="Bold"
+                                           Text="—" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Row="2"
+                            Margin="0,24,0,0"
+                            Padding="22"
+                            Background="#101927"
+                            BorderBrush="#293751"
+                            BorderThickness="1"
+                            CornerRadius="22">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="360" />
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Foreground="#95A5C4"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Text="ВЕРДИКТ" />
+                                <TextBlock x:Name="TxtVoteTally"
+                                           Margin="0,14,0,0"
+                                           FontSize="26"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Text="После принятия голосов здесь появится вердикт." />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Foreground="#95A5C4"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Text="ДЕТАЛИ" />
+                                <TextBlock x:Name="TxtVoteResults"
+                                           Margin="0,14,0,0"
+                                           FontSize="24"
+                                           TextWrapping="Wrap"
+                                           Text="Итоги появятся после принятия голосов." />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="VotingTieBorder"
+                            Grid.Row="3"
+                            Margin="0,24,0,0"
+                            Padding="18,14"
+                            Background="#3B2C13"
+                            BorderBrush="#B88D32"
+                            BorderThickness="2"
+                            CornerRadius="18"
+                            Visibility="Collapsed">
+                        <TextBlock x:Name="TxtVoteTie"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   TextWrapping="Wrap"
+                                   Text="Ничья" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

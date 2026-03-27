@@ -19,6 +19,9 @@ public sealed class QuestionData
     [JsonPropertyName("round")]
     public int? Round { get; init; }
 
+    [JsonIgnore]
+    public int UsageCount { get; set; }
+
     public IReadOnlyList<string> GetAcceptedAnswers()
     {
         var values = new List<string>();

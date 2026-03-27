@@ -1,4 +1,6 @@
 using WeakestLink.Core;
+using WeakestLink.Network;
+using System.Windows.Media.Imaging;
 
 namespace WeakestLink.Views;
 
@@ -30,6 +32,8 @@ public sealed class SidePanelSnapshot
 
     public required int CurrentPotentialBank { get; init; }
 
+    public required IReadOnlyList<int> BankChain { get; init; }
+
     public required int ActivePlayerCount { get; init; }
 
     public required int EliminatedPlayerCount { get; init; }
@@ -52,11 +56,35 @@ public sealed class SidePanelSnapshot
 
     public required IReadOnlyList<SidePanelPlayerViewModel> PlayerRows { get; init; }
 
+    public required IReadOnlyList<SidePanelPlayerViewModel> LiveRows { get; init; }
+
     public required IReadOnlyList<SidePanelPlayerViewModel> AnalyticsRows { get; init; }
+
+    public IReadOnlyList<string> Finalists { get; init; } = Array.Empty<string>();
+
+    public string? FinalDuelCurrentPlayer { get; init; }
+
+    public int FinalistOneScore { get; init; }
+
+    public int FinalistTwoScore { get; init; }
+
+    public int FinalistOneAnswered { get; init; }
+
+    public int FinalistTwoAnswered { get; init; }
+
+    public bool IsSuddenDeath { get; init; }
 
     public string? RemoteUrl { get; init; }
 
     public string? RemoteStatus { get; init; }
+
+    public string? PresetName { get; init; }
+
+    public string? PresetSummary { get; init; }
+
+    public BitmapSource? BroadcastCapture { get; init; }
+
+    public VotingBroadcastPayload? VotingPayload { get; init; }
 
     public bool IsSessionStarted { get; init; }
 

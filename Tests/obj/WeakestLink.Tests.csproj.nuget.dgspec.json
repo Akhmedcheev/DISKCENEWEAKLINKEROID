@@ -1,39 +1,33 @@
 {
   "format": 1,
   "restore": {
-    "I:\\NEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj": {}
+    "C:\\DISKCENEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj": {}
   },
   "projects": {
-    "I:\\NEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj": {
+    "C:\\DISKCENEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "I:\\NEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj",
+        "projectUniqueName": "C:\\DISKCENEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj",
         "projectName": "WeakestLink.Tests",
-        "projectPath": "I:\\NEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj",
+        "projectPath": "C:\\DISKCENEWEAKLINKEROID\\Tests\\WeakestLink.Tests.csproj",
         "packagesPath": "C:\\Users\\Timontiy\\.nuget\\packages\\",
-        "outputPath": "I:\\NEWEAKLINKEROID\\Tests\\obj\\",
+        "outputPath": "C:\\DISKCENEWEAKLINKEROID\\Tests\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Timontiy\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\Timontiy\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0-windows"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0-windows7.0": {
             "targetAlias": "net10.0-windows",
             "projectReferences": {
-              "I:\\NEWEAKLINKEROID\\WeakestLink.csproj": {
-                "projectPath": "I:\\NEWEAKLINKEROID\\WeakestLink.csproj"
+              "C:\\DISKCENEWEAKLINKEROID\\WeakestLink.csproj": {
+                "projectPath": "C:\\DISKCENEWEAKLINKEROID\\WeakestLink.csproj"
               }
             }
           }
@@ -48,7 +42,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0-windows7.0": {
@@ -87,7 +81,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.104/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -365,28 +359,22 @@
         }
       }
     },
-    "I:\\NEWEAKLINKEROID\\WeakestLink.csproj": {
+    "C:\\DISKCENEWEAKLINKEROID\\WeakestLink.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "I:\\NEWEAKLINKEROID\\WeakestLink.csproj",
+        "projectUniqueName": "C:\\DISKCENEWEAKLINKEROID\\WeakestLink.csproj",
         "projectName": "WeakestLink",
-        "projectPath": "I:\\NEWEAKLINKEROID\\WeakestLink.csproj",
+        "projectPath": "C:\\DISKCENEWEAKLINKEROID\\WeakestLink.csproj",
         "packagesPath": "C:\\Users\\Timontiy\\.nuget\\packages\\",
-        "outputPath": "I:\\NEWEAKLINKEROID\\obj\\",
+        "outputPath": "C:\\DISKCENEWEAKLINKEROID\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Timontiy\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\Timontiy\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0-windows"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -405,12 +393,16 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net10.0-windows7.0": {
           "targetAlias": "net10.0-windows",
           "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[10.0.5, )"
+            },
             "NAudio": {
               "target": "Package",
               "version": "[2.2.1, )"
@@ -439,7 +431,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.200/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.104/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

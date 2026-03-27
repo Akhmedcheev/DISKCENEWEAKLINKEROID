@@ -1,0 +1,17 @@
+Сборка начата 24.03.2026 19:40:46.
+     1>Проект "I:\NEWEAKLINKEROID\WeakestLink.slnx" в узле 1 (целевые объекты по умолчанию).
+     1>ValidateSolutionConfiguration:
+         Создание конфигурации решения "Release|Any CPU".
+     1>Проект "I:\NEWEAKLINKEROID\WeakestLink.slnx" (1) выполняет сборку "I:\NEWEAKLINKEROID\WeakestLink.csproj" (2) в узле 1 (целевые объекты по умолчанию).
+     2>GenerateTemporaryTargetAssembly:
+         Копирование файла из "I:\NEWEAKLINKEROID\obj\WeakestLink.csproj.nuget.g.targets" в "I:\NEWEAKLINKEROID\obj\WeakestLink_kbrail1p_wpftmp.csproj.nuget.g.targets".
+         Копирование файла из "I:\NEWEAKLINKEROID\obj\WeakestLink.csproj.nuget.g.props" в "I:\NEWEAKLINKEROID\obj\WeakestLink_kbrail1p_wpftmp.csproj.nuget.g.props".
+         Копирование файла из "I:\NEWEAKLINKEROID\obj\WeakestLink.csproj.nuget.dgspec.json" в "I:\NEWEAKLINKEROID\obj\WeakestLink_kbrail1p_wpftmp.csproj.nuget.dgspec.json".
+     2>Сборка проекта "I:\NEWEAKLINKEROID\WeakestLink.csproj" завершена (целевые объекты по умолчанию) с ошибкой.
+     1>Сборка проекта "I:\NEWEAKLINKEROID\WeakestLink.slnx" завершена (целевые объекты по умолчанию) с ошибкой.
+
+Ошибка сборки.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:01.26

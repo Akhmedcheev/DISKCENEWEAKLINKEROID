@@ -1,10 +1,10 @@
 using System;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace WeakestLink.Views;
@@ -25,10 +25,68 @@ internal static class WindowScreenshotHelper
         }
 
         var bounds = GetCaptureBounds(handle);
+        return CaptureBounds(bounds);
+    }
+
+    public static Rect GetCaptureBoundsDip(Window window)
+    {
+        ArgumentNullException.ThrowIfNull(window);
+
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero)
+        {
+            throw new InvalidOperationException("Окно ещё не создано.");
+        }
+
+        var bounds = GetCaptureBounds(handle);
+        var source = PresentationSource.FromVisual(window);
+        var transform = source?.CompositionTarget?.TransformFromDevice ?? Matrix.Identity;
+
+        var topLeft = transform.Transform(new System.Windows.Point(bounds.Left, bounds.Top));
+        var bottomRight = transform.Transform(new System.Windows.Point(bounds.Right, bounds.Bottom));
+
+        return new Rect(topLeft, bottomRight);
+    }
+
+    public static BitmapSource CaptureArea(Window window, Rect selectionBounds)
+    {
+        ArgumentNullException.ThrowIfNull(window);
+
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero)
+        {
+            throw new InvalidOperationException("Окно ещё не создано.");
+        }
+
+        var bounds = GetCaptureBounds(handle);
+        var sourceWidth = Math.Max(1, window.ActualWidth);
+        var sourceHeight = Math.Max(1, window.ActualHeight);
+
+        var scaleX = bounds.Width / sourceWidth;
+        var scaleY = bounds.Height / sourceHeight;
+
+        var left = bounds.Left + (int)Math.Floor(Math.Max(0, selectionBounds.Left) * scaleX);
+        var top = bounds.Top + (int)Math.Floor(Math.Max(0, selectionBounds.Top) * scaleY);
+        var width = Math.Max(1, (int)Math.Ceiling(selectionBounds.Width * scaleX));
+        var height = Math.Max(1, (int)Math.Ceiling(selectionBounds.Height * scaleY));
+
+        var clamped = new RectInt
+        {
+            Left = Math.Clamp(left, bounds.Left, bounds.Right - 1),
+            Top = Math.Clamp(top, bounds.Top, bounds.Bottom - 1),
+            Right = Math.Clamp(left + width, bounds.Left + 1, bounds.Right),
+            Bottom = Math.Clamp(top + height, bounds.Top + 1, bounds.Bottom)
+        };
+
+        return CaptureBounds(clamped);
+    }
+
+    private static BitmapSource CaptureBounds(RectInt bounds)
+    {
         var width = Math.Max(1, bounds.Width);
         var height = Math.Max(1, bounds.Height);
 
-        using var bitmap = new Bitmap(width, height, PixelFormat.Format32bppPArgb);
+        using var bitmap = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         using (var graphics = Graphics.FromImage(bitmap))
         {
             graphics.CopyFromScreen(

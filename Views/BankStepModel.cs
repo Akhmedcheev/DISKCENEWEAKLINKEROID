@@ -9,6 +9,8 @@ public sealed class BankStepModel : ObservableObject
 
     public string DisplayAmount => $"{Amount:N0} ₽".Replace(",", " ");
 
+    public string DisplayAmountPlain => $"{Amount:N0}".Replace(",", " ");
+
     public bool IsActive
     {
         get => _isActive;

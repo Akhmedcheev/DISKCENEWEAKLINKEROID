@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="d85b6aa7-8286-46c8-a045-2daa3a438252" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.claude/settings.local.json" beforeDir="false" afterPath="$PROJECT_DIR$/.claude/settings.local.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/GameEngine.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/GameEngine.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Models/QuestionData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Models/QuestionData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Core/Services/QuestionProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Core/Services/QuestionProvider.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Network/GameCommands.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Network/GameCommands.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Network/WebRemoteController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Network/WebRemoteController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/GameEngineTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/GameEngineTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/QuestionProviderTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/QuestionProviderTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/WebRemoteControllerTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/WebRemoteControllerTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/.msCoverageSourceRootsMapping_WeakestLink.Tests" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/.msCoverageSourceRootsMapping_WeakestLink.Tests" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/CoverletSourceRootsMapping_WeakestLink.Tests" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/CoverletSourceRootsMapping_WeakestLink.Tests" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.Tests.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/WeakestLink.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/final_questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/final_questions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/questions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/web_remote_status.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Debug/net10.0-windows/web_remote_status.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/.msCoverageSourceRootsMapping_WeakestLink.Tests" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/.msCoverageSourceRootsMapping_WeakestLink.Tests" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/CoverletSourceRootsMapping_WeakestLink.Tests" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/CoverletSourceRootsMapping_WeakestLink.Tests" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.Tests.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/WeakestLink.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/final_questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/final_questions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/bin/Release/net10.0-windows/questions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/WeakestLink.Tests.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/ref/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/ref/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/refint/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Debug/net10.0-windows/refint/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/WeakestLink.Tests.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/ref/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/ref/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/refint/WeakestLink.Tests.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/Release/net10.0-windows/refint/WeakestLink.Tests.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.dgspec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.g.props" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.g.targets" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/WeakestLink.Tests.csproj.nuget.g.targets" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/project.assets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tests/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Tests/obj/project.nuget.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/AudienceScreen.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Views/AudienceScreen.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/AudienceScreen.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/AudienceScreen.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/HostScreenPremium.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Views/HostScreenPremium.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/HostScreenPremium.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/HostScreenPremium.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Audience.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Audience.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Gameplay.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Gameplay.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Session.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Session.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Settings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Settings.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Shell.UI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Shell.UI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.VisualParity.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.VisualParity.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.Voting.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.Voting.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/OperatorPanel.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/OperatorPanel.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/SidePanel.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Views/SidePanel.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/SidePanel.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/SidePanel.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/SidePanelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Views/SidePanelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Views/Styles/ObsidianStyles.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Views/Styles/ObsidianStyles.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WeakestLink.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/WeakestLink.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/final_questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/final_questions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/questions.json" beforeDir="false" afterPath="$PROJECT_DIR$/questions.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6
+}]]></component>
+  <component name="ProjectId" id="3BM4DUgQPxiG7F5jYgltCMdcBVa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-f2b7a9f6281b-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.142" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d85b6aa7-8286-46c8-a045-2daa3a438252" name="Changes" comment="" />
+      <created>1774285488805</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774285488805</updated>
+    </task>
+    <servers />
+  </component>
+</project>

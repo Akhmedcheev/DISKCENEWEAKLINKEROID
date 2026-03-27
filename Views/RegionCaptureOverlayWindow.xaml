@@ -1,0 +1,94 @@
+<Window x:Class="WeakestLink.Views.RegionCaptureOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор области"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="#01000000"
+        ShowInTaskbar="False"
+        ShowActivated="True"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        Loaded="Window_Loaded"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid x:Name="CaptureSurface"
+          Background="Transparent"
+          Cursor="Cross"
+          MouseLeftButtonDown="CaptureSurface_MouseLeftButtonDown"
+          MouseMove="CaptureSurface_MouseMove"
+          MouseLeftButtonUp="CaptureSurface_MouseLeftButtonUp"
+          MouseRightButtonDown="CaptureSurface_MouseRightButtonDown">
+        <Image x:Name="BaseImage"
+               Stretch="Fill"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               SnapsToDevicePixels="True" />
+
+        <Rectangle Fill="#9A0A0F16" />
+
+        <Image x:Name="SelectionImage"
+               Stretch="Fill"
+               IsHitTestVisible="False"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               SnapsToDevicePixels="True" />
+
+        <Canvas IsHitTestVisible="False">
+            <Border x:Name="SelectionBorder"
+                    Visibility="Collapsed"
+                    BorderBrush="#EAF2FF"
+                    BorderThickness="1.5"
+                    Background="#12000000"
+                    CornerRadius="4" />
+
+            <Border x:Name="SelectionInfoBorder"
+                    Visibility="Collapsed"
+                    Padding="8,4"
+                    Background="#D910141B"
+                    BorderBrush="#6F87A7"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <TextBlock x:Name="TxtSelectionInfo"
+                           Foreground="#F3F7FF"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Text="0 × 0" />
+            </Border>
+        </Canvas>
+
+        <Border Margin="18"
+                Padding="14,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Background="#DD10151C"
+                BorderBrush="#3A4657"
+                BorderThickness="1"
+                CornerRadius="16"
+                IsHitTestVisible="False">
+            <StackPanel>
+                <TextBlock Text="Выбор области"
+                           Foreground="#F3F7FF"
+                           FontSize="14"
+                           FontWeight="Bold" />
+                <TextBlock x:Name="TxtInstructions"
+                           Margin="0,4,0,0"
+                           Foreground="#C3D1E6"
+                           FontSize="12"
+                           Text="Потяните область. Enter — весь кадр. Esc — отмена." />
+            </StackPanel>
+        </Border>
+
+        <Border Margin="18"
+                Padding="10,7"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Background="#D910151C"
+                BorderBrush="#36414F"
+                BorderThickness="1"
+                CornerRadius="14"
+                IsHitTestVisible="False">
+            <TextBlock Foreground="#B5C2D6"
+                       FontSize="11"
+                       Text="ЛКМ — выделить • Enter — весь кадр • Esc — отмена" />
+        </Border>
+    </Grid>
+</Window>
